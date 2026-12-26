@@ -59,3 +59,5 @@ def test_yearly_file_pattern(name, year):
 def test_yearly_pattern_skips_french_and_older_files():
     assert not YEARLY_FILE.match("les_donnees_de_2025_relatives.xlsx")
     assert not YEARLY_FILE.match("2019_final_data_set.xlsx")
+    assert not YEARLY_FILE.match("2020_final_data_set_1.xlsx")
+    assert not YEARLY_FILE.match("2021_final_bps_dataset_french.xlsx")

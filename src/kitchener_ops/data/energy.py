@@ -22,7 +22,9 @@ PACKAGE = "https://data.ontario.ca/api/3/action/package_show"
 DATASET_ID = "energy-use-and-greenhouse-gas-emissions-for-the-broader-public-sector"
 ORGANIZATION = "City of Kitchener"
 NORMALIZED_FILE = "normalized_bps_data_2011-2020_municipality_and_municipal_service_board.xlsx"
-YEARLY_FILE = re.compile(r"^(20[2-9]\d)_final.*\.xlsx$")
+# 2021 onward only: the 2020 file in the same dataset still uses the older layout.
+# French copies of the same files are skipped.
+YEARLY_FILE = re.compile(r"^(202[1-9]|20[3-9]\d)_final(?!.*french).*\.xlsx$", re.IGNORECASE)
 
 # Stable names for the 2021+ columns, matched by the start of the source header (units vary in encoding).
 YEARLY_COLUMNS = {
