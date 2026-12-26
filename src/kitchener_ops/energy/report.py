@@ -8,6 +8,7 @@ import numpy as np
 import pandas as pd
 
 from ..data import store
+from ..outputs import save_tables
 from .benchmark import WATER, YEARS, benchmark, facility_summary, peer_group, trends
 from .normalize import EXCLUDE_FROM_FIT, NORMAL_YEARS, weather_normalize
 
@@ -30,7 +31,7 @@ def _rows(df: pd.DataFrame, cols: list[tuple[str, str, str]]) -> list[str]:
     return lines
 
 
-def build_report(energy: pd.DataFrame, daily_weather: pd.DataFrame) -> str:
+def build_report(energy: pd.DataFrame, daily_weather: pd.DataFrame) -> tuple[str, dict[str, pd.DataFrame]]:
     is_building = peer_group(energy["property_type"], energy["facility"]) != WATER
     e, info = weather_normalize(energy, daily_weather, fit_on=is_building)
     s = benchmark(facility_summary(e)).join(trends(e))
@@ -137,11 +138,14 @@ def build_report(energy: pd.DataFrame, daily_weather: pd.DataFrame) -> str:
         "- No occupancy, opening hours or equipment data, so peers are only roughly comparable.",
         "",
     ]
-    return "\n".join(out)
+    cols = ["facility", "group", "floor_area_m2", "eui", "peer_median_eui", "ratio_to_peers", "excess_gj",
+            "trend_per_year", "ranked", "check_data"]
+    return "\n".join(out), {"energy_benchmark": s[cols], "energy_by_year": by_year}
 
 
 def write_report(path: Path = Path("reports/facility-energy.md")) -> Path:
-    text = build_report(store.load("facility_energy"), store.load("weather_daily"))
+    text, tables = build_report(store.load("facility_energy"), store.load("weather_daily"))
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8")
+    save_tables(tables, path.parent / "data")
     return path

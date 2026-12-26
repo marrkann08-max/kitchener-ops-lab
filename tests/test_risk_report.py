@@ -32,7 +32,9 @@ def raw_network(n=500, seed=0):
 
 def test_build_report_has_every_section():
     mains, breaks = raw_network()
-    text = report.build_report(mains, breaks, log=lambda _: None)
+    text, tables = report.build_report(mains, breaks, log=lambda _: None)
+    curve = tables["risk_capture_curve"]
+    assert curve.iloc[0].eq(0).all() and curve.iloc[-1].eq(1).all()
     for heading in ("## Data", "## Backtest", "### Pipes in service on 2021-01-01", "### Pipes in service on 2024-01-01",
                     "### Predicted against actual", "### What drives the ranking", "## Current ranking", "## Limitations"):
         assert heading in text

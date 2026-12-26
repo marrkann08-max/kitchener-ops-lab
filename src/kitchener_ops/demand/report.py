@@ -8,6 +8,7 @@ from pathlib import Path
 import pandas as pd
 
 from ..data import store
+from ..outputs import save_tables
 from .metrics import interval_scores, pinball, point_scores
 from .model import backtest
 from .series import daily_counts, hourly_counts
@@ -193,7 +194,8 @@ def build_report(requests: pd.DataFrame, weather: pd.DataFrame, log: Callable[[s
 
 
 def write_report(path: Path = Path("reports/demand-forecast.md"), log: Callable[[str], None] = print) -> Path:
-    text, _ = build_report(store.load("contact_centre_requests"), store.load("weather_daily"), log=log)
+    text, results = build_report(store.load("contact_centre_requests"), store.load("weather_daily"), log=log)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8")
+    save_tables({"demand_next_day": results["next day"].drop(columns="origin").rename_axis("date")}, path.parent / "data")
     return path

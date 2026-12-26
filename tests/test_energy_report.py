@@ -27,7 +27,8 @@ def inputs(seed=0):
 
 def test_energy_report_sections_and_recovered_weather_sensitivity():
     energy, weather = inputs()
-    text = build_report(energy, weather)
+    text, tables = build_report(energy, weather)
+    assert {"energy_benchmark", "energy_by_year"} <= set(tables)
     for heading in ("## Method", "## City buildings, year by year", "## Peer groups", "## Largest energy above peers",
                     "## Rising fastest", "## Water and wastewater sites", "## Data to check", "## Limitations"):
         assert heading in text

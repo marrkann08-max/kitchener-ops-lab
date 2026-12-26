@@ -9,6 +9,7 @@ import numpy as np
 import pandas as pd
 
 from ..data import store
+from ..outputs import save_tables
 from .features import FEATURES
 from .model import (
     FIRST_CUTOFF,
@@ -68,7 +69,14 @@ def importance(model: BreakRateModel, test: pd.DataFrame, n_repeats: int = 5, se
     return pd.Series(out).sort_values(ascending=False)
 
 
-def build_report(mains: pd.DataFrame, raw_breaks: pd.DataFrame, log: Callable[[str], None] = print) -> str:
+def capture_curve(test: pd.DataFrame, steps: int = 100) -> pd.DataFrame:
+    """Share of breaks caught against share of network length, for every ranking."""
+    fractions = [i / steps for i in range(steps + 1)]
+    return pd.DataFrame({col: capture(test, col, fractions) for col in SCORES}, index=pd.Index(fractions, name="network_share"))
+
+
+def build_report(mains: pd.DataFrame, raw_breaks: pd.DataFrame,
+                 log: Callable[[str], None] = print) -> tuple[str, dict[str, pd.DataFrame]]:
     P = pipes(mains)
     B = main_breaks(raw_breaks, P["pipe_id"])
     data_end = B["date"].max().normalize()
@@ -214,11 +222,18 @@ def build_report(mains: pd.DataFrame, raw_breaks: pd.DataFrame, log: Callable[[s
         "road works already planned, and the cost per metre.",
         "",
     ]
-    return "\n".join(out)
+    tables = {
+        "risk_capture_curve": capture_curve(last),
+        "risk_segments": ranked.head(100)[["street", "pipes", "length_m", "material", "oldest", "breaks_all",
+                                          "breaks_5y", "expected", "per_km", "condition"]],
+        "risk_scores": tm,
+    }
+    return "\n".join(out), tables
 
 
 def write_report(path: Path = Path("reports/water-main-risk.md"), log: Callable[[str], None] = print) -> Path:
-    text = build_report(store.load("water_mains"), store.load("water_main_breaks"), log=log)
+    text, tables = build_report(store.load("water_mains"), store.load("water_main_breaks"), log=log)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8")
+    save_tables(tables, path.parent / "data")
     return path
