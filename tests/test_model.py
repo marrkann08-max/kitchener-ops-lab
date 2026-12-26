@@ -39,3 +39,20 @@ def test_backtest_covers_every_test_day_once_and_beats_noise():
     assert bt.index[-1] == y.index[-1]
     mae = (bt["mean"] - bt["actual"]).abs().mean()
     assert mae < (bt["actual"] - bt["actual"].mean()).abs().mean()
+
+
+def test_conformalize_restores_coverage_of_a_too_narrow_interval():
+    from kitchener_ops.demand.model import conformalize
+
+    rng = np.random.default_rng(1)
+    idx = pd.date_range("2023-01-02", periods=7 * 60)
+    actual = rng.normal(100, 20, len(idx))
+    bt = pd.DataFrame({"actual": actual, "mean": 100.0, "q10": 95.0, "q90": 105.0}, index=idx)
+    bt["origin"] = idx - pd.to_timedelta(idx.day_of_week, unit="D")
+    out = conformalize(bt)
+    late = out.index >= idx[200]
+    raw = ((bt.actual >= bt.q10) & (bt.actual <= bt.q90))[late].mean()
+    cal = ((out.actual >= out.lo) & (out.actual <= out.hi))[late].mean()
+    assert raw < 0.3 and 0.72 < cal < 0.88
+    first_week = out.origin == out.origin.iloc[0]
+    assert (out.loc[first_week, "lo"] == out.loc[first_week, "q10"]).all()  # no history yet

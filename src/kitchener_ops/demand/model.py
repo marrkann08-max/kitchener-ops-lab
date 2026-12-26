@@ -10,7 +10,10 @@ from sklearn.ensemble import HistGradientBoostingRegressor
 from . import features as F
 from .baselines import BASELINES
 
-LAGS = ["lag_same_weekday", "lag_same_weekday_2", "mean_28d", "mean_91d", "mean_same_weekday_4w"]
+LAGS = [
+    "lag_same_weekday", "lag_same_weekday_2", "mean_28d", "mean_91d", "mean_same_weekday_4w",
+    "last_known", "mean_7d", "ratio_7_28",
+]
 CATEGORICAL = {"day_of_week", "month"}
 TRAIN_START = pd.Timestamp("2019-09-01")  # first day with a full 91 days of history
 
@@ -36,13 +39,18 @@ class DemandModel:
     quantiles: tuple[float, ...] = (0.1, 0.9)
     max_iter: int = 300
     learning_rate: float = 0.05
+    # Shallow, regularised trees: on 2024-2025 these cut error and removed most of the low bias.
+    min_samples_leaf: int = 40
+    max_depth: int | None = 4
+    l2_regularization: float = 1.0
     random_state: int = 0
     models: dict = field(default_factory=dict, repr=False)
 
     def _estimator(self, loss: str, quantile: float | None = None) -> HistGradientBoostingRegressor:
         kw = {"quantile": quantile} if quantile is not None else {}
         return HistGradientBoostingRegressor(
-            loss=loss, max_iter=self.max_iter, learning_rate=self.learning_rate, min_samples_leaf=20,
+            loss=loss, max_iter=self.max_iter, learning_rate=self.learning_rate,
+            min_samples_leaf=self.min_samples_leaf, max_depth=self.max_depth, l2_regularization=self.l2_regularization,
             categorical_features=[c in CATEGORICAL for c in self.columns], random_state=self.random_state, **kw,
         )
 
@@ -89,10 +97,34 @@ def backtest(y: pd.Series, start: str | pd.Timestamp, horizon: int = 7, daily_we
         train = (X.index >= TRAIN_START) & (X.index < o) & X["mean_91d"].notna()
         test = (X.index >= o) & (X.index < stop)
         model = DemandModel(cols, **model_kw).fit(X.loc[train], y[train])
-        parts.append(model.predict(X.loc[test]))
+        parts.append(model.predict(X.loc[test]).assign(origin=o))
     out = pd.concat(parts)
     out.insert(0, "actual", y[out.index])
     for name, f in BASELINES.items():
         out[name] = f(y, horizon)[out.index]
     out["low_day"] = low_days(y)[out.index]
-    return out
+    return conformalize(out)
+
+
+def conformalize(bt: pd.DataFrame, window: int = 182, coverage: float = 0.8, min_history: int = 28) -> pd.DataFrame:
+    """Widen (or narrow) the quantile interval so it covers ``coverage`` of recent days.
+
+    Conformalised quantile regression: for each refit, take the forecast days from earlier
+    refits whose outcome is already known (at most ``window`` of them), score how far each
+    actual fell outside its interval, and shift both ends by the ``coverage`` quantile of
+    those scores. Only the past is used. Adds ``lo`` and ``hi``; days without enough history
+    keep the raw quantiles.
+    """
+    bt = bt.copy()
+    score = np.maximum(bt["q10"] - bt["actual"], bt["actual"] - bt["q90"])
+    bt["lo"], bt["hi"] = bt["q10"], bt["q90"]
+    for o in bt["origin"].unique():
+        past = score[(bt["origin"] < o) & (bt.index < o)].tail(window)
+        rows = bt["origin"] == o
+        if len(past) < min_history:
+            continue
+        level = min(1.0, np.ceil((len(past) + 1) * coverage) / len(past))
+        adj = float(np.quantile(past, level, method="higher"))
+        bt.loc[rows, "lo"] = np.maximum(bt.loc[rows, "q10"] - adj, 0)
+        bt.loc[rows, "hi"] = bt.loc[rows, "q90"] + adj
+    return bt
