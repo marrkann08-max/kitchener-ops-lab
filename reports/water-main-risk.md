@@ -1,0 +1,103 @@
+# Water main break risk
+
+Generated 2026-12-26 by `kops risk`.
+
+## Question
+
+Which pipes are most likely to break in the next 3 years, ranked so a fixed renewal budget (kilometres of pipe) catches as many future breaks as possible?
+
+## Data
+
+- 16,234 pipes in service (940 km) and 2,964 main breaks from 1985 to 2026-12-08.
+- 82.7% of breaks link to a pipe still in service. The rest were on pipes that have since been replaced: they cannot be targets, but they still count towards the breaks near each pipe.
+- A snapshot is taken on 1 January of each year from 2006. Features use only breaks before that day; the target is the pipe's breaks in the 3 years after it.
+- Each test year is scored with a model trained only on snapshots whose windows had closed by then.
+
+## Backtest
+
+Pipes are ranked by expected breaks per km. *Top 10% km* is the share of the window's breaks on the riskiest 10% of network length. Random ranking would score about 10%.
+
+### Pipes in service on 2021-01-01, breaks to 2023-12-31
+
+15,220 pipes, 208 breaks on them in the window.
+
+| | AUC | avg precision | top 1% km | top 5% km | top 10% km | top 20% km | top 10% km, 90% range |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Gradient boosting | 0.925 | 0.192 | 7.7% | 24.0% | 51.0% | 80.3% | 45%–56% |
+| Past breaks on the pipe | 0.879 | 0.144 | 3.8% | 25.0% | 48.6% | 65.9% | 42%–56% |
+| Pipe age | 0.899 | 0.096 | 0.0% | 12.5% | 29.3% | 66.3% | 24%–37% |
+| City condition score (today) | 0.954 | 0.247 | 14.4% | 52.4% | 76.4% | 95.7% | 72%–83% |
+
+### Pipes in service on 2024-01-01, breaks to 2026-12-08
+
+15,965 pipes, 215 breaks on them in the window.
+
+| | AUC | avg precision | top 1% km | top 5% km | top 10% km | top 20% km | top 10% km, 90% range |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Gradient boosting | 0.917 | 0.165 | 10.2% | 24.7% | 51.6% | 69.8% | 45%–58% |
+| Past breaks on the pipe | 0.882 | 0.141 | 7.9% | 29.3% | 45.6% | 64.7% | 39%–53% |
+| Pipe age | 0.896 | 0.080 | 1.9% | 9.8% | 24.2% | 57.2% | 19%–30% |
+| City condition score (today) | 0.909 | 0.158 | 10.2% | 31.6% | 53.5% | 68.4% | 44%–58% |
+
+On the latest window the model finds 52% of breaks in 10% of the network, against 46% for ranking by past breaks and 24% for age. The City's condition score (53%) is today's value, so it has already seen the breaks inside the test windows and is an optimistic comparison; the model, using only the public break history before each cutoff, is close to it.
+
+Ranked by road segment instead of single pipes, top 10% km captures: Gradient boosting 49%, Past breaks on the pipe 43%, Pipe age 24%, City condition score (today) 49%.
+
+### Predicted against actual, by material (latest window)
+
+| | km | predicted | actual | actual per 100 km |
+|---|---:|---:|---:|---:|
+| PVC | 374 | 7 | 10 | 2.7 |
+| DI | 322 | 72 | 98 | 30.4 |
+| CI | 151 | 152 | 106 | 70.1 |
+| CPP | 45 | 1 | 1 | 2.2 |
+| PVCO | 24 | 1 | 0 | 0.0 |
+| AC | 5 | 1 | 0 | 0.0 |
+| HDPE | 3 | 0 | 0 | 0.0 |
+| PVCF | 1 | 0 | 0 | 0.0 |
+
+The model over-predicts CI (1.44× actual) and under-predicts PVC (0.69×) in this window. The ranking is still useful, but expected break counts by material should not be read as exact.
+
+### What drives the ranking (latest window)
+
+Drop in top-10%-km capture when a feature is shuffled. Bigger means the ranking depends on it more.
+
+| feature | drop |
+|---|---:|
+| install_year | +18.5% |
+| breaks_per_km | +6.3% |
+| diameter_mm | +5.6% |
+| material | +5.3% |
+| age_years | +4.1% |
+| log_length_m | +3.5% |
+| pressure_zone | +2.6% |
+| years_since_break | +0.8% |
+
+## Current ranking (2026-12-08 onward)
+
+Trained on snapshots 2006 to 2023, ranked by road segment (at least 50 m). The riskiest 10% of the network is 94 km on 484 segments, expected to carry 52% of the next 3 years' breaks on pipes in service (102 of 195). By length it is 71% CI, 26% DI, 2% PVC.
+
+| segment | street (from break records) | pipes | m | main material | oldest | past breaks | last 5 y | expected next 3 y | per km | City condition |
+|---|---|---:|---:|---|---:|---:|---:|---:|---:|---:|
+| R12658 | Spring Valley Rd | 6 | 69 | CI | 1924 | 6 | 0 | 0.48 | 6.9 | 5.0 |
+| R8719 | Inwood Dr | 1 | 95 | CI | 1975 | 7 | 1 | 0.38 | 4.0 | 4.0 |
+| R10016 | Clifford Rd | 2 | 54 | COP | 1954 | 2 | 2 | 0.21 | 3.9 | 6.6 |
+| R6272 | Uplands Dr | 2 | 240 | CI | 1974 | 5 | 2 | 0.65 | 2.7 | 5.2 |
+| R23056 | Kinzie Ave | 2 | 84 | CI | 1961 | 2 | 0 | 0.22 | 2.6 | 4.5 |
+| R11512 | Hickson Dr | 4 | 74 | CI | 1960 | 3 | 0 | 0.19 | 2.6 | 5.7 |
+| R6293 | Valleyview Rd | 5 | 92 | CI | 1971 | 2 | 0 | 0.22 | 2.4 | 4.2 |
+| R21871 | Farrier Dr | 3 | 239 | DI | 1974 | 7 | 1 | 0.57 | 2.4 | 5.5 |
+| R15729 | Rosemount Dr | 3 | 193 | CI | 1961 | 8 | 3 | 0.45 | 2.3 | 4.2 |
+| R8717 | Inwood Dr | 2 | 124 | DI | 1975 | 2 | 1 | 0.29 | 2.3 | 6.2 |
+| R22309 | Morgan Ave | 4 | 199 | DI | 1971 | 4 | 2 | 0.45 | 2.3 | 6.8 |
+| R10594 | Sunset Pl | 2 | 50 | CI | 1954 | 3 | 0 | 0.11 | 2.3 | 3.6 |
+| R13298 | Fourth Ave | 4 | 328 | CI | 1960 | 10 | 2 | 0.72 | 2.2 | 4.4 |
+| R11371 | Stirling Ave S | 5 | 533 | CI | 1940 | 12 | 2 | 1.16 | 2.2 | 2.4 |
+| R20506 | Westwood Dr | 2 | 280 | DI | 1969 | 11 | 3 | 0.60 | 2.1 | 4.7 |
+
+## Limitations
+
+- Only pipes in service today are in the inventory. Older snapshots miss pipes that broke and were replaced, so training sees a network that looks safer than it was.
+- Break records before 2000 are sparse, so history features for older snapshots are thinner.
+- There is no soil, pressure, traffic or temperature data at pipe level. Break season and winter severity drive yearly totals but not which pipe breaks.
+- Road segments approximate renewal projects. A real programme would also weigh criticality, road works already planned, and the cost per metre.
