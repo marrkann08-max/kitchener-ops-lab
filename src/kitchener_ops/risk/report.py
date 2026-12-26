@@ -1,0 +1,224 @@
+"""Backtest the break risk model and write ``reports/water-main-risk.md``."""
+from __future__ import annotations
+
+import datetime as dt
+from collections.abc import Callable
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from ..data import store
+from .features import FEATURES
+from .model import (
+    FIRST_CUTOFF,
+    SCORES,
+    WINDOW_YEARS,
+    BreakRateModel,
+    backtest,
+    bootstrap_capture,
+    capture,
+    score_table,
+    snapshots,
+)
+from .network import main_breaks, pipes, street_names
+
+TEST_CUTOFFS = (2021, 2024)
+
+
+def _table(df: pd.DataFrame, pct=(), dec2=(), dec0=()) -> str:
+    cols = list(df.columns)
+    lines = ["| | " + " | ".join(cols) + " |", "|---|" + "---:|" * len(cols)]
+    for idx, row in df.iterrows():
+        cells = []
+        for c in cols:
+            v = row[c]
+            if isinstance(v, str):
+                cells.append(v)
+            elif c in pct:
+                cells.append(f"{v:.1%}")
+            elif c in dec2:
+                cells.append(f"{v:.3f}")
+            elif c in dec0:
+                cells.append(f"{v:,.0f}")
+            else:
+                cells.append(f"{v:,.1f}")
+        lines.append(f"| {idx} | " + " | ".join(cells) + " |")
+    return "\n".join(lines)
+
+
+def by_segment(df: pd.DataFrame, scores=()) -> pd.DataFrame:
+    """Sum pipes into road segments, the unit a renewal project would replace."""
+    agg = {"length_m": "sum", "future_breaks": "sum", **{c: "sum" for c in scores}}
+    return df.groupby("segment", observed=True).agg(agg)
+
+
+def importance(model: BreakRateModel, test: pd.DataFrame, n_repeats: int = 5, seed: int = 0) -> pd.Series:
+    """Drop in top-10%-km capture when each feature is shuffled (bigger means it matters more)."""
+    rng = np.random.default_rng(seed)
+    base = capture(test.assign(s=model.expected_breaks(test)), "s", (0.10,))[0.10]
+    out = {}
+    for f in FEATURES:
+        drops = []
+        for _ in range(n_repeats):
+            shuffled = test.copy()
+            shuffled[f] = test[f].to_numpy()[rng.permutation(len(test))]
+            drops.append(base - capture(test.assign(s=model.expected_breaks(shuffled)), "s", (0.10,))[0.10])
+        out[f] = float(np.mean(drops))
+    return pd.Series(out).sort_values(ascending=False)
+
+
+def build_report(mains: pd.DataFrame, raw_breaks: pd.DataFrame, log: Callable[[str], None] = print) -> str:
+    P = pipes(mains)
+    B = main_breaks(raw_breaks, P["pipe_id"])
+    data_end = B["date"].max().normalize()
+    log("backtest")
+    folds = backtest(P, B, TEST_CUTOFFS)
+
+    out = [
+        "# Water main break risk",
+        "",
+        f"Generated {dt.date.today().isoformat()} by `kops risk`.",
+        "",
+        "## Question",
+        "",
+        f"Which pipes are most likely to break in the next {WINDOW_YEARS} years, ranked so a fixed renewal "
+        "budget (kilometres of pipe) catches as many future breaks as possible?",
+        "",
+        "## Data",
+        "",
+        f"- {len(P):,} pipes in service ({P['length_m'].sum() / 1000:,.0f} km) and {len(B):,} main breaks "
+        f"from {B['date'].min().year} to {data_end.date()}.",
+        f"- {B['pipe_id'].notna().mean():.1%} of breaks link to a pipe still in service. The rest were on "
+        "pipes that have since been replaced: they cannot be targets, but they still count towards the "
+        "breaks near each pipe.",
+        f"- A snapshot is taken on 1 January of each year from {FIRST_CUTOFF}. Features use only breaks "
+        f"before that day; the target is the pipe's breaks in the {WINDOW_YEARS} years after it.",
+        "- Each test year is scored with a model trained only on snapshots whose windows had closed by then.",
+        "",
+        "## Backtest",
+        "",
+        "Pipes are ranked by expected breaks per km. *Top 10% km* is the share of the window's breaks on the "
+        "riskiest 10% of network length. Random ranking would score about 10%.",
+        "",
+    ]
+    for t, test in folds.items():
+        end = min(pd.Timestamp(f"{t + WINDOW_YEARS}-01-01"), data_end + pd.Timedelta(days=1))
+        table = score_table(test)
+        ci = {SCORES[s]: bootstrap_capture(test, s) for s in SCORES}
+        table["top 10% km, 90% range"] = [f"{ci[i][0]:.0%}–{ci[i][1]:.0%}" for i in table.index]
+        out += [
+            f"### Pipes in service on {t}-01-01, breaks to {(end - pd.Timedelta(days=1)).date()}",
+            "",
+            f"{len(test):,} pipes, {int(test['future_breaks'].sum())} breaks on them in the window.",
+            "",
+            _table(table, pct=[c for c in table.columns if c.startswith("top") and "range" not in c],
+                   dec2=("AUC", "avg precision")),
+            "",
+        ]
+    last = folds[max(folds)]
+    tm = score_table(last)
+    m10, c10 = tm.loc[SCORES["model"], "top 10% km"], tm.loc[SCORES["city_condition"], "top 10% km"]
+    versus = "close to" if abs(m10 - c10) < 0.05 else ("ahead of" if m10 > c10 else "behind")
+    seg = by_segment(last, SCORES)
+    seg_cap = {SCORES[c]: capture(seg, c, (0.10,))[0.10] for c in SCORES}
+    out += [
+        f"On the latest window the model finds {m10:.0%} of breaks in 10% of the network, against "
+        f"{tm.loc[SCORES['past_breaks'], 'top 10% km']:.0%} for ranking by past breaks and "
+        f"{tm.loc[SCORES['age'], 'top 10% km']:.0%} for age. The City's condition score ({c10:.0%}) is today's "
+        "value, so it has already seen the breaks inside the test windows and is an optimistic comparison; the "
+        f"model, using only the public break history before each cutoff, is {versus} it.",
+        "",
+        "Ranked by road segment instead of single pipes, top 10% km captures: "
+        + ", ".join(f"{k} {v:.0%}" for k, v in seg_cap.items()) + ".",
+        "",
+        "### Predicted against actual, by material (latest window)",
+        "",
+    ]
+    by = last.groupby("material", observed=True).agg(km=("length_m", lambda s: s.sum() / 1000), predicted=("model", "sum"),
+                                                     actual=("future_breaks", "sum"))
+    by = by[by["km"] >= 1].sort_values("km", ascending=False)
+    by["actual per 100 km"] = by["actual"] / by["km"] * 100
+    big = by[by["actual"] >= 10]
+    ratio = (big["predicted"] / big["actual"]).sort_values()
+    out += [_table(by, dec0=("km", "predicted", "actual"), dec2=()), ""]
+    if len(ratio) >= 2:
+        out += [f"The model over-predicts {ratio.index[-1]} ({ratio.iloc[-1]:.2f}× actual) and under-predicts "
+                f"{ratio.index[0]} ({ratio.iloc[0]:.2f}×) in this window. The ranking is still useful, but "
+                "expected break counts by material should not be read as exact.", ""]
+
+    log("current ranking")
+    closed = range(FIRST_CUTOFF, data_end.year - WINDOW_YEARS + 1)
+    train = snapshots(P, B, [f"{y}-01-01" for y in closed])
+    model = BreakRateModel().fit(train)
+    now = snapshots(P, B, [data_end + pd.Timedelta(days=1)])
+    for c in ("material", "pressure_zone", "ownership"):
+        now[c] = pd.Categorical(now[c].astype(str), categories=train[c].cat.categories)
+    imp = importance(model, last.assign(**{c: pd.Categorical(last[c].astype(str), categories=train[c].cat.categories)
+                                          for c in ("material", "pressure_zone", "ownership")}))
+    out += [
+        "### What drives the ranking (latest window)",
+        "",
+        "Drop in top-10%-km capture when a feature is shuffled. Bigger means the ranking depends on it more.",
+        "",
+        "| feature | drop |",
+        "|---|---:|",
+        *[f"| {f} | {v:+.1%} |" for f, v in imp.head(8).items()],
+        "",
+    ]
+    now["expected"] = model.expected_breaks(now)
+    now["cond_x_len"] = now["condition_score"] * now["length_m"]
+    now["cond_len"] = now["length_m"].where(now["condition_score"].notna(), 0)
+    segs = now.groupby("segment", observed=True).agg(
+        pipes=("pipe_id", "size"), length_m=("length_m", "sum"), expected=("expected", "sum"),
+        breaks_all=("breaks_all", "sum"), breaks_5y=("breaks_5y", "sum"), oldest=("install_year", "min"),
+        cond_x_len=("cond_x_len", "sum"), cond_len=("cond_len", "sum"),
+    )
+    main_mat = now.groupby(["segment", "material"], observed=True)["length_m"].sum().reset_index()
+    main_mat = main_mat.sort_values("length_m").drop_duplicates("segment", keep="last").set_index("segment")["material"]
+    segs["material"] = main_mat
+    segs["condition"] = segs["cond_x_len"] / segs["cond_len"].replace(0, np.nan)
+    segs["street"] = street_names(raw_breaks).reindex(segs.index).fillna("")
+    segs["per_km"] = segs["expected"] / (segs["length_m"].clip(lower=10) / 1000)
+    # Very short segments are stubs, not projects: rank segments of at least 50 m.
+    ranked = segs[segs["length_m"] >= 50].sort_values("per_km", ascending=False)
+    top = ranked[ranked["length_m"].cumsum() <= 0.10 * now["length_m"].sum()]
+    top_pipes = now[now["segment"].isin(top.index)]
+    mix = top_pipes.groupby("material", observed=True)["length_m"].sum().div(top_pipes["length_m"].sum())
+    mix = mix.sort_values(ascending=False)
+    head = ranked.head(15)
+    out += [
+        f"## Current ranking ({data_end.date()} onward)",
+        "",
+        f"Trained on snapshots {closed.start} to {closed.stop - 1}, ranked by road segment (at least 50 m). "
+        f"The riskiest 10% of the network is {top['length_m'].sum() / 1000:,.0f} km on {len(top):,} segments, "
+        f"expected to carry {top['expected'].sum() / now['expected'].sum():.0%} of the next {WINDOW_YEARS} years' "
+        f"breaks on pipes in service ({top['expected'].sum():.0f} of {now['expected'].sum():.0f}). By length it is "
+        + ", ".join(f"{v:.0%} {m}" for m, v in mix.head(3).items()) + ".",
+        "",
+        "| segment | street (from break records) | pipes | m | main material | oldest | past breaks | last 5 y "
+        "| expected next 3 y | per km | City condition |",
+        "|---|---|---:|---:|---|---:|---:|---:|---:|---:|---:|",
+        *[f"| {i} | {r.street} | {r.pipes} | {r.length_m:.0f} | {r.material} | {r.oldest:.0f} | {r.breaks_all:.0f} | "
+          f"{r.breaks_5y:.0f} | {r.expected:.2f} | {r.per_km:.1f} | "
+          f"{'' if pd.isna(r.condition) else f'{r.condition:.1f}'} |" for i, r in head.iterrows()],
+        "",
+        "## Limitations",
+        "",
+        "- Only pipes in service today are in the inventory. Older snapshots miss pipes that broke and were "
+        "replaced, so training sees a network that looks safer than it was.",
+        "- Break records before 2000 are sparse, so history features for older snapshots are thinner.",
+        "- There is no soil, pressure, traffic or temperature data at pipe level. Break season and winter "
+        "severity drive yearly totals but not which pipe breaks.",
+        "- Road segments approximate renewal projects. A real programme would also weigh criticality, "
+        "road works already planned, and the cost per metre.",
+        "",
+    ]
+    return "\n".join(out)
+
+
+def write_report(path: Path = Path("reports/water-main-risk.md"), log: Callable[[str], None] = print) -> Path:
+    text = build_report(store.load("water_mains"), store.load("water_main_breaks"), log=log)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+    return path
