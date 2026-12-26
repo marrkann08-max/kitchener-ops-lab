@@ -18,7 +18,7 @@ Kitchener's [Digital Kitchener 2.0](https://www.kitchener.ca/digitalkitchener) s
 | 1. Data pipeline: reproducible downloads, licences, quality report | **Done** |
 | 2. Contact-centre demand forecasting and staffing | **Done**, [report](reports/demand-forecast.md) |
 | 3. Water main break risk, compared with the City's condition score | **Done**, [report](reports/water-main-risk.md) |
-| 4. Facility energy benchmarking, weather-normalized | Next |
+| 4. Facility energy benchmarking, weather-normalized | **Done**, [report](reports/facility-energy.md) |
 
 ## Results
 
@@ -53,6 +53,15 @@ Each pipe's breaks over the next 3 years, predicted from breaks before a cutoff 
 
 - Breaks on pipes that have since been replaced (17%) can't be targets, but they still count as breaks near each pipe.
 - The current ranking is by road segment, because pipes are renewed a street at a time. The riskiest 10% of the network (94 km) is 71% cast iron and is expected to carry about half of the next three years' breaks.
+
+### Facility energy ([report](reports/facility-energy.md))
+
+Yearly energy for about 85 City facilities, 2021–2025, restated at normal weather and compared with similar buildings.
+
+- **Weather sensitivity, estimated within buildings:** gas rises 0.75% for each 1% more heating degree days (± 0.20). Electricity barely responds to cooling degree days (0.14%). 2021 is left out because COVID closures were still lowering use.
+- **Flat use:** for the 53 buildings that reported every year, weather-normalized energy changed +0.7% from 2022 to 2025.
+- **Room to save:** bringing every facility above its peer-group median down to that median would save about 21,700 GJ a year, 13% of those buildings' energy. City Hall, Forest Heights Pool and Library, and Centre In The Square carry the most energy above their peers.
+- **Data checks:** pumping and wastewater sites (26) are tracked by trend only, since their energy follows pumped volume. Facilities whose floor area moves between years, or whose intensity is over 3× their peers', are listed as data to check rather than as waste.
 
 ## Data
 
@@ -97,6 +106,7 @@ kops fetch     # download everything into data/ (a few minutes)
 kops check     # rewrite reports/data-quality.md
 kops forecast  # backtest the demand models (about 7 minutes), rewrite reports/demand-forecast.md
 kops risk      # backtest the break risk model (about 1 minute), rewrite reports/water-main-risk.md
+kops energy    # benchmark facility energy (seconds), rewrite reports/facility-energy.md
 pytest         # tests use fakes and synthetic data, never the live servers
 ```
 
