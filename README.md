@@ -16,9 +16,43 @@ Kitchener's [Digital Kitchener 2.0](https://www.kitchener.ca/digitalkitchener) s
 | Stage | Status |
 | --- | --- |
 | 1. Data pipeline: reproducible downloads, licences, quality report | **Done** |
-| 2. Contact-centre demand forecasting and staffing | Next |
-| 3. Water main break risk, compared with the City's condition score | Planned |
-| 4. Facility energy benchmarking, weather-normalized | Planned |
+| 2. Contact-centre demand forecasting and staffing | **Done**, [report](reports/demand-forecast.md) |
+| 3. Water main break risk, compared with the City's condition score | **Done**, [report](reports/water-main-risk.md) |
+| 4. Facility energy benchmarking, weather-normalized | Next |
+
+## Results
+
+### Contact-centre demand ([report](reports/demand-forecast.md))
+
+Daily requests forecast with gradient boosting (Poisson loss), refit every Monday and backtested on every day from January 2024 to April 2025.
+
+| Next-day forecast | Daily error (WAPE) | Weekly error | Bias |
+| --- | ---: | ---: | ---: |
+| Same weekday last week | 45.2% | 21.4% | -0.6% |
+| Mean of last 4 same weekdays | 42.1% | 23.6% | -0.7% |
+| **Gradient boosting** | **34.9%** | **17.3%** | **-0.2%** |
+
+- The 80% prediction interval is calibrated on the model's own recent errors (conformal prediction) and covers 81% of days. The raw quantile models covered 70%.
+- **The published timestamps are local time labelled as UTC.** Treating them as UTC moves every request 4–5 hours earlier. The raw values peak 9am–4pm and don't shift with daylight saving time.
+- About a dozen weekdays a year since 2022 drop below 40% of normal volume across the whole day: likely closures, flagged from past data only and scored separately.
+- Observed weather does not improve daily accuracy. Storm surges are the biggest misses.
+- Forecasts turn into staff via Erlang C and an integer program for shift start times. Handle time, service level and shrinkage are stated assumptions, since the open data has no call or staffing figures.
+
+### Water main break risk ([report](reports/water-main-risk.md))
+
+Each pipe's breaks over the next 3 years, predicted from breaks before a cutoff date only. The score is the share of those breaks found in the riskiest 10% of network length, the way a renewal budget is spent.
+
+| Ranking | 2021–23 breaks | 2024–26 breaks |
+| --- | ---: | ---: |
+| Pipe age | 29% | 24% |
+| Past breaks on the pipe | 49% | 46% |
+| **Gradient boosting (public data only)** | **51%** | **52%** |
+| City condition score (today's value) | 76%* | 53%* |
+
+\*The City's score is today's value, so it has already seen the breaks inside both test windows. It is an optimistic comparison, not a fair one. The model gets close to it on the latest window using only the history available at each cutoff.
+
+- Breaks on pipes that have since been replaced (17%) can't be targets, but they still count as breaks near each pipe.
+- The current ranking is by road segment, because pipes are renewed a street at a time. The riskiest 10% of the network (94 km) is 71% cast iron and is expected to carry about half of the next three years' breaks.
 
 ## Data
 
@@ -61,7 +95,9 @@ pip install -e . pytest ruff
 kops sources   # what is available and what is downloaded
 kops fetch     # download everything into data/ (a few minutes)
 kops check     # rewrite reports/data-quality.md
-pytest         # tests use fakes, never the live servers
+kops forecast  # backtest the demand models (about 7 minutes), rewrite reports/demand-forecast.md
+kops risk      # backtest the break risk model (about 1 minute), rewrite reports/water-main-risk.md
+pytest         # tests use fakes and synthetic data, never the live servers
 ```
 
 Downloads are cached in `data/` with a manifest recording each file's source URL, licence, download time, row count and SHA-256 checksum. `kops fetch --force` refreshes them.
@@ -70,6 +106,7 @@ Downloads are cached in `data/` with a manifest recording each file's source URL
 
 - **ArcGIS layers** are read page by page in object-ID order, then the row count is checked against the server's total, so a dropped page fails loudly instead of silently shrinking the data.
 - **Weather** comes from three airport stations that replaced one another (1970, 2002, 2010). Their records are stitched into one daily series, preferring the newest station where they overlap.
+- **Backtests never look ahead.** Demand lags are always at least the forecast horizon old; pipe features use only breaks before each snapshot date; and models are trained only on windows that had closed by the test date.
 - **Energy** comes from Ontario's yearly public-sector reports. Only the City of Kitchener's facilities are kept, under stable column names, because the source column names change between years.
 
 ## Disclaimer
