@@ -1,0 +1,50 @@
+"""The ``kops`` command."""
+from __future__ import annotations
+
+import argparse
+import sys
+
+from .data import store
+from .data.sources import SOURCES
+
+
+def cmd_sources(args) -> int:
+    manifest = store.read_manifest()
+    for s in SOURCES.values():
+        rows = manifest.get(s.name, {}).get("rows")
+        status = f"{rows:,} rows" if rows is not None else "not downloaded"
+        print(f"{s.name:<26} {status:<16} {s.publisher}: {s.title}")
+    return 0
+
+
+def cmd_fetch(args) -> int:
+    store.fetch(args.names or None, force=args.force)
+    return 0
+
+
+def cmd_check(args) -> int:
+    from .data.quality import write_report
+
+    path = write_report()
+    print(f"Wrote {path}")
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    p = argparse.ArgumentParser(prog="kops", description="Kitchener Operations Lab")
+    sub = p.add_subparsers(dest="command", required=True)
+    sub.add_parser("sources", help="list data sources and what is downloaded").set_defaults(func=cmd_sources)
+    f = sub.add_parser("fetch", help="download sources into data/")
+    f.add_argument("names", nargs="*", help="sources to fetch (default: all)")
+    f.add_argument("--force", action="store_true", help="download again even if cached")
+    f.set_defaults(func=cmd_fetch)
+    sub.add_parser("check", help="write the data quality report").set_defaults(func=cmd_check)
+    args = p.parse_args(argv)
+    try:
+        return args.func(args)
+    except (KeyError, FileNotFoundError) as e:
+        p.exit(1, f"kops: error: {e}\n")
+
+
+if __name__ == "__main__":
+    sys.exit(main())
