@@ -95,6 +95,10 @@ def lag_features(y: pd.Series, horizon: int) -> pd.DataFrame:
     f["mean_91d"] = y.shift(horizon).rolling(91, min_periods=30).mean()
     same_dow = [y.shift(weekly + 7 * k) for k in range(4)]
     f["mean_same_weekday_4w"] = pd.concat(same_dow, axis=1).mean(axis=1)
+    # The most recent known day and week, and whether the last week ran above or below the month.
+    f["last_known"] = y.shift(horizon)
+    f["mean_7d"] = y.shift(horizon).rolling(7, min_periods=4).mean()
+    f["ratio_7_28"] = f["mean_7d"] / f["mean_28d"].where(f["mean_28d"] > 0)
     return f
 
 

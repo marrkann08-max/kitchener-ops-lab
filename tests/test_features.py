@@ -28,6 +28,9 @@ def test_lags_never_look_inside_the_horizon():
     day = pd.Timestamp("2024-02-20")  # y = 50
     assert f.loc[day, "lag_same_weekday"] == 43
     assert f.loc[day, "mean_28d"] == np.mean(np.arange(16, 44))
+    assert f.loc[day, "last_known"] == 43
+    assert f.loc[day, "mean_7d"] == np.mean(np.arange(37, 44))
+    assert f.loc[day, "ratio_7_28"] == f.loc[day, "mean_7d"] / f.loc[day, "mean_28d"]
     f10 = lag_features(y, horizon=10)
     assert f10.loc[day, "lag_same_weekday"] == 36  # 14 days back keeps the weekday
 
