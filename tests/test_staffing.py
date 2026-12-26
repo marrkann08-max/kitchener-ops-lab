@@ -1,0 +1,59 @@
+import pandas as pd
+import pytest
+
+from kitchener_ops.demand.staffing import (
+    ServiceTarget,
+    agents_needed,
+    erlang_c,
+    hourly_profile,
+    hourly_requirement,
+    plan_shifts,
+    service_level,
+)
+
+
+def test_erlang_c_matches_textbook_value():
+    # 2 Erlangs offered to 3 agents: P(wait) = 4/9
+    assert erlang_c(3, 2.0) == pytest.approx(4 / 9)
+    assert erlang_c(2, 2.0) == 1.0
+    assert erlang_c(5, 0.0) == 0.0
+
+
+def test_agents_needed_is_the_smallest_that_meets_the_target():
+    t = ServiceTarget(handle_minutes=5, answer_within_s=20, service_level=0.8)
+    n = agents_needed(100, t)  # 100 contacts/hour * 5 min = 8.33 Erlangs
+    assert service_level(n, 100 * 5 / 60, 300, 20) >= 0.8
+    assert service_level(n - 1, 100 * 5 / 60, 300, 20) < 0.8
+    assert agents_needed(0, t) == 0
+
+
+def test_more_demand_never_needs_fewer_agents():
+    t = ServiceTarget()
+    counts = [agents_needed(c, t) for c in range(0, 200, 5)]
+    assert counts == sorted(counts)
+
+
+def test_hourly_profile_rows_sum_to_one():
+    idx = pd.date_range("2024-01-01", periods=24 * 28, freq="h")
+    hourly = pd.Series((idx.hour >= 9) & (idx.hour < 17), index=idx).astype(float)
+    p = hourly_profile(hourly, weeks=2)
+    assert p.sum(axis=1).round(9).eq(1).all()
+    assert p.loc[0, 9] == pytest.approx(1 / 8)
+
+
+def test_requirement_applies_shrinkage():
+    profile = pd.DataFrame(0.0, index=range(7), columns=range(24))
+    profile[10] = 1.0
+    req = hourly_requirement(pd.Series([60.0], index=[pd.Timestamp("2024-01-01")]), profile,
+                             ServiceTarget(shrinkage=0.5), open_hours=range(10, 11))
+    assert req.loc[0, "scheduled"] == 2 * req.loc[0, "on_phone"]
+
+
+def test_plan_shifts_covers_every_hour_with_fewest_staff():
+    need = pd.Series([2, 3, 3, 4, 4, 3, 2, 2, 1, 1], index=range(8, 18))
+    plan = plan_shifts(need, shift_hours=8)
+    covered = pd.Series(0, index=need.index)
+    for start, n in plan.items():
+        covered[(covered.index >= start) & (covered.index < start + 8)] += n
+    assert (covered >= need).all()
+    assert plan.sum() == 4  # the peak of 4 sets the minimum; starts at 8, 8, 9 and 10 reach every hour
