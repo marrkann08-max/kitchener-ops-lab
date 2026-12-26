@@ -58,6 +58,13 @@ def fmt_table(df: pd.DataFrame, pct_cols=(), dec_cols=()) -> str:
     return "\n".join(lines)
 
 
+def change(reduction: float, fmt: str = ".0%") -> str:
+    """Describe a relative error reduction in words."""
+    if abs(reduction) < 0.0005:
+        return "does not change"
+    return f"cuts {reduction:{fmt}} off" if reduction > 0 else f"adds {-reduction:{fmt}} to"
+
+
 def build_report(requests: pd.DataFrame, weather: pd.DataFrame, log: Callable[[str], None] = print) -> tuple[str, dict]:
     y = daily_counts(requests)["requests"]
     results = {}
@@ -135,8 +142,8 @@ def build_report(requests: pd.DataFrame, weather: pd.DataFrame, log: Callable[[s
     with_weather = score_table(results["next day + weather"]).loc["Gradient boosting", "WAPE"]
     wx_gain = 1 - with_weather / base.loc["Gradient boosting", "WAPE"]
     out += [
-        f"Next-day gradient boosting changes daily error by {-gain:+.0%} against the best baseline. "
-        f"Adding observed weather, an upper bound on what a weather forecast could add, changes it by {-wx_gain:+.1%}.",
+        f"Next-day gradient boosting {change(gain)} daily error against the best baseline. Adding observed "
+        f"weather, an upper bound on what a weather forecast could add, {change(wx_gain, '.1%')} it.",
         "",
         "### Prediction interval (next day)",
         "",
@@ -155,16 +162,14 @@ def build_report(requests: pd.DataFrame, weather: pd.DataFrame, log: Callable[[s
         "|---|---|---:|---:|---:|---|",
         *miss_lines,
         "",
-        "## Limitations",
-        "",
         "## From forecast to staff",
         "",
         "The last backtest week turned into a staffing plan. Each day's forecast is spread over the hours using "
         "the weekday's hourly pattern from the 12 weeks before, Erlang C gives the agents needed on the phones each "
         "hour, shrinkage turns that into staff to schedule, and an integer program picks the fewest "
-        f"{8}-hour shifts that cover every hour.",
+        "8-hour shifts that cover every hour.",
         "",
-        f"Assumptions, since the open data has no call or staffing figures: open {8}:00 to 17:00, "
+        f"Assumptions, since the open data has no call or staffing figures: open 8:00 to 17:00, "
         f"{target.handle_minutes:g} minutes handle time, {target.service_level:.0%} of contacts answered within "
         f"{target.answer_within_s:g} seconds, {target.shrinkage:.0%} shrinkage, {target.contacts_per_request:g} "
         "contact per logged request.",
@@ -178,8 +183,9 @@ def build_report(requests: pd.DataFrame, weather: pd.DataFrame, log: Callable[[s
         f"- The public extract ends on {y.index[-1].date()}, so the model cannot be checked against later demand.",
         "- Snowstorms and one-off surges drive the biggest misses (see the table above). "
         "Daily weather totals do not capture them well; storm warnings or hourly snowfall might.",
-        f"- The next-day forecast is {abs(bias):.0%} too {'low' if bias < 0 else 'high'} on average"
-        + (": the training years include a steep decline that slowed during the test period." if bias < -0.03 else "."),
+        (f"- The next-day forecast is close to unbiased ({bias:+.1%}) over the test period, but demand moved a "
+         "lot between years, so the level needs watching after any service change." if abs(bias) < 0.02 else
+         f"- The next-day forecast is {abs(bias):.0%} too {'low' if bias < 0 else 'high'} on average."),
         "- Staffing numbers depend entirely on the assumptions above and are a method demonstration, not a roster.",
         "",
     ]

@@ -32,3 +32,4 @@ def test_build_report_has_every_section(monkeypatch):
                     "## Limitations"):
         assert heading in text
     assert "nan" not in text.lower()
+    assert text.count("## Limitations") == 1
