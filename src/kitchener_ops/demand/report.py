@@ -14,6 +14,7 @@ from .series import daily_counts, hourly_counts
 from .staffing import ServiceTarget, hourly_profile, week_plan
 
 TEST_START = "2024-01-01"
+WARMUP_START = "2023-07-03"  # forecasts from here give the interval calibration six months of history
 RUNS = {  # label: (horizon, use weather)
     "next day": (1, False),
     "next day + weather": (1, True),
@@ -62,10 +63,12 @@ def build_report(requests: pd.DataFrame, weather: pd.DataFrame, log: Callable[[s
     results = {}
     for label, (h, wx) in RUNS.items():
         log(f"backtest: {label}")
-        results[label] = backtest(y, TEST_START, horizon=h, daily_weather=weather if wx else None)
+        bt = backtest(y, WARMUP_START, horizon=h, daily_weather=weather if wx else None)
+        results[label] = bt[bt.index >= TEST_START]
 
     nd = results["next day"]
-    iv = interval_scores(nd["actual"], nd["q10"], nd["q90"])
+    raw_iv = interval_scores(nd["actual"], nd["q10"], nd["q90"])
+    iv = interval_scores(nd["actual"], nd["lo"], nd["hi"])
     pin = {q: pinball(nd["actual"], nd[f"q{q}"], q / 100) for q in (10, 90)}
     test_days = len(nd)
     flagged = int(nd["low_day"].sum())
@@ -93,7 +96,7 @@ def build_report(requests: pd.DataFrame, weather: pd.DataFrame, log: Callable[[s
 
     miss = nd.assign(err=nd["mean"] - nd["actual"]).reindex((nd["mean"] - nd["actual"]).abs().nlargest(8).index)
     miss_lines = [
-        f"| {d.date()} | {d.day_name()[:3]} | {r.actual:.0f} | {r['mean']:.0f} | {r.q10:.0f}–{r.q90:.0f} "
+        f"| {d.date()} | {d.day_name()[:3]} | {r.actual:.0f} | {r['mean']:.0f} | {r.lo:.0f}–{r.hi:.0f} "
         f"| {'yes' if r.low_day else ''} |"
         for d, r in miss.iterrows()
     ]
@@ -137,8 +140,10 @@ def build_report(requests: pd.DataFrame, weather: pd.DataFrame, log: Callable[[s
         "",
         "### Prediction interval (next day)",
         "",
-        f"The 10% to 90% interval should contain 80% of days. It contains {iv['coverage']:.1%}, "
-        f"with a mean width of {iv['mean_width']:.0f} requests. Pinball loss: {pin[10]:.1f} (10%), {pin[90]:.1f} (90%).",
+        f"An 80% interval should contain 80% of days. The raw 10% and 90% quantile models contain "
+        f"{raw_iv['coverage']:.1%} (mean width {raw_iv['mean_width']:.0f} requests; pinball loss {pin[10]:.1f} and "
+        f"{pin[90]:.1f}). After conformal calibration on the previous 26 weeks of out-of-sample errors, the interval "
+        f"contains {iv['coverage']:.1%} with a mean width of {iv['mean_width']:.0f} requests.",
         "",
         "### By day of week (next day)",
         "",
