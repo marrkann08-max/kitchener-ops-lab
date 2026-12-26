@@ -1,0 +1,98 @@
+"""Gradient boosted daily demand model with prediction intervals, and a rolling backtest."""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+
+import numpy as np
+import pandas as pd
+from sklearn.ensemble import HistGradientBoostingRegressor
+
+from . import features as F
+from .baselines import BASELINES
+
+LAGS = ["lag_same_weekday", "lag_same_weekday_2", "mean_28d", "mean_91d", "mean_same_weekday_4w"]
+CATEGORICAL = {"day_of_week", "month"}
+TRAIN_START = pd.Timestamp("2019-09-01")  # first day with a full 91 days of history
+
+
+def low_days(y: pd.Series, threshold: float = 0.4) -> pd.Series:
+    """Ordinary weekdays where fewer than ``threshold`` of the usual requests were logged.
+
+    "Usual" is the median of the previous four same weekdays, so the flag only uses the past.
+    These look like closures or reduced service rather than low demand: the requests are
+    spread over the whole day, and most fall on Fridays and in summer.
+    """
+    cal = F.calendar_features(y.index)
+    ordinary = (cal.day_of_week < 5) & (cal.holiday == 0) & (cal.bridge_day == 0) & (cal.winter_break == 0)
+    usual = pd.concat([y.shift(7 * k) for k in range(1, 5)], axis=1).median(axis=1)
+    return (ordinary & (y < threshold * usual)).rename("low_day")
+
+
+@dataclass
+class DemandModel:
+    """Poisson point forecast plus quantile models for a prediction interval."""
+
+    columns: list[str]
+    quantiles: tuple[float, ...] = (0.1, 0.9)
+    max_iter: int = 300
+    learning_rate: float = 0.05
+    random_state: int = 0
+    models: dict = field(default_factory=dict, repr=False)
+
+    def _estimator(self, loss: str, quantile: float | None = None) -> HistGradientBoostingRegressor:
+        kw = {"quantile": quantile} if quantile is not None else {}
+        return HistGradientBoostingRegressor(
+            loss=loss, max_iter=self.max_iter, learning_rate=self.learning_rate, min_samples_leaf=20,
+            categorical_features=[c in CATEGORICAL for c in self.columns], random_state=self.random_state, **kw,
+        )
+
+    def fit(self, X: pd.DataFrame, y: pd.Series) -> DemandModel:
+        X = X[self.columns]
+        self.models = {"mean": self._estimator("poisson").fit(X, y)}
+        for q in self.quantiles:
+            self.models[f"q{round(q * 100):02d}"] = self._estimator("quantile", q).fit(X, y)
+        return self
+
+    def predict(self, X: pd.DataFrame) -> pd.DataFrame:
+        X = X[self.columns]
+        out = pd.DataFrame({name: m.predict(X) for name, m in self.models.items()}, index=X.index)
+        q = [c for c in out.columns if c != "mean"]
+        # Quantile models are fit separately, so keep the interval ordered and non-negative.
+        out[q] = np.sort(np.maximum(out[q].to_numpy(), 0), axis=1)
+        return out
+
+
+def feature_columns(weather: bool) -> list[str]:
+    return F.CALENDAR + LAGS + (F.WEATHER if weather else [])
+
+
+def backtest(y: pd.Series, start: str | pd.Timestamp, horizon: int = 7, daily_weather: pd.DataFrame | None = None,
+             end: str | pd.Timestamp | None = None, **model_kw) -> pd.DataFrame:
+    """Refit every Monday on all earlier days, then forecast the next seven days.
+
+    Each forecast for day ``d`` uses features that are at least ``horizon`` days old, so the
+    result is what a ``horizon``-day-ahead forecast would have been. Returns one row per test
+    day with the actual value, the model forecast and interval, each baseline, and the
+    ``low_day`` flag.
+    """
+    y = y.astype(float)
+    X = F.build(y, daily_weather, horizon)
+    cols = feature_columns(daily_weather is not None)
+    start = pd.Timestamp(start)
+    end = pd.Timestamp(end) if end is not None else y.index[-1]
+    first_monday = start + pd.Timedelta(days=(7 - start.day_of_week) % 7)
+    origins = [start] if first_monday > start else []
+    origins += list(pd.date_range(first_monday, end, freq="W-MON"))
+    parts = []
+    for i, o in enumerate(origins):
+        stop = origins[i + 1] if i + 1 < len(origins) else end + pd.Timedelta(days=1)
+        train = (X.index >= TRAIN_START) & (X.index < o) & X["mean_91d"].notna()
+        test = (X.index >= o) & (X.index < stop)
+        model = DemandModel(cols, **model_kw).fit(X.loc[train], y[train])
+        parts.append(model.predict(X.loc[test]))
+    out = pd.concat(parts)
+    out.insert(0, "actual", y[out.index])
+    for name, f in BASELINES.items():
+        out[name] = f(y, horizon)[out.index]
+    out["low_day"] = low_days(y)[out.index]
+    return out
