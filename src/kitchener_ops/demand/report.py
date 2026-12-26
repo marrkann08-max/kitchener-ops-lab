@@ -10,7 +10,8 @@ import pandas as pd
 from ..data import store
 from .metrics import interval_scores, pinball, point_scores
 from .model import backtest
-from .series import daily_counts
+from .series import daily_counts, hourly_counts
+from .staffing import ServiceTarget, hourly_profile, week_plan
 
 TEST_START = "2024-01-01"
 RUNS = {  # label: (horizon, use weather)
@@ -78,6 +79,18 @@ def build_report(requests: pd.DataFrame, weather: pd.DataFrame, log: Callable[[s
     dow["WAPE"] = by_dow["err"].sum() / by_dow["actual"].sum()
     dow = dow.reindex(["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"])
 
+    target = ServiceTarget()
+    last_week = nd.index[-1].normalize() - pd.Timedelta(days=6)
+    hourly = hourly_counts(requests)["requests"]
+    profile = hourly_profile(hourly[hourly.index < last_week])
+    plan = week_plan(nd.loc[nd.index >= last_week, "mean"], profile, target)
+    plan_lines = [
+        f"| {d.date()} {d.day_name()[:3]} | {r.forecast:.0f} | {r['peak contacts/hour']:.1f} | {r['peak on phones']} "
+        f"| {r.staff} | {r['shift starts']} |"
+        for d, r in plan.iterrows()
+    ]
+    bias = point_scores(nd["actual"], nd["mean"])["bias"]
+
     miss = nd.assign(err=nd["mean"] - nd["actual"]).reindex((nd["mean"] - nd["actual"]).abs().nlargest(8).index)
     miss_lines = [
         f"| {d.date()} | {d.day_name()[:3]} | {r.actual:.0f} | {r['mean']:.0f} | {r.q10:.0f}–{r.q90:.0f} "
@@ -139,10 +152,30 @@ def build_report(requests: pd.DataFrame, weather: pd.DataFrame, log: Callable[[s
         "",
         "## Limitations",
         "",
-        "- The public extract ends on 2025-04-28, so the model cannot be checked against later demand.",
+        "## From forecast to staff",
+        "",
+        "The last backtest week turned into a staffing plan. Each day's forecast is spread over the hours using "
+        "the weekday's hourly pattern from the 12 weeks before, Erlang C gives the agents needed on the phones each "
+        "hour, shrinkage turns that into staff to schedule, and an integer program picks the fewest "
+        f"{8}-hour shifts that cover every hour.",
+        "",
+        f"Assumptions, since the open data has no call or staffing figures: open {8}:00 to 17:00, "
+        f"{target.handle_minutes:g} minutes handle time, {target.service_level:.0%} of contacts answered within "
+        f"{target.answer_within_s:g} seconds, {target.shrinkage:.0%} shrinkage, {target.contacts_per_request:g} "
+        "contact per logged request.",
+        "",
+        "| day | forecast requests | peak contacts/hour | peak agents on phones | staff | shift starts |",
+        "|---|---:|---:|---:|---:|---|",
+        *plan_lines,
+        "",
+        "## Limitations",
+        "",
+        f"- The public extract ends on {y.index[-1].date()}, so the model cannot be checked against later demand.",
         "- Snowstorms and one-off surges drive the biggest misses (see the table above). "
         "Daily weather totals do not capture them well; storm warnings or hourly snowfall might.",
-        "- The forecast is too low on average because the training years include a steep decline that slowed in 2024-2025.",
+        f"- The next-day forecast is {abs(bias):.0%} too {'low' if bias < 0 else 'high'} on average"
+        + (": the training years include a steep decline that slowed during the test period." if bias < -0.03 else "."),
+        "- Staffing numbers depend entirely on the assumptions above and are a method demonstration, not a roster.",
         "",
     ]
     return "\n".join(out), results

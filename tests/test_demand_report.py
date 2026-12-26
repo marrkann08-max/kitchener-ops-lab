@@ -28,6 +28,7 @@ def test_build_report_has_every_section(monkeypatch):
     text, results = report.build_report(synthetic_requests(), synthetic_weather(), log=lambda _: None)
     assert set(results) == set(report.RUNS)
     for heading in ("## Accuracy", "### Next day (1-day horizon)", "### Week ahead (7-day horizon)",
-                    "### Prediction interval", "### By day of week", "### Largest misses", "## Limitations"):
+                    "### Prediction interval", "### By day of week", "### Largest misses", "## From forecast to staff",
+                    "## Limitations"):
         assert heading in text
     assert "nan" not in text.lower()
