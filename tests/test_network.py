@@ -46,3 +46,9 @@ def test_main_breaks_links_only_current_pipes_and_skips_service_breaks():
     assert len(out) == 2
     assert out["date"].tolist() == [pd.Timestamp("2019-03-01"), pd.Timestamp("2020-01-05")]
     assert out["pipe_id"].isna().tolist() == [True, False]
+
+
+def test_pipes_without_length_are_dropped():
+    m = mains_frame()
+    m.loc[1, "Shape__Length"] = float("nan")
+    assert pipes(m)["pipe_id"].tolist() == [1]

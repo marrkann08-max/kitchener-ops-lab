@@ -39,7 +39,10 @@ def point(geometry: str | None) -> tuple[float, float]:
 
 
 def pipes(mains: pd.DataFrame) -> pd.DataFrame:
-    """One row per current pipe with the attributes the risk model uses."""
+    """One row per current pipe with the attributes the risk model uses.
+
+    Pipes without a length (no geometry) are dropped: risk is ranked per kilometre.
+    """
     centre = np.array([path_centre(g) for g in mains["geometry"]]) if "geometry" in mains else np.full((len(mains), 2), np.nan)
     x, y = to_metres(centre[:, 0], centre[:, 1])
     out = pd.DataFrame({
@@ -54,7 +57,7 @@ def pipes(mains: pd.DataFrame) -> pd.DataFrame:
         "condition_score": mains["CONDITION_SCORE"].where(mains["CONDITION_SCORE"] >= 0),
         "x": x, "y": y,
     })
-    return out.drop_duplicates("pipe_id").reset_index(drop=True)
+    return out.dropna(subset=["length_m"]).drop_duplicates("pipe_id").reset_index(drop=True)
 
 
 def main_breaks(breaks: pd.DataFrame, pipe_ids) -> pd.DataFrame:
