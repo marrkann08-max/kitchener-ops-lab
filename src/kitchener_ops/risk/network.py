@@ -57,6 +57,10 @@ def pipes(mains: pd.DataFrame) -> pd.DataFrame:
         "condition_score": mains["CONDITION_SCORE"].where(mains["CONDITION_SCORE"] >= 0),
         "x": x, "y": y,
     })
+    # Pipes on the same road segment are renewed together. Segment 0 means unassigned:
+    # those pipes stand alone.
+    seg = pd.to_numeric(mains.get("ROADSEGMENTID", pd.Series(0, index=mains.index)), errors="coerce").fillna(0)
+    out["segment"] = np.where(seg > 0, "R" + seg.astype("int64").astype(str), "P" + out["pipe_id"].astype(str))
     return out.dropna(subset=["length_m"]).drop_duplicates("pipe_id").reset_index(drop=True)
 
 
@@ -70,3 +74,12 @@ def main_breaks(breaks: pd.DataFrame, pipe_ids) -> pd.DataFrame:
     out = pd.DataFrame({"date": date.to_numpy(), "asset_id": asset.to_numpy(), "x": x, "y": y})
     out["pipe_id"] = out["asset_id"].where(out["asset_id"].isin(set(pipe_ids)))
     return out.dropna(subset=["date"]).sort_values("date").reset_index(drop=True)
+
+
+def street_names(breaks: pd.DataFrame) -> pd.Series:
+    """Most common street recorded on breaks for each road segment, as ``R<id>`` -> name."""
+    b = breaks.dropna(subset=["ROADSEGMENTID", "STREET"])
+    b = b[(b["ROADSEGMENTID"] > 0) & (b["STREET"].str.strip().str.upper() != "NA")]
+    names = b.groupby(b["ROADSEGMENTID"].astype("int64"))["STREET"].agg(lambda s: s.mode().iat[0])
+    names.index = "R" + names.index.astype(str)
+    return names.str.title()
