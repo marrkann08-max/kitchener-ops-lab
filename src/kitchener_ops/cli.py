@@ -30,6 +30,14 @@ def cmd_check(args) -> int:
     return 0
 
 
+def cmd_forecast(args) -> int:
+    from .demand.report import write_report
+
+    path = write_report()
+    print(f"Wrote {path}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="kops", description="Kitchener Operations Lab")
     sub = p.add_subparsers(dest="command", required=True)
@@ -39,6 +47,7 @@ def main(argv: list[str] | None = None) -> int:
     f.add_argument("--force", action="store_true", help="download again even if cached")
     f.set_defaults(func=cmd_fetch)
     sub.add_parser("check", help="write the data quality report").set_defaults(func=cmd_check)
+    sub.add_parser("forecast", help="backtest the demand models and write the forecast report").set_defaults(func=cmd_forecast)
     args = p.parse_args(argv)
     try:
         return args.func(args)
