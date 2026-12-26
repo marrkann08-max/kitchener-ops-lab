@@ -101,3 +101,17 @@ def plan_shifts(requirement: pd.Series, shift_hours: int = 8,
     if not res.success:
         raise ValueError(f"no shift plan covers the requirement: {res.message}")
     return pd.Series(np.round(res.x).astype(int), index=pd.Index(starts, name="start_hour"), name="staff")
+
+
+def week_plan(daily_forecast: pd.Series, profile: pd.DataFrame, target: ServiceTarget = ServiceTarget(),
+              open_hours: range = range(8, 17), shift_hours: int = 8) -> pd.DataFrame:
+    """One row per forecast day: demand, peak agents needed, staff to schedule and their shift starts."""
+    req = hourly_requirement(daily_forecast, profile, target, open_hours)
+    rows = []
+    for day, g in req.groupby("date"):
+        need = g.set_index("hour")["scheduled"]
+        plan = plan_shifts(need, shift_hours=shift_hours)
+        starts = ", ".join(f"{n}×{h:02d}:00" for h, n in plan.items() if n)
+        rows.append({"date": day, "forecast": daily_forecast[day], "peak contacts/hour": g["contacts"].max(),
+                     "peak on phones": g["on_phone"].max(), "staff": int(plan.sum()), "shift starts": starts or "none"})
+    return pd.DataFrame(rows).set_index("date")

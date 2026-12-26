@@ -57,3 +57,15 @@ def test_plan_shifts_covers_every_hour_with_fewest_staff():
         covered[(covered.index >= start) & (covered.index < start + 8)] += n
     assert (covered >= need).all()
     assert plan.sum() == 4  # the peak of 4 sets the minimum; starts at 8, 8, 9 and 10 reach every hour
+
+
+def test_week_plan_has_a_row_per_day_and_staffs_busier_days_more():
+    from kitchener_ops.demand.staffing import week_plan
+
+    profile = pd.DataFrame(0.0, index=range(7), columns=range(24))
+    profile[list(range(8, 17))] = 1 / 9
+    days = pd.date_range("2024-01-01", periods=2)
+    plan = week_plan(pd.Series([90.0, 400.0], index=days), profile)
+    assert list(plan.index) == list(days)
+    assert plan.loc[days[1], "staff"] > plan.loc[days[0], "staff"]
+    assert "×08:00" in plan.loc[days[0], "shift starts"]
