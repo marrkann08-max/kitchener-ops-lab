@@ -61,16 +61,20 @@ def fit_elasticity(df: pd.DataFrame, energy: str, driver: str, group: str = "pm_
     return Elasticity(beta, se, len(g))
 
 
-def weather_normalize(energy: pd.DataFrame, daily_weather: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
+def weather_normalize(energy: pd.DataFrame, daily_weather: pd.DataFrame,
+                      fit_on: pd.Series | None = None) -> tuple[pd.DataFrame, dict]:
     """Add weather-normalized gas, electricity and site energy (GJ) to each facility-year.
 
-    Fuel other than grid electricity and gas (site energy minus both) is kept as reported.
+    ``fit_on`` marks the rows used to estimate the weather sensitivities (for example
+    buildings only, since pumping energy does not follow the weather). Fuel other than grid
+    electricity and gas (site energy minus both) is kept as reported.
     """
     dd = degree_days(daily_weather)
     norm = normal(dd)
     e = energy.merge(dd[["hdd", "cdd"]], left_on="year", right_index=True, how="left")
-    gas = fit_elasticity(e, "natural_gas_gj", "hdd")
-    elec = fit_elasticity(e, "electricity_kwh", "cdd")
+    fit = e if fit_on is None else e[fit_on.to_numpy()]
+    gas = fit_elasticity(fit, "natural_gas_gj", "hdd")
+    elec = fit_elasticity(fit, "electricity_kwh", "cdd")
     e["elec_gj"] = e["electricity_kwh"].fillna(0) * KWH_TO_GJ
     e["gas_gj"] = e["natural_gas_gj"].fillna(0)
     e["other_gj"] = (e["site_energy_gj"] - e["elec_gj"] - e["gas_gj"]).clip(lower=0)
