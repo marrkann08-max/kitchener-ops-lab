@@ -46,6 +46,14 @@ def cmd_risk(args) -> int:
     return 0
 
 
+def cmd_energy(args) -> int:
+    from .energy.report import write_report
+
+    path = write_report()
+    print(f"Wrote {path}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="kops", description="Kitchener Operations Lab")
     sub = p.add_subparsers(dest="command", required=True)
@@ -57,6 +65,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("check", help="write the data quality report").set_defaults(func=cmd_check)
     sub.add_parser("forecast", help="backtest the demand models and write the forecast report").set_defaults(func=cmd_forecast)
     sub.add_parser("risk", help="backtest the water main break model and write the risk report").set_defaults(func=cmd_risk)
+    sub.add_parser("energy", help="benchmark facility energy and write the energy report").set_defaults(func=cmd_energy)
     args = p.parse_args(argv)
     try:
         return args.func(args)
