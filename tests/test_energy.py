@@ -1,7 +1,7 @@
 import pandas as pd
 import pytest
 
-from kitchener_ops.data.energy import YEARLY_FILE, kitchener_only, rename_yearly, tidy_normalized_sheet
+from kitchener_ops.data.energy import YEARLY_FILE, kitchener_only, municipal_only, rename_yearly, tidy_normalized_sheet
 
 
 def yearly_raw():
@@ -61,3 +61,16 @@ def test_yearly_pattern_skips_french_and_older_files():
     assert not YEARLY_FILE.match("2019_final_data_set.xlsx")
     assert not YEARLY_FILE.match("2020_final_data_set_1.xlsx")
     assert not YEARLY_FILE.match("2021_final_bps_dataset_french.xlsx")
+
+
+def test_optional_columns_are_kept_or_filled():
+    raw = yearly_raw().assign(Sector=["Municipal", "School Boards"], City=["Kitchener", "Waterloo"])
+    raw["Weather Normalized Site Energy Use (GJ)"] = [8400, "Not Available"]
+    out = rename_yearly(raw)
+    assert list(out["sector"]) == ["Municipal", "School Boards"] and out["site_energy_wn_gj"].iloc[0] == 8400
+    assert rename_yearly(yearly_raw())["city"].isna().all()
+
+
+def test_municipal_only():
+    df = pd.DataFrame({"Sector": ["Municipal", " municipal", "Public Hospital"]})
+    assert len(municipal_only(df)) == 2

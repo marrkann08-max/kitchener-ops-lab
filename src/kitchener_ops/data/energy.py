@@ -1,7 +1,8 @@
 """City of Kitchener facility energy use, from Ontario's Broader Public Sector energy reporting.
 
 Ontario publishes each year's reports as a spreadsheet covering every public body. We keep
-only the City of Kitchener's facilities and give the columns stable names.
+the City of Kitchener's facilities, and separately every municipality's as peers, and give
+the columns stable names.
 
 Two formats exist:
 - 2021 onward: one file per year with metered use per facility (electricity, gas, floor area).
@@ -41,6 +42,13 @@ YEARLY_COLUMNS = {
     "Site Energy Use (GJ)": "site_energy_gj",
     "Source Energy Use (GJ)": "source_energy_gj",
 }
+# Present in the 2021+ files; filled with NaN if a file lacks them.
+OPTIONAL_COLUMNS = {
+    "Sector": "sector",
+    "City": "city",
+    "Weather Normalized Site Energy Use (GJ)": "site_energy_wn_gj",
+}
+NUMERIC = ["floor_area_m2", "electricity_kwh", "natural_gas_gj", "site_energy_gj", "source_energy_gj", "site_energy_wn_gj"]
 
 
 def resources(session: requests.Session) -> list[dict]:
@@ -62,20 +70,23 @@ def download(session: requests.Session, url: str) -> bytes:
 def rename_yearly(df: pd.DataFrame) -> pd.DataFrame:
     """Keep the columns we use, under stable names."""
     out = {}
-    for prefix, name in YEARLY_COLUMNS.items():
+    for prefix, name in {**YEARLY_COLUMNS, **OPTIONAL_COLUMNS}.items():
         match = next((c for c in df.columns if str(c).startswith(prefix)), None)
-        if match is None:
+        if match is None and prefix in YEARLY_COLUMNS:
             raise KeyError(f"no column starting with {prefix!r}")
-        out[name] = df[match]
-    return pd.DataFrame(out)
+        out[name] = df[match] if match is not None else pd.Series(float("nan"), index=df.index)
+    return pd.DataFrame(out, index=df.index)
 
 
 def kitchener_only(df: pd.DataFrame, column: str = "Organization") -> pd.DataFrame:
     return df[df[column].astype(str).str.strip().str.lower() == ORGANIZATION.lower()]
 
 
-def fetch_yearly(session: requests.Session | None = None) -> pd.DataFrame:
-    """Metered energy use per City of Kitchener facility, 2021 onward."""
+def municipal_only(df: pd.DataFrame, column: str = "Sector") -> pd.DataFrame:
+    return df[df[column].astype(str).str.strip().str.lower() == "municipal"]
+
+
+def _yearly(keep, session: requests.Session | None = None) -> pd.DataFrame:
     session = session or make_session()
     frames = []
     for res in resources(session):
@@ -83,14 +94,27 @@ def fetch_yearly(session: requests.Session | None = None) -> pd.DataFrame:
         if not m:
             continue
         raw = pd.read_excel(io.BytesIO(download(session, res["url"])), sheet_name=0)
-        df = rename_yearly(kitchener_only(raw))
+        df = rename_yearly(keep(raw))
         frames.append(df.assign(year=int(m.group(1)), source_file=res["url"].rsplit("/", 1)[-1]))
     if not frames:
         raise RuntimeError("no yearly energy files found")
     out = pd.concat(frames, ignore_index=True)
-    for col in ["floor_area_m2", "electricity_kwh", "natural_gas_gj", "site_energy_gj", "source_energy_gj"]:
+    for col in NUMERIC:
         out[col] = pd.to_numeric(out[col], errors="coerce")
-    return out.sort_values(["year", "facility"]).reset_index(drop=True)
+    text = ["organization", "facility", "property_type", "pm_property_id", "address", "postal_code", "sector", "city"]
+    for col in text:  # mixed numbers and text in the source (postal codes, IDs) break parquet
+        out[col] = out[col].where(out[col].isna(), out[col].astype(str).str.strip())
+    return out.sort_values(["year", "organization", "facility"]).reset_index(drop=True)
+
+
+def fetch_yearly(session: requests.Session | None = None) -> pd.DataFrame:
+    """Metered energy use per City of Kitchener facility, 2021 onward."""
+    return _yearly(kitchener_only, session)
+
+
+def fetch_ontario_municipal(session: requests.Session | None = None) -> pd.DataFrame:
+    """Metered energy use for every Ontario municipality's facilities, 2021 onward, as peers."""
+    return _yearly(municipal_only, session)
 
 
 def tidy_normalized_sheet(df: pd.DataFrame, year: int) -> pd.DataFrame:
