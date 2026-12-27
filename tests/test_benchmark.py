@@ -1,6 +1,7 @@
 from test_risk_model import synthetic_network
 
 from kitchener_ops.risk import benchmark as BM
+from kitchener_ops.risk.model import snapshots
 
 
 def test_every_model_ranks_the_risky_material_and_the_report_renders():
@@ -17,3 +18,17 @@ def test_every_model_ranks_the_risky_material_and_the_report_renders():
     assert {"CI"} <= set(cal["material"])
     text = BM.build_report(scores, cal)
     assert "## Calibration" in text and "points behind gradient boosting" in text
+
+
+def test_test_snapshots_are_filled_with_training_medians():
+    pipes, breaks = synthetic_network()
+    snaps = snapshots(pipes, breaks, ["2014-01-01", "2017-01-01"])
+    train, test = snaps[snaps.cutoff.dt.year == 2014], snaps[snaps.cutoff.dt.year == 2017].copy()
+    test2 = test.copy()
+    test2.loc[test2.index[1:], "age_years"] = 150.0  # change every other test pipe's age
+    test2.loc[test2.index[0], "age_years"] = float("nan")
+    b = BM.fit_predict("Poisson GLM", train, test2)
+    test3 = test.copy()
+    test3.loc[test3.index[0], "age_years"] = float("nan")
+    c = BM.fit_predict("Poisson GLM", train, test3)
+    assert b[0] == c[0]  # the missing value is filled the same way whatever the other test pipes hold

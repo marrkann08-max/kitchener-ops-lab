@@ -15,6 +15,7 @@ import numpy as np
 import pandas as pd
 from sklearn.compose import ColumnTransformer
 from sklearn.ensemble import RandomForestRegressor
+from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression, PoissonRegressor
 from sklearn.metrics import average_precision_score, roc_auc_score
 from sklearn.pipeline import make_pipeline
@@ -27,19 +28,19 @@ COUNTS = ["breaks_all", "breaks_5y", "breaks_2y", "nearby_breaks_10y", "nearby_b
 
 
 def _design(df: pd.DataFrame) -> pd.DataFrame:
-    """Numeric features with counts on a log scale and gaps filled, for the linear models."""
+    """Numeric features with counts on a log scale; gaps are left for an imputer fitted on training data."""
     X = df[NUMERIC + CATEGORICAL].copy()
     for c in COUNTS:
         X[c] = np.log1p(X[c].clip(lower=0))
     for c in NUMERIC:
-        X[c] = X[c].astype(float).fillna(X[c].median())
+        X[c] = X[c].astype(float)
     for c in CATEGORICAL:
         X[c] = X[c].astype(str)
     return X
 
 
 def _linear(estimator):
-    pre = ColumnTransformer([("num", StandardScaler(), NUMERIC),
+    pre = ColumnTransformer([("num", make_pipeline(SimpleImputer(strategy="median"), StandardScaler()), NUMERIC),
                              ("cat", OneHotEncoder(handle_unknown="ignore", min_frequency=50), CATEGORICAL)])
     return make_pipeline(pre, estimator)
 
@@ -59,6 +60,8 @@ def fit_predict(name: str, train: pd.DataFrame, test: pd.DataFrame, seed: int = 
         return m.predict_proba(_design(test))[:, 1]
     if name == "random forest":
         X, Xt = _design(train), _design(test)
+        fill = X[NUMERIC].median()  # learned on training snapshots only
+        X[NUMERIC], Xt[NUMERIC] = X[NUMERIC].fillna(fill), Xt[NUMERIC].fillna(fill)
         for c in CATEGORICAL:
             codes = {v: i for i, v in enumerate(sorted(X[c].unique()))}
             X[c], Xt[c] = X[c].map(codes), Xt[c].map(codes).fillna(-1)
