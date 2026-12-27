@@ -10,17 +10,17 @@ The City also publishes daily statistics for its main phone queue (2019-02-21 to
 
 | | WAPE | WAPE without low days* | MAE | bias | weekly WAPE |
 |---|---:|---:|---:|---:|---:|
-| Same weekday last week | 19.9% | 19.8% | 53.5 | +0.2% | 12.4% |
-| Mean of last 4 same weekdays | 18.1% | 17.8% | 48.5 | +0.4% | 11.8% |
-| Gradient boosting | 12.1% | 11.7% | 32.4 | +1.0% | 7.4% |
+| Same weekday last week | 19.9% | 19.8% | 53.5 | +0.2% | 10.5% |
+| Mean of last 4 same weekdays | 18.1% | 17.7% | 48.6 | +0.6% | 10.8% |
+| Gradient boosting | 12.1% | 11.7% | 32.4 | +1.1% | 5.5% |
 
 ### Calls week ahead (7-day horizon)
 
 | | WAPE | WAPE without low days* | MAE | bias | weekly WAPE |
 |---|---:|---:|---:|---:|---:|
-| Same weekday last week | 19.9% | 19.8% | 53.5 | +0.2% | 12.4% |
-| Mean of last 4 same weekdays | 18.1% | 17.8% | 48.5 | +0.4% | 11.8% |
-| Gradient boosting | 14.1% | 13.8% | 38.0 | +2.1% | 10.4% |
+| Same weekday last week | 19.9% | 19.8% | 53.5 | +0.2% | 10.5% |
+| Mean of last 4 same weekdays | 18.1% | 17.7% | 48.6 | +0.6% | 10.8% |
+| Gradient boosting | 14.1% | 13.8% | 38.0 | +2.2% | 8.7% |
 
 Next-day gradient boosting cuts 33% off daily error against the best baseline. The calibrated 80% interval contains 80.9% of days (mean width 103 calls).
 
@@ -94,7 +94,7 @@ Two settings were chosen on 2019–2020 days only, by how well the simulation re
 
 **Random noise.** Each day is fitted with three runs. Refitting every fifth day with other random callers, and again with 12 runs a day, moves no year's mean gap by more than 0.10 agents.
 
-**Can staffing and patience be told apart?** On 135 synthetic days with known staffing (2.2 to 3.1 agents) and patience (2.5 to 20 minutes), one day's fit lands within 0.56 agents of the truth nine times in ten, and half of its patience estimates are within 52% of the truth. Single days are noisy; yearly means of about 250 days are what the table above reports.
+**Can staffing and patience be told apart?** On 135 synthetic days with known staffing (2.2 to 3.1 agents) and patience (2.5 to 20 minutes), one day's fit lands within 0.56 agents of the truth nine times in ten. Patience is harder to pin down: the middle half of its estimates run from 60% to 139% of the truth, so the table reports staffing, not patience. Single days are noisy; yearly means of about 250 days are what it reports.
 
 The 2022 drop in agent time holds: -0.43 agents in the simulation (90% interval -0.53 to -0.33, resampling whole weeks), against -0.36 by Erlang C. The size of the shortfall does not. With callers who hang up and uneven calls, fewer agents meet the target than Erlang C says (it asks for 39% more), so the simulation, after the bias correction, finds a margin of 0.22 agents before 2022 and a shortfall of 0.19 from 2022 on, against 0.68 by Erlang C. That fits the published service level slipping just below 80%; the Erlang C figures above overstate the shortfall, and the gap the staffing plan below works from is Erlang C's.
 
@@ -114,25 +114,25 @@ WAPE is the total absolute error as a share of total requests. Bias below zero m
 
 | | WAPE | WAPE without low days* | MAE | bias | weekly WAPE |
 |---|---:|---:|---:|---:|---:|
-| Same weekday last week | 45.2% | 42.9% | 31.4 | -0.6% | 21.4% |
-| Mean of last 4 same weekdays | 42.1% | 39.0% | 29.2 | -0.7% | 23.6% |
-| Gradient boosting | 34.9% | 32.5% | 24.2 | -0.2% | 17.3% |
+| Same weekday last week | 45.2% | 42.9% | 31.4 | -0.6% | 21.3% |
+| Mean of last 4 same weekdays | 42.1% | 39.0% | 29.2 | -0.7% | 23.5% |
+| Gradient boosting | 34.9% | 32.5% | 24.2 | -0.2% | 17.1% |
 
 ### Next day + weather (1-day horizon, observed weather)
 
 | | WAPE | WAPE without low days* | MAE | bias | weekly WAPE |
 |---|---:|---:|---:|---:|---:|
-| Same weekday last week | 45.2% | 42.9% | 31.4 | -0.6% | 21.4% |
-| Mean of last 4 same weekdays | 42.1% | 39.0% | 29.2 | -0.7% | 23.6% |
-| Gradient boosting | 34.9% | 32.6% | 24.3 | +0.9% | 17.0% |
+| Same weekday last week | 45.2% | 42.9% | 31.4 | -0.6% | 21.3% |
+| Mean of last 4 same weekdays | 42.1% | 39.0% | 29.2 | -0.7% | 23.5% |
+| Gradient boosting | 34.9% | 32.6% | 24.3 | +0.9% | 16.8% |
 
 ### Week ahead (7-day horizon)
 
 | | WAPE | WAPE without low days* | MAE | bias | weekly WAPE |
 |---|---:|---:|---:|---:|---:|
-| Same weekday last week | 45.2% | 42.9% | 31.4 | -0.6% | 21.4% |
-| Mean of last 4 same weekdays | 42.1% | 39.0% | 29.2 | -0.7% | 23.6% |
-| Gradient boosting | 37.8% | 34.7% | 26.2 | +0.4% | 20.6% |
+| Same weekday last week | 45.2% | 42.9% | 31.4 | -0.6% | 21.3% |
+| Mean of last 4 same weekdays | 42.1% | 39.0% | 29.2 | -0.7% | 23.5% |
+| Gradient boosting | 37.8% | 34.7% | 26.2 | +0.4% | 20.5% |
 
 Next-day gradient boosting cuts 17% off daily error against the best baseline. Adding observed weather, an upper bound on what a weather forecast could add, adds 0.1% to it.
 
@@ -198,8 +198,8 @@ The model settings (shallow regularised trees, and the recent-level lags `last_k
 | series | horizon | picked on validation | its test WAPE | used config's test WAPE |
 |---|---:|---|---:|---:|
 | requests | 1-day | both (used) | 34.9% | 34.9% |
-| requests | 7-day | original | 36.4% | 35.6% |
+| requests | 7-day | + recent lags | 39.2% | 37.8% |
 | calls | 1-day | + recent lags | 11.9% | 12.1% |
-| calls | 7-day | + recent lags | 12.9% | 13.4% |
+| calls | 7-day | + recent lags | 13.5% | 14.1% |
 
-Validation picks the settings the report uses in 1 of 4 runs. Where it picks something else, its test error is -0.5 to +0.7 points from the reported one (negative means the validation pick does better), so tuning on the test period moved the headline scores by at most 0.7 points either way.
+Validation picks the settings the report uses in 1 of 4 runs. Where it picks something else, its test error is -0.6 to +1.4 points from the reported one (negative means the validation pick does better), so tuning on the test period moved the headline scores by at most 1.4 points either way.
