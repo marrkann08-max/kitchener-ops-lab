@@ -321,7 +321,10 @@ window.KOPS_DATA = {
     "phone_requests_per_call": 0.6842,
     "implied": 2.6278,
     "needed": 2.9417,
-    "gap": 0.3139
+    "gap": 0.3139,
+    "sim_gap": -0.2157,
+    "sim_lo": -0.3002,
+    "sim_hi": -0.1321
    },
    {
     "year": 2020,
@@ -334,7 +337,10 @@ window.KOPS_DATA = {
     "phone_requests_per_call": 0.6283,
     "implied": 2.6332,
     "needed": 2.9112,
-    "gap": 0.278
+    "gap": 0.278,
+    "sim_gap": -0.2165,
+    "sim_lo": -0.3121,
+    "sim_hi": -0.1225
    },
    {
     "year": 2021,
@@ -347,7 +353,10 @@ window.KOPS_DATA = {
     "phone_requests_per_call": 0.4721,
     "implied": 2.8115,
     "needed": 3.15,
-    "gap": 0.3385
+    "gap": 0.3385,
+    "sim_gap": -0.2139,
+    "sim_lo": -0.3097,
+    "sim_hi": -0.1181
    },
    {
     "year": 2022,
@@ -360,7 +369,10 @@ window.KOPS_DATA = {
     "phone_requests_per_call": 0.4259,
     "implied": 2.4531,
     "needed": 3.1133,
-    "gap": 0.6602
+    "gap": 0.6602,
+    "sim_gap": 0.1927,
+    "sim_lo": 0.1008,
+    "sim_hi": 0.2856
    },
    {
     "year": 2023,
@@ -373,7 +385,10 @@ window.KOPS_DATA = {
     "phone_requests_per_call": 0.311,
     "implied": 2.5548,
     "needed": 3.2466,
-    "gap": 0.6918
+    "gap": 0.6918,
+    "sim_gap": 0.1934,
+    "sim_lo": 0.0878,
+    "sim_hi": 0.2974
    }
   ]
  },

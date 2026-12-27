@@ -118,12 +118,12 @@
 
   <section id="calls">
     <h2>Contact-centre calls and staffing</h2>
-    <p class="lede">Calls presented to the City's main phone queue, forecast one day ahead and scored on every day from July 2022 the model had not seen. The same queue statistics, run back through Erlang C, give a rough estimate of how far agent time on the phones fell behind the City's target of 80% of calls answered within 30 seconds.</p>
+    <p class="lede">Calls presented to the City's main phone queue, forecast one day ahead and scored on every day from July 2022 the model had not seen. The same queue statistics, run back through a call-by-call simulation, estimate how far agent time on the phones fell behind the City's target of 80% of calls answered within 30 seconds.</p>
     <div class="tiles" id="calls-tiles"></div>
     <div class="grid2">
       <div class="card"><h3>Calls per week</h3><div class="sub">Actual against the sum of next-day forecasts</div><div id="calls-line"></div></div>
-      <div class="card"><h3>Agents short of the 80/30 target</h3><div class="sub">Weekday average: agents needed minus agents implied by the observed wait</div><div id="calls-bars"></div>
-        <p class="fine">Inferred with Erlang C, not observed: the City publishes no staffing data. The 2022 widening holds under every assumption tried, but a call-by-call simulation with callers who hang up, which reproduces service level on years it was not tuned on, puts the shortfall since 2022 near 0.2 agents, after correcting the method's own bias: these bars overstate its size. Fewer staff can't be told apart from staff doing other work.</p></div>
+      <div class="card"><h3>Agents short of the 80/30 target</h3><div class="sub">Weekday average: agents needed for 80% of calls within 30 s, minus agents the published waits imply. Below zero is a margin.</div><div id="calls-bars"></div>
+        <p class="fine">Inferred, not observed: the City publishes no staffing data. The simulation follows every call, including callers who hang up; it reproduces service level on years it was not tuned on and is corrected for its own bias. Erlang C assumes nobody hangs up, so it overstates the gap. Both show the 2022 drop. Fewer staff can't be told apart from staff doing other work.</p></div>
     </div>
   </section>
 

@@ -209,6 +209,76 @@
     return draw;
   }
 
+  // ---------- gap chart: two estimates per row around a zero line, the first with a range ----------
+  // rows: [{label, a, lo, hi, b, tip}]; opts: {label, fmt, names: [a, b]}
+  function gapChart(host, rows, opts) {
+    const card = host.closest(".card");
+    const tip = tooltip(card);
+    function draw() {
+      host.querySelectorAll("svg").forEach((s) => s.remove());
+      const W = Math.max(host.clientWidth, 280);
+      const band = 40, bar = 12, gap = 2;
+      const m = { t: 4, r: 48, b: 22, l: 44 };
+      const H = m.t + m.b + band * rows.length;
+      const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img", "aria-label": opts.label });
+      host.appendChild(svg);
+      const lo = Math.floor(Math.min(0, ...rows.map((r) => Math.min(r.lo ?? r.a, r.b))) * 4) / 4;
+      const hi = Math.ceil(Math.max(0, ...rows.map((r) => Math.max(r.hi ?? r.a, r.b))) * 4) / 4;
+      const xs = (v) => m.l + ((v - lo) / (hi - lo)) * (W - m.l - m.r);
+      for (let v = lo; v <= hi + 1e-9; v += 0.25) {
+        const x = xs(v);
+        svgEl("line", { x1: x, x2: x, y1: m.t, y2: H - m.b, stroke: Math.abs(v) < 1e-9 ? css("--axis") : css("--grid"), "stroke-width": 1 }, svg);
+        const t = svgEl("text", { x, y: H - 6, "text-anchor": "middle", class: "tick" }, svg);
+        t.textContent = (v > 0 ? "+" : "") + num(v, 2);
+      }
+      const x0 = xs(0);
+      const barPath = (y, v) => {
+        const x1 = xs(v), w = Math.abs(x1 - x0), rr = Math.min(4, w), dir = v >= 0 ? 1 : -1;
+        if (w < 0.5) return `M${x0},${y}H${x0 + dir}V${y + bar}H${x0}Z`;
+        return `M${x0},${y}H${x1 - dir * rr}Q${x1},${y} ${x1},${y + rr}V${y + bar - rr}Q${x1},${y + bar} ${x1 - dir * rr},${y + bar}H${x0}Z`;
+      };
+      rows.forEach((r, i) => {
+        const top = m.t + i * band, ya = top + (band - 2 * bar - gap) / 2, yb = ya + bar + gap;
+        svgEl("text", { x: m.l - 8, y: top + band / 2 + 4, "text-anchor": "end", class: "cat" }, svg).textContent = r.label;
+        if (r.a != null) {
+          svgEl("path", { d: barPath(ya, r.a), fill: css("--series-1") }, svg);
+          if (r.lo != null) {
+            const ym = ya + bar / 2;
+            svgEl("line", { x1: xs(r.lo), x2: xs(r.hi), y1: ym, y2: ym, stroke: css("--text-primary"), "stroke-width": 1.5 }, svg);
+            [r.lo, r.hi].forEach((v) => svgEl("line", { x1: xs(v), x2: xs(v), y1: ym - 4, y2: ym + 4, stroke: css("--text-primary"), "stroke-width": 1.5 }, svg));
+          }
+          const sign = (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + opts.fmt(Math.abs(v));
+          // value beyond the end of the whisker, on whichever side of zero the bar sits
+          if (r.a >= 0) svgEl("text", { x: Math.max(xs(r.a), xs(r.hi ?? r.a)) + 6, y: ya + bar - 2, class: "val" }, svg).textContent = sign(r.a);
+          else svgEl("text", { x: Math.min(xs(r.a), xs(r.lo ?? r.a)) - 6, y: ya + bar - 2, "text-anchor": "end", class: "val" }, svg).textContent = sign(r.a);
+        }
+        if (r.b != null) {
+          svgEl("path", { d: barPath(yb, r.b), fill: css("--series-2") }, svg);
+          const xb = xs(r.b);
+          svgEl("text", { x: r.b >= 0 ? xb + 6 : xb - 6, y: yb + bar - 2, "text-anchor": r.b >= 0 ? "start" : "end", class: "val" }, svg)
+            .textContent = (r.b > 0 ? "+" : r.b < 0 ? "−" : "") + opts.fmt(Math.abs(r.b));
+        }
+        const hit = svgEl("rect", { x: 0, y: top, width: W, height: band, fill: "transparent", tabindex: 0, class: "bar",
+          "aria-label": `${r.label}: ${opts.names[0]} ${r.a == null ? "n/a" : opts.fmt(r.a)}, ${opts.names[1]} ${opts.fmt(r.b)}` }, svg);
+        const show = (py) => {
+          const box = svg.getBoundingClientRect(), cb = card.getBoundingClientRect();
+          const rowsTip = [];
+          if (r.a != null) rowsTip.push({ name: opts.names[0], value: opts.fmt(r.a), color: css("--series-1") },
+            { name: "90% interval", value: `${opts.fmt(r.lo)} to ${opts.fmt(r.hi)}` });
+          rowsTip.push({ name: opts.names[1], value: opts.fmt(r.b), color: css("--series-2") });
+          tip.show(box.left - cb.left + (xs(Math.max(r.b, r.a ?? 0)) / W) * box.width,
+                   py ?? box.top - cb.top + ((top + band) / H) * box.height, r.label, rowsTip.concat(r.tip || []));
+        };
+        hit.addEventListener("pointermove", (e) => show(e.clientY - card.getBoundingClientRect().top));
+        hit.addEventListener("pointerleave", () => tip.hide());
+        hit.addEventListener("focus", () => show());
+        hit.addEventListener("blur", () => tip.hide());
+      });
+    }
+    draw();
+    return draw;
+  }
+
   const redraws = [];
   function render() {
     redraws.length = 0;
@@ -244,16 +314,18 @@
 
     const cBars = document.getElementById("calls-bars");
     const staffed = cy.filter((r) => r.gap != null);
-    redraws.push(barChart(cBars, staffed.map((r) => ({
-      label: String(r.year), value: r.gap,
-      tip: [{ name: "agents needed", value: num(r.needed, 1) }, { name: "agents implied", value: num(r.implied, 1) },
-            { name: "answered within 30 s", value: pct(r.service_level, 1) }, { name: "avg speed of answer", value: num(r.answer_s) + " s" }],
-    })), { label: "Agents short of the 80/30 target by year", fmt: (v) => num(v, 2), valueName: "agents short", labelWidth: 60 }));
+    legend(cBars, [{ name: "Simulation, 90% interval", color: css("--series-1"), kind: "rect" }, { name: "Erlang C", color: css("--series-2"), kind: "rect" }]);
+    redraws.push(gapChart(cBars, staffed.map((r) => ({
+      label: String(r.year), a: r.sim_gap, lo: r.sim_lo, hi: r.sim_hi, b: r.gap,
+      tip: [{ name: "answered within 30 s", value: pct(r.service_level, 1) }, { name: "avg speed of answer", value: num(r.answer_s) + " s" }],
+    })), { label: "Agents short of the 80/30 target by year: simulation and Erlang C", fmt: (v) => num(v, 2), names: ["simulation", "Erlang C"] }));
     tableView(cBars, "Table view", [{ key: "year", label: "Year" }, { key: "calls", label: "Calls", fmt: (v) => num(v) },
       { key: "handle_s", label: "Handle (s)", fmt: (v) => num(v) }, { key: "answer_s", label: "Answer (s)", fmt: (v) => num(v) },
       { key: "service_level", label: "Within 30 s", fmt: (v) => pct(v, 1) }, { key: "abandoned", label: "Abandoned", fmt: (v) => pct(v, 1) },
       { key: "implied", label: "Implied agents", fmt: (v) => (v == null ? "" : num(v, 1)) },
-      { key: "needed", label: "Needed", fmt: (v) => (v == null ? "" : num(v, 1)) }], cy);
+      { key: "needed", label: "Needed", fmt: (v) => (v == null ? "" : num(v, 1)) },
+      { key: "sim_gap", label: "Short, simulation", fmt: (v) => (v == null ? "" : num(v, 2)) },
+      { key: "gap", label: "Short, Erlang C", fmt: (v) => (v == null ? "" : num(v, 2)) }], cy);
 
     // ---------- demand ----------
     const dm = D.demand;
