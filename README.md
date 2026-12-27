@@ -53,6 +53,7 @@ Daily requests forecast with gradient boosting (Poisson loss), refit every Monda
 - **The published timestamps are local time labelled as UTC.** Treating them as UTC moves every request 4–5 hours earlier. The raw values peak 9am–4pm and don't shift with daylight saving time.
 - About a dozen weekdays a year since 2022 drop below 40% of normal volume across the whole day: likely closures, flagged from past data only and scored separately.
 - Observed weather does not improve daily accuracy. Storm surges are the biggest misses.
+- **Settings checked on earlier years.** The model settings were tuned while looking at the test period, so `kops select` re-picks them on a validation year that ends before testing starts. It agrees for next-day requests; elsewhere its pick scores between 0.5 points better and 0.7 points worse than the reported one, so tuning moved no headline number by more than 0.7 points.
 
 ### Water main break risk ([report](reports/water-main-risk.md))
 
