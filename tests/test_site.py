@@ -27,8 +27,23 @@ def tables():
                            "ranked": True, "check_data": [False, False, True]}, index=pd.Index([1, 2, 3], name="pm_property_id"))
     by_year = pd.DataFrame({"year": [2022, 2023], "reported": [10.0, 11.0], "normalized": [10.5, 10.6],
                             "facilities": [3, 3], "hdd": [4100.0, 3700.0]})
-    return {"demand_next_day": demand, "risk_capture_curve": curve, "risk_scores": scores, "risk_segments": segs,
-            "energy_benchmark": energy, "energy_by_year": by_year}
+    methods = ["Gradient boosting", "Past breaks on the pipe", "Pipe age", "City condition score (today)"]
+    paper = pd.DataFrame({"AUC-PR": [0.29, 0.22, 0.17, 0.38], "ROC AUC": [0.91, 0.86, 0.89, 0.95],
+                          "× random": [12.0, 8.9, 6.8, 15.6]}, index=methods)
+    calls_yearly = pd.DataFrame({"days": [300, 200], "calls": [8e4, 5e4], "handle_s": [120.0, 130.0],
+                                 "answer_s": [24.0, 60.0], "service_level": [0.85, 0.75], "abandoned": [0.07, 0.09],
+                                 "phone_requests_per_call": [0.68, np.nan]}, index=pd.Index([2019, 2023], name="year"))
+    calls_staffing = pd.DataFrame({"implied agents": [2.6, 2.6], "needed for 80/30": [2.9, 3.2], "gap": [0.3, 0.6]},
+                                  index=pd.Index([2019, 2023], name="year"))
+    groups = pd.DataFrame({"regional peers": [50], "regional median": [0.8], "Kitchener median": [1.0],
+                           "excess GJ/yr": [500.0]}, index=["Offices"])
+    ontario = pd.DataFrame({"facility": ["X", "Y"], "group": "Offices", "floor_area_m2": 1000.0, "site_gj": [1300.0, 700.0],
+                            "eui": [1.3, 0.7], "regional_median": [0.8, 0.8], "regional_percentile": [0.9, 0.2],
+                            "excess_gj": [500.0, 0.0], "check_data": False}, index=pd.Index(["1", "2"], name="pm_property_id"))
+    return {"demand_next_day": demand, "calls_next_day": demand * 4, "calls_yearly": calls_yearly,
+            "calls_staffing": calls_staffing, "risk_capture_curve": curve, "risk_scores": scores, "risk_segments": segs,
+            "risk_paper_split": paper, "energy_benchmark": energy, "energy_by_year": by_year,
+            "energy_ontario_groups": groups, "energy_ontario_facilities": ontario}
 
 
 def test_site_data_is_valid_json_and_summarises_each_stage(tmp_path):
@@ -42,4 +57,7 @@ def test_site_data_is_valid_json_and_summarises_each_stage(tmp_path):
     assert data["risk"]["segments"][1]["street"] == "" and data["risk"]["segments"][1]["condition"] is None
     assert [f["facility"] for f in data["energy"]["top"]] == ["B", "A"]  # C is flagged as data to check
     assert data["energy"]["excess_share"] == 1000 / 5000
+    assert data["calls"]["yearly"][1]["needed"] == 3.2 and data["calls"]["yearly"][1]["phone_requests_per_call"] is None
+    assert data["risk"]["paper"][0] == {"method": "Gradient boosting", "auc_pr": 0.29, "roc_auc": 0.91, "lift": 12.0}
+    assert data["energy"]["ontario_top"][0]["facility"] == "X" and data["energy"]["ontario_share_above"] == 0.5
     assert "NaN" not in text
