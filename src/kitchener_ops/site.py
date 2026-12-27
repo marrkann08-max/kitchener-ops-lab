@@ -55,8 +55,11 @@ def calls_data(folder: Path = TABLE_DIR) -> dict:
     out = demand_data(folder, "calls_next_day")
     yearly = load_table("calls_yearly", folder)
     staffing = load_table("calls_staffing", folder)
+    sim = load_table("calls_simulation_yearly", folder)[["year", "gap_corrected", "gap_corrected_lo", "gap_corrected_hi"]]
+    names = {"implied agents": "implied", "needed for 80/30": "needed",
+             "gap_corrected": "sim_gap", "gap_corrected_lo": "sim_lo", "gap_corrected_hi": "sim_hi"}
     out["yearly"] = _records(yearly.merge(staffing[["year", "implied agents", "needed for 80/30", "gap"]], on="year", how="left")
-                             .rename(columns={"implied agents": "implied", "needed for 80/30": "needed"}))
+                             .merge(sim, on="year", how="left").rename(columns=names))
     return out
 
 
