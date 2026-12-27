@@ -24,6 +24,7 @@ RUNS = {  # label: (horizon, use weather)
 }
 CALLS_TEST_START = "2022-07-01"
 CALLS_WARMUP_START = "2022-01-03"
+PCT = ("WAPE", "WAPE without low days*", "bias", "weekly WAPE")
 CALL_RUNS = {"calls next day": 1, "calls week ahead": 7}
 FORECASTS = {
     "seasonal_naive": "Same weekday last week",
@@ -41,7 +42,7 @@ def score_table(bt: pd.DataFrame) -> pd.DataFrame:
         weekly = bt[["actual", col]].resample("W-SUN").sum()
         w = point_scores(weekly["actual"], weekly[col])
         rows[label] = {
-            "WAPE": a["wape"], "WAPE normal days": n["wape"], "MAE": a["mae"], "bias": a["bias"], "weekly WAPE": w["wape"],
+            "WAPE": a["wape"], "WAPE without low days*": n["wape"], "MAE": a["mae"], "bias": a["bias"], "weekly WAPE": w["wape"],
         }
     return pd.DataFrame(rows).T
 
@@ -135,11 +136,14 @@ def calls_section(phone: pd.DataFrame, requests: pd.DataFrame, results: dict, lo
     ]
     for label, h in CALL_RUNS.items():
         out += [f"### {label.capitalize()} ({h}-day horizon)", "",
-                fmt_table(score_table(results[label]), pct_cols=("WAPE", "WAPE normal days", "bias", "weekly WAPE"),
+                fmt_table(score_table(results[label]), pct_cols=PCT,
                           dec_cols=("MAE",)), ""]
     out += [
         f"Next-day gradient boosting {change(gain)} daily error against the best baseline. The calibrated 80% "
         f"interval contains {iv['coverage']:.1%} of days (mean width {iv['mean_width']:.0f} calls).",
+        "",
+        "\\*Leaves out ordinary weekdays below 40% of the previous four same weekdays. The flag uses the day's own "
+        "count, so this column is a diagnostic, not a forecast score.",
         "",
         "## What the queue statistics show",
         "",
@@ -263,8 +267,9 @@ def build_report(requests: pd.DataFrame, weather: pd.DataFrame, phone: pd.DataFr
         + (" Part of that drop is recording, not demand (see requests logged per call above)." if phone is not None else ""),
         f"- {flagged} of the {test_days} test days are ordinary weekdays where logging fell below 40% of the "
         "previous four same weekdays"
-        + (f" (median {lows.median():.0f} requests). They look like closures or reduced service, which a real "
-           "schedule would know about in advance, so results are also shown without them." if flagged else "."),
+        + (f" (median {lows.median():.0f} requests). They look like closures or reduced service. Results are also "
+           "shown without them (*), but the flag uses each day's own count, so that column is a diagnostic: a "
+           "real forecast would only know about a closure if it was announced." if flagged else "."),
         "",
         "## Accuracy",
         "",
@@ -274,7 +279,7 @@ def build_report(requests: pd.DataFrame, weather: pd.DataFrame, phone: pd.DataFr
     for label, (h, wx) in RUNS.items():
         bt = results[label]
         out += [f"### {label.capitalize()} ({h}-day horizon{', observed weather' if wx else ''})", "",
-                fmt_table(score_table(bt), pct_cols=("WAPE", "WAPE normal days", "bias", "weekly WAPE"), dec_cols=("MAE",)), ""]
+                fmt_table(score_table(bt), pct_cols=PCT, dec_cols=("MAE",)), ""]
     base = score_table(nd)
     gain = 1 - base.loc["Gradient boosting", "WAPE"] / base["WAPE"].drop("Gradient boosting").min()
     with_weather = score_table(results["next day + weather"]).loc["Gradient boosting", "WAPE"]

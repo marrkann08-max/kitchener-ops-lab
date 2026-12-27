@@ -21,9 +21,10 @@ TRAIN_START = pd.Timestamp("2019-09-01")  # first day with a full 91 days of his
 def low_days(y: pd.Series, threshold: float = 0.4) -> pd.Series:
     """Ordinary weekdays where fewer than ``threshold`` of the usual requests were logged.
 
-    "Usual" is the median of the previous four same weekdays, so the flag only uses the past.
-    These look like closures or reduced service rather than low demand: the requests are
-    spread over the whole day, and most fall on Fridays and in summer.
+    "Usual" is the median of the previous four same weekdays, but the flag compares the day's
+    own count with it, so it is only known after the day. It is a diagnostic for scoring
+    (these look like closures or reduced service: the requests are spread over the whole day,
+    and most fall on Fridays and in summer), never a model input.
     """
     cal = F.calendar_features(y.index)
     ordinary = (cal.day_of_week < 5) & (cal.holiday == 0) & (cal.bridge_day == 0) & (cal.winter_break == 0)
