@@ -105,6 +105,7 @@ def calls_section(phone: pd.DataFrame, requests: pd.DataFrame, results: dict, lo
     corr = staff["needed_agents"].sub(staff["implied_agents"]).corr(staff["service_level"])
     load_corr = staff["load_erlangs"].corr(staff["service_level"])
     pct = ("days short", "published service level")
+    results["calls yearly"], results["calls staffing"] = years, short
     by_year = staff.groupby(staff.index.year)[["implied_agents", "needed_agents"]].mean()
     jump = short["gap"].diff().idxmax()
     out = [
@@ -332,5 +333,7 @@ def write_report(path: Path = Path("reports/demand-forecast.md"), log: Callable[
     save_tables({
         "demand_next_day": results["next day"].drop(columns="origin").rename_axis("date"),
         "calls_next_day": results["calls next day"].drop(columns="origin").rename_axis("date"),
+        "calls_yearly": results["calls yearly"],
+        "calls_staffing": results["calls staffing"].rename_axis("year"),
     }, path.parent / "data")
     return path

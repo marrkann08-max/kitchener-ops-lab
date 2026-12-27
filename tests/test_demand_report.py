@@ -53,7 +53,7 @@ def test_build_report_with_phone_data(monkeypatch):
     monkeypatch.setattr(report, "CALLS_TEST_START", "2023-07-03")
     requests = synthetic_requests().assign(CHANNEL="Voice In")
     text, results = report.build_report(requests, synthetic_weather(), synthetic_phone(), log=lambda _: None)
-    assert set(results) == set(report.RUNS) | set(report.CALL_RUNS)
+    assert set(results) == set(report.RUNS) | set(report.CALL_RUNS) | {"calls yearly", "calls staffing"}
     for heading in ("## Phone calls", "### Calls next day (1-day horizon)", "## What the queue statistics show",
                     "### Agents on the phones", "## From forecast to staff"):
         assert heading in text
