@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this software or its results, please cite it as below."
+title: "Kitchener Operations Lab"
+abstract: >-
+  Forecasting, risk, simulation and benchmarking models for City of Kitchener
+  operations (contact-centre calls and staffing, water main breaks and renewal,
+  facility energy), built only on public open data and tested on periods the
+  models were not trained on. An independent student project, not affiliated
+  with or endorsed by the City of Kitchener.
+authors:
+  - family-names: Markan
+    given-names: Keshav
+    affiliation: Conestoga College
+type: software
+license: MIT
+repository-code: "https://github.com/marrkann08-max/kitchener-ops-lab"
+url: "https://marrkann08-max.github.io/kitchener-ops-lab/"
+version: 0.1.0
+date-released: 2026-12-27
+keywords:
+  - open data
+  - municipal operations
+  - water main break prediction
+  - asset renewal
+  - queueing simulation
+  - demand forecasting
