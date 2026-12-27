@@ -1,6 +1,6 @@
 # Water main break risk
 
-Generated 2026-12-26 by `kops risk`.
+Generated 2026-12-27 by `kops risk`.
 
 ## Question
 
