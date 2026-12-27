@@ -67,19 +67,27 @@ def network_section(edges, nodes, valves, links, cons, pc, w) -> list[str]:
     ]
 
 
+RESTRICTED = Path("data/restricted")  # not committed: asset-level weak points stay with whoever runs the model
+
+
 def valve_section(vf: pd.DataFrame, valves: pd.DataFrame, n_customers: float) -> list[str]:
     bad = vf[vf["extra_customers"] >= 100]
-    head = vf.head(10).set_index("valve_id")[["customers_if_stuck", "extra_customers"]]
+    bands = pd.cut(vf["extra_customers"], [-1, 0, 99, 299, 999, float("inf")],
+                   labels=["none", "1 to 99", "100 to 299", "300 to 999", "1,000 or more"])
+    table = bands.value_counts().reindex(bands.cat.categories[::-1]).rename("valves").to_frame()
+    table.index.name = "extra customers out if the valve sticks"
     return [
         "### Valves that matter most",
         "",
         "Old valves often will not turn. If one sticks, the shutdown spreads to the segment on its other side. "
         f"Of {len(vf):,} open valves between two segments, {len(bad):,} would add 100 or more customers to an outage "
-        "if they stuck; exercising those first gets the most out of a valve programme:",
+        "if they stuck; exercising those first gets the most out of a valve programme. Open valves by the extra "
+        "customers who would lose water if each one stuck:",
         "",
-        *_md(head.rename(columns={"customers_if_stuck": "customers out if stuck",
-                                  "extra_customers": "extra customers"}), {"customers out if stuck": ",.0f",
-                                                                           "extra customers": ",.0f"}),
+        *_md(table, {"valves": ",.0f"}),
+        "",
+        "Which valves these are is a list of the network's weak points, so it is not published: `kops network` writes "
+        f"it to `{RESTRICTED.as_posix()}/network_valves.csv`, which is not committed, for the City to use.",
         "",
     ]
 
@@ -261,7 +269,9 @@ def build_report(mains, raw_breaks, valves, services, hydrants, log: Callable[[s
     u = u.assign(street=u["segment"].map(streets).fillna(""))
     tables = {
         "network_segments": cons,
-        "network_valves": vf.head(500),
+        # Public: outage sizes only. The valve and segment identifiers go to RESTRICTED (see write_report).
+        "network_valves": vf.head(500)[["customers_if_stuck", "extra_customers"]].reset_index(drop=True),
+        "restricted/network_valves": vf,
         "network_pipe_consequence": pc[["customers_out", "hydrants_out", "length_m_out", "criticality", "diameter_mm"]],
         "renewal_candidates": u,
         "renewal_budget_curve": curve,
@@ -276,5 +286,7 @@ def write_report(path: Path = Path("reports/water-network.md"), log: Callable[[s
                                 roads=store.load("roads"))
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8")
-    save_tables(tables, path.parent / "data")
+    restricted = {k.split("/", 1)[1]: v for k, v in tables.items() if k.startswith("restricted/")}
+    save_tables({k: v for k, v in tables.items() if not k.startswith("restricted/")}, path.parent / "data")
+    save_tables(restricted, RESTRICTED)
     return path

@@ -29,20 +29,17 @@ The largest figures come from mains that carry a whole area of zone KIT 5: nearl
 
 ### Valves that matter most
 
-Old valves often will not turn. If one sticks, the shutdown spreads to the segment on its other side. Of 8,142 open valves between two segments, 31 would add 100 or more customers to an outage if they stuck; exercising those first gets the most out of a valve programme:
+Old valves often will not turn. If one sticks, the shutdown spreads to the segment on its other side. Of 8,142 open valves between two segments, 31 would add 100 or more customers to an outage if they stuck; exercising those first gets the most out of a valve programme. Open valves by the extra customers who would lose water if each one stuck:
 
-| | customers out if stuck | extra customers |
-|---|---:|---:|
-| 111575 | 4,239 | 4,236 |
-| 110545 | 1,231 | 1,231 |
-| 3944 | 698 | 698 |
-| 2380 | 792 | 592 |
-| 98095 | 417 | 400 |
-| 101443 | 406 | 372 |
-| 3053 | 344 | 333 |
-| 100271 | 521 | 323 |
-| 5131 | 299 | 292 |
-| 2152 | 286 | 254 |
+| | valves |
+|---|---:|
+| 1,000 or more | 2 |
+| 300 to 999 | 6 |
+| 100 to 299 | 23 |
+| 1 to 99 | 4,886 |
+| none | 3,225 |
+
+Which valves these are is a list of the network's weak points, so it is not published: `kops network` writes it to `data/restricted/network_valves.csv`, which is not committed, for the City to use.
 
 ## Likelihood times consequence
 

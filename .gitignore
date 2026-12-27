@@ -8,3 +8,5 @@ dist/
 build/
 # Downloaded data are rebuilt with `kops fetch`; the manifest (sources, dates, hashes) is committed.
 /data/raw/
+# Asset-level weak points (which valves matter most) stay local.
+/data/restricted/
