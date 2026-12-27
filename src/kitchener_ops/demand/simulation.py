@@ -190,3 +190,22 @@ def calibrate(obs: pd.DataFrame, shares, qs=(0.0, 0.05, 0.1, 0.15), cvs=(1.0, 1.
         c = check(fit_days(cal, shares, q, cv))
         rows.append({"q": q, "cv": cv, **c.to_dict(), "loss": c["service_level_mae"] + c["early_abandon_mae"]})
     return pd.DataFrame(rows).sort_values("loss", ignore_index=True)
+
+
+def yearly(fit: pd.DataFrame) -> pd.DataFrame:
+    """Weekday means per year of what the simulation infers, next to the published service level."""
+    g = fit.groupby(fit.index.year)
+    return pd.DataFrame({
+        "days": g.size(), "implied_agents": g["implied_agents"].mean(), "needed_agents": g["needed_agents"].mean(),
+        "gap_agents": g["gap_agents"].mean(), "service_level": g["service_level"].mean(),
+        "sim_service_level": g["sim_service_level"].mean(), "patient_mean_s": g["patience_s"].median(),
+    }).rename_axis("year")
+
+
+def run_all(phone: pd.DataFrame, shares, log=None) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Calibrate on 2019-2020, then fit every weekday with the chosen settings."""
+    obs = observed(phone)
+    cal = calibrate(obs, shares, log=log)
+    best = cal.iloc[0]
+    fit = fit_days(obs, shares, float(best["q"]), float(best["cv"]), log=log)
+    return cal, fit

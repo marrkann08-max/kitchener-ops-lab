@@ -61,6 +61,28 @@ def cmd_risk(args) -> int:
     return 0
 
 
+def cmd_simulate(args) -> int:
+    from .data import store
+    from .demand.service import phone_request_shares
+    from .demand.simulation import run_all, yearly
+    from .outputs import TABLE_DIR, save_tables
+
+    cal, fit = run_all(store.load("phone_queue_metrics"), phone_request_shares(store.load("contact_centre_requests")),
+                       log=print)
+    save_tables({"calls_simulation_calibration": cal, "calls_simulation_daily": fit,
+                 "calls_simulation_yearly": yearly(fit)}, TABLE_DIR)
+    print(f"Wrote calls_simulation_* to {TABLE_DIR}")
+    return 0
+
+
+def cmd_brief(args) -> int:
+    from .brief import write
+
+    path = write()
+    print(f"Wrote {path}")
+    return 0
+
+
 def cmd_network(args) -> int:
     from .risk.network_report import write_report
 
@@ -97,6 +119,9 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("forecast", help="backtest the demand models and write the forecast report").set_defaults(func=cmd_forecast)
     sub.add_parser("select", help="check the demand model settings on validation years (slow)").set_defaults(func=cmd_select)
     sub.add_parser("risk", help="backtest the water main break model and write the risk report").set_defaults(func=cmd_risk)
+    sub.add_parser("simulate", help="simulate the phone queue call by call and save its staffing reading (about 7 minutes)"
+                   ).set_defaults(func=cmd_simulate)
+    sub.add_parser("brief", help="render reports/brief.md as docs/brief.html for printing").set_defaults(func=cmd_brief)
     sub.add_parser("network", help="valve segments, consequence of failure and renewal simulation").set_defaults(
         func=cmd_network)
     sub.add_parser("energy", help="benchmark facility energy and write the energy report").set_defaults(func=cmd_energy)
