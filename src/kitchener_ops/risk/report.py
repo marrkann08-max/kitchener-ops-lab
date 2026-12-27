@@ -216,7 +216,8 @@ def build_report(mains: pd.DataFrame, raw_breaks: pd.DataFrame, log: Callable[[s
         "### Every test window",
         "",
         "Share of breaks on the riskiest 10% of network length. The last column is the model's lead over "
-        "ranking by past breaks, with a 90% paired bootstrap range (the same resampled pipes for both rankings).",
+        "ranking by past breaks, with a 90% paired bootstrap range. The bootstrap resamples whole 1 km squares of the "
+        "network, not single pipes, because breaks cluster in space; both rankings are scored on the same squares.",
         "",
         _table(summary, pct=list(SCORES.values()), dec0=("breaks",)),
         "",

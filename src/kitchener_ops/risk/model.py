@@ -105,21 +105,47 @@ def score_table(test: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows).T
 
 
-def bootstrap_capture(test: pd.DataFrame, score: str, fraction: float = 0.10, n: int = 500, seed: int = 0) -> tuple[float, float]:
-    """90% bootstrap interval (resampling pipes) for the capture at ``fraction`` of network length."""
+BLOCK_M = 1000.0  # bootstrap block: pipes in the same 1 km square share soil, pressure and crews
+
+
+def spatial_blocks(df: pd.DataFrame, block_m: float = BLOCK_M) -> list[np.ndarray]:
+    """Row positions of the pipes in each ``block_m`` square; pipes without a location are their own block."""
+    if block_m is None or not {"x", "y"} <= set(df.columns):
+        return [np.array([i]) for i in range(len(df))]
+    gx, gy = np.floor(df["x"].to_numpy() / block_m), np.floor(df["y"].to_numpy() / block_m)
+    key = pd.Series([f"{a:.0f}_{b:.0f}" if np.isfinite(a) and np.isfinite(b) else f"pipe_{i}"
+                     for i, (a, b) in enumerate(zip(gx, gy))])
+    return [np.asarray(v) for v in key.groupby(key).indices.values()]
+
+
+def _resample(test: pd.DataFrame, blocks: list[np.ndarray], rng) -> pd.DataFrame:
+    pick = rng.integers(0, len(blocks), len(blocks))
+    return test.iloc[np.concatenate([blocks[i] for i in pick])]
+
+
+def bootstrap_capture(test: pd.DataFrame, score: str, fraction: float = 0.10, n: int = 500, seed: int = 0,
+                      block_m: float | None = BLOCK_M) -> tuple[float, float]:
+    """90% bootstrap interval for the capture at ``fraction`` of network length.
+
+    Whole ``block_m`` squares of the network are resampled, not single pipes: breaks cluster in
+    space, so treating neighbouring pipes as independent would make the interval too narrow.
+    ``block_m=None`` resamples single pipes.
+    """
     rng = np.random.default_rng(seed)
-    vals = [capture(test.iloc[rng.integers(0, len(test), len(test))], score, (fraction,))[fraction] for _ in range(n)]
+    blocks = spatial_blocks(test, block_m)
+    vals = [capture(_resample(test, blocks, rng), score, (fraction,))[fraction] for _ in range(n)]
     return float(np.nanpercentile(vals, 5)), float(np.nanpercentile(vals, 95))
 
 
 def paired_bootstrap(test: pd.DataFrame, a: str, b: str, fraction: float = 0.10, n: int = 500,
-                     seed: int = 0) -> tuple[float, float, float]:
-    """Difference in capture between rankings ``a`` and ``b`` on the same resampled pipes, with a 90% range."""
+                     seed: int = 0, block_m: float | None = BLOCK_M) -> tuple[float, float, float]:
+    """Difference in capture between rankings ``a`` and ``b`` on the same resampled squares, with a 90% range."""
     rng = np.random.default_rng(seed)
+    blocks = spatial_blocks(test, block_m)
     point = capture(test, a, (fraction,))[fraction] - capture(test, b, (fraction,))[fraction]
     diffs = []
     for _ in range(n):
-        s = test.iloc[rng.integers(0, len(test), len(test))]
+        s = _resample(test, blocks, rng)
         diffs.append(capture(s, a, (fraction,))[fraction] - capture(s, b, (fraction,))[fraction])
     lo, hi = np.nanpercentile(diffs, [5, 95])
     return float(point), float(lo), float(hi)

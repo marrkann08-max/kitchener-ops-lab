@@ -45,3 +45,21 @@ def test_backtest_finds_the_risky_material():
     assert table.loc["Gradient boosting", "AUC"] > 0.75
     lo, hi = bootstrap_capture(test, "model", n=50)
     assert 0 <= lo <= hi <= 1
+
+
+def test_spatial_bootstrap_is_wider_when_errors_cluster():
+    from kitchener_ops.risk.model import paired_bootstrap, spatial_blocks
+
+    rng = np.random.default_rng(3)
+    n = 3000
+    x, y = rng.uniform(0, 10_000, n), rng.uniform(0, 10_000, n)
+    square = (np.floor(x / 1000) * 10 + np.floor(y / 1000)).astype(int)
+    risk = rng.normal(size=n)
+    # Each ranking misjudges whole squares at a time, as a model missing a local factor would.
+    err_a, err_b = rng.normal(0, 1.5, 100)[square], rng.normal(0, 1.5, 100)[square]
+    test = pd.DataFrame({"x": x, "y": y, "length_m": 100.0, "future_breaks": rng.poisson(0.2 * np.exp(risk)),
+                         "a": np.exp(risk + err_a), "b": np.exp(risk + err_b)})
+    assert len(spatial_blocks(test)) == 100
+    _, lo_p, hi_p = paired_bootstrap(test, "a", "b", n=300, block_m=None)
+    _, lo_s, hi_s = paired_bootstrap(test, "a", "b", n=300)
+    assert hi_s - lo_s > 1.1 * (hi_p - lo_p)
