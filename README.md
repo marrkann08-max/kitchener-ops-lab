@@ -15,15 +15,29 @@ Kitchener's [Digital Kitchener 2.0](https://www.kitchener.ca/digitalkitchener) s
 
 **A historical analysis, not a live system.** Every result is a backtest on data as published: the phone queue data ends in July 2023 and the logged requests in April 2025, so nothing here describes today's workload. The models are prototypes for the City to test against its own records, not tools that make staffing or renewal decisions.
 
-## Status
+## What each model is for
 
-| Stage | Status |
-| --- | --- |
-| 1. Data pipeline: reproducible downloads, licences, quality report | **Done** |
-| 2. Contact-centre calls, demand forecasting and staffing | **Done**, [report](reports/demand-forecast.md) |
-| 3. Water main break risk, compared with the City's condition score | **Done**, [report](reports/water-main-risk.md) |
-| 4. Facility energy benchmarking, weather-normalized | **Done**, [report](reports/facility-energy.md) |
-| 5. Water network: valve segments, consequence of failure, 20-year renewal simulation | **Done**, [report](reports/water-network.md) |
+Each model supports one decision that stays with City staff. The [model cards](MODEL_CARDS.md) give the purpose, evidence, limits and human check for each.
+
+| Model | Decision it supports | Evidence | Report |
+| --- | --- | --- | --- |
+| Call demand forecast | How many calls to staff for tomorrow and next week | 33% less daily error than the best simple rule, on days it was not trained on | [demand](reports/demand-forecast.md) |
+| Queue simulation | Whether a service drop is a staffing gap, and roughly how big | Checked on synthetic days with known staffing; corrected for its own bias | [demand](reports/demand-forecast.md#a-call-by-call-simulation-of-the-queue) |
+| Water main break model | Which pipes go on the inspection and renewal shortlist | Riskiest 10% of length holds about half of the next 3 years' breaks, in all 5 test windows | [break risk](reports/water-main-risk.md), [benchmark](reports/model-benchmark.md) |
+| Renewal simulation | Which ranking rule and budget to plan around | 22% fewer breaks than oldest-first over 20 years, at the same money | [network](reports/water-network.md) |
+| Facility energy benchmark | Which buildings to audit first | Weather-normalized, with peers in Kitchener and across Ontario | [energy](reports/facility-energy.md) |
+
+```mermaid
+flowchart LR
+    A["17 public sources<br/>City open data, Ontario energy,<br/>Environment Canada weather"] --> B["Download<br/>content hashes, staff names dropped"]
+    B --> C["Checks<br/>data contracts,<br/>match to published data"]
+    C --> D1["Call forecast<br/>and queue simulation"]
+    C --> D2["Break model<br/>and renewal simulation"]
+    C --> D3["Energy benchmark"]
+    D1 & D2 & D3 --> E["Result tables<br/>reports/data/*.csv"]
+    E --> F["Reports, brief,<br/>results page"]
+    E -.->|tests check every<br/>quoted figure| F
+```
 
 ## Results
 
