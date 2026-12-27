@@ -21,6 +21,7 @@ Kitchener's [Digital Kitchener 2.0](https://www.kitchener.ca/digitalkitchener) s
 | 2. Contact-centre calls, demand forecasting and staffing | **Done**, [report](reports/demand-forecast.md) |
 | 3. Water main break risk, compared with the City's condition score | **Done**, [report](reports/water-main-risk.md) |
 | 4. Facility energy benchmarking, weather-normalized | **Done**, [report](reports/facility-energy.md) |
+| 5. Water network: valve segments, consequence of failure, 20-year renewal simulation | **Done**, [report](reports/water-network.md) |
 
 ## Results
 
@@ -79,6 +80,17 @@ Across five test windows from 2012 to 2026, the model beats ranking by past brea
 - Breaks on pipes that have since been replaced (17%) can't be targets, but they still count as breaks near each pipe.
 - The current ranking is by road segment, because pipes are renewed a street at a time. The riskiest 10% of the network (94 km) is 71% cast iron and is expected to carry about half of the next three years' breaks.
 
+### Water network and renewal planning ([report](reports/water-network.md))
+
+The break model says which mains are likely to break. Asset management needs two more things: what a break shuts off, and what to renew first with a fixed budget.
+
+- **The network as crews see it.** The City's 8,404 valves, each tied to its main, turn 16,487 pipe sections into 6,930 segments that can be shut off on their own. For each one, the graph gives the customers, hydrants and metres of main that lose water while it is closed, including pipes cut off beyond it. A median break shuts off 7 customers; mains carrying a whole area of zone KIT 5 shut off up to 4,500.
+- **Valves worth exercising first.** If valve 111575 sticks, an outage grows by about 4,200 customers. 31 valves would each add 100 or more.
+- **Against the City's criticality score.** The City's 0–10 score follows pipe size (AUC 0.92 for the top classes) rather than customers shut off: it measures a main's hydraulic role. This graph measures the other half, customers out of water during a repair, which the AMP tracks as connection-days lost to breaks.
+- **Renewal order matters more than renewal money.** A 20-year simulation (break rates growing with age at rates fitted within install cohorts, renewal at the AMP's $1,515 a metre, winter swings fitted to 21 years of totals) compares priority rules. At $8.3M a year, ranking by the break model has 28% fewer breaks than oldest-first; at $4M a year it beats oldest-first at $10M. Ranking by risk per dollar avoids 10% more customer outages for 7% more breaks.
+- **The chance of missing the AMP's target** of 9.0 breaks per 100 km in a given year is 37% with no renewal, 20% with oldest-first at $8.3M, and 5% ranking by the break model.
+- **A simple rule is provably near the best plan.** The linear relaxation of the full multi-year programme bounds what any plan could avoid; ranking by benefit per dollar reaches 99.9% of it.
+
 ### Facility energy ([report](reports/facility-energy.md))
 
 Yearly energy for about 85 City facilities, 2021–2025, restated at normal weather and compared with similar buildings.
@@ -91,7 +103,7 @@ Yearly energy for about 85 City facilities, 2021–2025, restated at normal weat
 
 ## Data
 
-Fourteen public sources, downloaded with one command and checked by [an automated report](reports/data-quality.md).
+Fifteen public sources, downloaded with one command and checked by [an automated report](reports/data-quality.md).
 
 | Source | Publisher | Rows | Covers |
 | --- | --- | ---: | --- |
@@ -101,6 +113,7 @@ Fourteen public sources, downloaded with one command and checked by [an automate
 | Water Mains (material, age, condition score) | City of Kitchener | 16,236 | current inventory |
 | Water Service Pipes (service connections per main) | City of Kitchener | 71,573 | current, with install dates |
 | Water Hydrant (static pressure) | City of Kitchener | 4,860 | current |
+| Water Valve (isolation segments) | City of Kitchener | 8,405 | current |
 | Roads (traffic, truck and bus routes) | City of Kitchener | 6,151 | current |
 | Traffic Collisions | City of Kitchener | 8,928 | 2015 – Jul 2022 |
 | Buildings City-Owned | City of Kitchener | 306 | current |
@@ -138,6 +151,8 @@ kops check     # rewrite reports/data-quality.md
 kops forecast  # backtest the demand models (about 7 minutes), rewrite reports/demand-forecast.md
 kops risk      # backtest the break risk model (about 1 minute), rewrite reports/water-main-risk.md
 kops energy    # benchmark facility energy (seconds), rewrite reports/facility-energy.md
+kops network   # valve segments and the 20-year renewal simulation (about 2 minutes), rewrite reports/water-network.md
+kops select    # re-pick the demand model settings on validation years (slow: about 3 hours)
 kops site      # rebuild docs/data.js for the results page from reports/data
 pytest         # tests use fakes and synthetic data, never the live servers
 ```
