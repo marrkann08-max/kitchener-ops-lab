@@ -154,10 +154,11 @@ def survivorship_section(sv: pd.DataFrame, n_ghosts: int) -> list[str]:
         "added to training only, kept in service until the end of the year of their last break. The real removal "
         "date is later, so this still under-counts them.",
         "",
-        _table(show.rename(columns=str), pct=["capture", "trained with ghost pipes"]),
+        _table(show.rename(columns=str), pct=["capture", "trained with ghost pipes"],
+               dec0=["breaks on today's pipes", "breaks not on today's pipes"]),
         "",
         f"The range is {width[first]:.0f} points wide for {first} and {width[last]:.0f} for {last}: recent windows are "
-        "barely affected, because few of today's missing mains were removed recently, while numbers for the oldest "
+        "barely affected, because few of their breaks were on mains that are gone now, while numbers for the oldest "
         "windows carry real doubt. "
         + (f"Adding ghost pipes to training moves capture by {change.min():+.1f} to {change.max():+.1f} points, in both "
            "directions, so the survivors-only training set is not what limits the model. " if mixed else
