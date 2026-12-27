@@ -211,12 +211,16 @@ def build_report(requests: pd.DataFrame, weather: pd.DataFrame, phone: pd.DataFr
             f"{target.shrinkage:.0%} shrinkage, {target.contacts_per_request:g} contact per logged request")
     hourly = hourly_counts(timing)["requests"]
     profile = hourly_profile(hourly[hourly.index < last_week])
-    plan = week_plan(plan_fc.loc[plan_fc.index >= last_week, "mean"], profile, target)
+    week = plan_fc.loc[plan_fc.index >= last_week, "mean"]
+    plan = week_plan(week, profile, target, part_time_hours=4 if phone is not None else None)
+    full_only = week_plan(week, profile, target)
     plan_lines = [
         f"| {d.date()} {d.day_name()[:3]} | {r.forecast:.0f} | {r['peak contacts/hour']:.1f} | {r['peak on phones']} "
-        f"| {r.staff} | {r['shift starts']} |"
+        f"| {r.staff} | {r['needed hours']} | {r['paid hours']} | {r['shift starts']} |"
         for d, r in plan.iterrows()
     ]
+    saved = 1 - plan["paid hours"].sum() / full_only["paid hours"].sum()
+    idle = 1 - plan["needed hours"].sum() / plan["paid hours"].sum()
     bias = point_scores(nd["actual"], nd["mean"])["bias"]
 
     miss = nd.assign(err=nd["mean"] - nd["actual"]).reindex((nd["mean"] - nd["actual"]).abs().nlargest(8).index)
@@ -286,14 +290,21 @@ def build_report(requests: pd.DataFrame, weather: pd.DataFrame, phone: pd.DataFr
         "",
         f"The last backtest week of {unit} turned into a staffing plan. Each day's forecast is spread over the hours using "
         "the weekday's hourly pattern from the 12 weeks before, Erlang C gives the agents needed on the phones each "
-        "hour, shrinkage turns that into staff to schedule, and an integer program picks the fewest "
-        "8-hour shifts that cover every hour.",
+        "hour, shrinkage turns that into staff to schedule, and an integer program picks the shifts that cover "
+        + ("every hour with the fewest paid hours, mixing 8-hour and 4-hour shifts." if phone is not None
+           else "every hour with the fewest 8-hour shifts."),
         "",
         f"Inputs from {source}." if phone is not None else f"Inputs {source}.",
         "",
-        f"| day | forecast {unit} | peak contacts/hour | peak agents on phones | staff | shift starts |",
-        "|---|---:|---:|---:|---:|---|",
+        f"| day | forecast {unit} | peak contacts/hour | peak agents on phones | staff | staff-hours needed "
+        "| paid hours | shift starts |",
+        "|---|---:|---:|---:|---:|---:|---:|---|",
         *plan_lines,
+        "",
+        f"A 9-hour day cannot be covered by 8-hour shifts without overlap, so full shifts alone pay for "
+        f"{full_only['paid hours'].sum():,} hours this week."
+        + (f" Allowing 4-hour shifts cuts that by {saved:.0%}, leaving {idle:.0%} of paid hours above the hourly "
+           "requirement." if phone is not None else ""),
         "",
         "## Limitations",
         "",
