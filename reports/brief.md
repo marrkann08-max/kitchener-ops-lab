@@ -1,0 +1,46 @@
+# Kitchener Operations Lab: three findings from the City's open data
+
+*An independent student project by Keshav Markan (Conestoga College), built only on public open data. It is not affiliated with or endorsed by the City of Kitchener. Full methods and numbers: [results page](https://marrkann08-max.github.io/kitchener-ops-lab/) · [code and reports](https://github.com/marrkann08-max/kitchener-ops-lab).*
+
+Every result below was tested on periods the models never saw: each forecast and ranking uses only data from before the date it is scored on.
+
+## 1. Contact centre: phone service slipped as staffing fell behind calls
+
+**What the data shows.** On the main phone queue, the share of calls answered within 30 seconds fell from 85% in 2019 to 75% in 2023. Average speed of answer went from 24 to 61 seconds, while calls rose from about 80,700 a year in 2019 to 97,000 in 2022, the last full year.
+
+The queue data has no staffing figures, so I worked back from calls, handle time and wait with Erlang C, the standard queueing model. On weekdays, meeting 80% in 30 seconds needed about 0.3 more agents on the phones than the observed waits imply in 2019–2021, and about 0.7 more in 2022–2023. The 2022 jump came from fewer agents on the phones, not more work: handle time fell that year.
+
+**Logged requests undercount the phones.** Phone requests logged per call presented fell from 0.68 to 0.31 between 2019 and 2023. The apparent drop in service requests is mostly a change in what gets recorded. That matters for any dashboard or AI tool trained on request counts.
+
+**What it could be used for.** A next-day call forecast that is off by 12% a day and 7% a week, against 18% for the best simple rule. It plugs into an hourly staffing plan built on the City's own handle time and 80/30 target. Mixing 4-hour shifts in with 8-hour ones covered the same hours with 19% fewer paid hours in the test week.
+
+**What would make it real.** Interval-level (15- or 30-minute) call data and actual staffing would replace the two biggest assumptions: even arrivals over a 9-hour day and 30% shrinkage.
+
+## 2. Water mains: ranking pipes from break history alone
+
+**Why it matters.** The 2025 Asset Management Plan funds water renewal at $18.4M a year against a lifecycle renewal need of about $38.0M a year. With about half the long-run need funded, which kilometres get renewed matters.
+
+**What the data shows.** A model trained on each year's break history alone catches 46–52% of the next three years' breaks in the riskiest 10% of network length. Ranking by past breaks on the same pipe catches 39–49%, and ranking by age 24–30%. The model wins in all five test windows from 2012 to 2024. The riskiest 10% of the network today is about 94 km, 71% of it cast iron, ranked by road segment so it lines up with how renewal projects are scoped.
+
+**What did not help, and why that is useful.** Hydrant static pressure, traffic counts, truck and bus routes, road class, and service connections per km were each added and tested. None improved the ranking. The provincial soil survey marks 82% of Kitchener's pipe length as "urban" with no soil class. The City's own condition score ranks very well, but only today's value is published, and its accuracy falling in the most recent window suggests it has absorbed the older breaks it would be tested on. It can't be scored fairly with open data.
+
+**What would make it real.** Break records with the cause and the pipe's condition at the time, and the condition score as it stood in past years, would allow a fair head-to-head with the City's own model.
+
+## 3. Facilities: where energy use stands out against other municipalities
+
+**What the data shows.** Every Ontario municipality files the same energy report, so Kitchener's facilities can be placed among 1,164 municipal facilities in southwestern Ontario over the same years. 58% are above the regional median energy per m² for their type.
+- **Fire stations** stand out most: median 1.39 GJ/m² against 0.77 regionally.
+- **City Hall** is about 7,200 GJ a year above the regional office median.
+- **Sportsworld Arena and Activa Sportsplex** together are about 7,200 GJ a year above the regional arena median.
+
+**What it could be used for.** A first screen for audits under the Corporate Climate Action Plan's goal to maximize facility-level efficiency. It is not a savings estimate: longer hours, 24/7 use (fire stations) or heavier programming can all explain part of a gap.
+
+**What would make it real.** Monthly meter data per facility would separate weather from schedules and show which buildings respond most to cold.
+
+## Asks
+
+1. **Feedback on which of the three would be most useful to the Innovation Lab**, and who owns that question at the City.
+2. **For the contact centre:** interval call data and staffing for a past period, even anonymized or aggregated.
+3. **For water:** past condition scores, or break cause codes, under a data-sharing agreement if needed.
+
+*Sources: City of Kitchener open data (Open Government Licence – The Corporation of the City of Kitchener), Ontario Broader Public Sector energy reporting (Open Government Licence – Ontario), Environment and Climate Change Canada weather data, and the City of Kitchener Asset Management Plan, Proposed Levels of Service (2025).*
