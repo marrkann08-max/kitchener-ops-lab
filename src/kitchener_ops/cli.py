@@ -61,6 +61,14 @@ def cmd_risk(args) -> int:
     return 0
 
 
+def cmd_network(args) -> int:
+    from .risk.network_report import write_report
+
+    path = write_report()
+    print(f"Wrote {path}")
+    return 0
+
+
 def cmd_energy(args) -> int:
     from .energy.report import write_report
 
@@ -89,6 +97,8 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("forecast", help="backtest the demand models and write the forecast report").set_defaults(func=cmd_forecast)
     sub.add_parser("select", help="check the demand model settings on validation years (slow)").set_defaults(func=cmd_select)
     sub.add_parser("risk", help="backtest the water main break model and write the risk report").set_defaults(func=cmd_risk)
+    sub.add_parser("network", help="valve segments, consequence of failure and renewal simulation").set_defaults(
+        func=cmd_network)
     sub.add_parser("energy", help="benchmark facility energy and write the energy report").set_defaults(func=cmd_energy)
     sub.add_parser("site", help="build docs/data.js for the results site from reports/data").set_defaults(func=cmd_site)
     args = p.parse_args(argv)
