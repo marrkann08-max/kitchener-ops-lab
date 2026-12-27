@@ -44,6 +44,23 @@ Boloukasli Ahmadgourabi and Dziedzic (Engineering Proceedings 69(1), 13, 2024, d
 
 The model's AUC-PR is 0.29, below the paper's figures. AUC-PR moves with the share of positives, and the paper gives neither its prevalence, its pipe filter nor its code, so the numbers cannot be lined up directly. Two things the comparison does show: the paper reports no baselines, and here ranking by past breaks (0.22) and age (0.17) already get a large part of the way. The paper's own random split scored 0.79 but about 0.5 on the latest years, which is why every number in this report comes from a past-only split. The City's condition score again looks strongest because it was built after these breaks.
 
+### Pressure, traffic and service connections
+
+Kitchener also publishes static pressure at every hydrant, traffic counts and truck and bus routes for each road segment, and every service pipe with its main and install date. Each is a known break driver in the literature, so each was added to the model, one at a time and all together, on the same test windows (share of breaks in the riskiest 10% of network length):
+
+| | 2012 | 2015 | 2018 | 2021 | 2024 | mean |
+|---|---:|---:|---:|---:|---:|---:|
+| current features | 50.2% | 50.2% | 46.5% | 51.0% | 51.6% | 49.9% |
+| + pressure_psi | 49.8% | 51.2% | 46.9% | 50.5% | 45.6% | 48.8% |
+| + log_aadt | 45.9% | 51.2% | 48.4% | 50.5% | 52.6% | 49.7% |
+| + truck_route | 45.5% | 48.4% | 46.0% | 51.4% | 50.7% | 48.4% |
+| + bus_route | 49.4% | 48.4% | 44.1% | 50.0% | 51.2% | 48.6% |
+| + road_class | 46.3% | 49.3% | 44.6% | 51.0% | 51.2% | 48.5% |
+| + services_per_km | 48.5% | 50.7% | 46.5% | 50.5% | 48.4% | 48.9% |
+| + all six | 44.6% | 47.5% | 48.8% | 50.5% | 49.3% | 48.1% |
+
+None of them raises mean capture: the best, log_aadt, changes it by -0.2 points, and all six together by -1.8. Window-to-window movement for the current model alone is 5.1 points, so these differences are noise. Past breaks, breaks nearby, material and age already carry what these layers know, so the model keeps its current features. Soil was also checked: the provincial soil survey maps 82% of Kitchener's pipe length as "urban" with no soil class, and the surficial geology map is not under an open licence.
+
 ### Pipes in service on 2021-01-01, breaks to 2023-12-31
 
 15,220 pipes, 208 breaks on them in the window.
