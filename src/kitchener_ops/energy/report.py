@@ -66,10 +66,10 @@ def ontario_section(ontario: pd.DataFrame, s: pd.DataFrame) -> tuple[list[str], 
             ("excess GJ/yr", "Kitchener GJ/yr above regional median", ",.0f")]),
         "",
         f"{above:.0%} of the compared Kitchener facilities use more energy per m² than the regional median for their "
-        f"type. The widest gap is {worst.lower()}. Bringing every facility above the regional median down to it "
-        f"would save about {excess:,.0f} GJ a year, {excess / total:.0%} of their energy, against {internal:,.0f} GJ "
-        "measured against the City's own peer medians above. Some of the gap may be longer hours or heavier use, "
-        "which the data cannot show.",
+        f"type. The widest gap is {worst.lower()}. Together, the facilities above the regional median use about "
+        f"{excess:,.0f} GJ a year more than it, {excess / total:.0%} of their energy, against {internal:,.0f} GJ "
+        "measured against the City's own peer medians above. That is a gap to a benchmark, not a saving: some of it "
+        "may be longer hours or heavier use, which the data cannot show, and only an audit can say what is avoidable.",
         "",
         "### Furthest above the regional median",
         "",
@@ -237,8 +237,8 @@ def build_report(energy: pd.DataFrame, daily_weather: pd.DataFrame, ontario: pd.
                                       ("median_eui", "median GJ/m²", ".2f"), ("low", "lowest", ".2f"),
                                       ("high", "highest", ".2f"), ("excess", "energy above peers, GJ/yr", ",.0f")]),
         "",
-        f"Bringing every ranked facility above its peer median down to that median would save about "
-        f"{excess_total:,.0f} GJ a year, {excess_total / ranked_total:.0%} of those facilities' energy.",
+        f"The ranked facilities above their peer median use about {excess_total:,.0f} GJ a year more than it, "
+        f"{excess_total / ranked_total:.0%} of their energy. That is a gap to a benchmark, not an estimate of savings.",
         "",
         "## Largest energy above peers",
         "",

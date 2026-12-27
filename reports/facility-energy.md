@@ -1,6 +1,6 @@
 # Facility energy benchmarking
 
-Generated 2026-12-26 by `kops energy`. Source: Ontario's Broader Public Sector energy reports for City of Kitchener facilities, 2021 to 2025, and daily weather at the Kitchener-Waterloo airport.
+Generated 2026-12-27 by `kops energy`. Source: Ontario's Broader Public Sector energy reports for City of Kitchener facilities, 2021 to 2025, and daily weather at the Kitchener-Waterloo airport.
 
 ## Method
 
@@ -32,7 +32,7 @@ For the 53 buildings that reported every year, weather-normalized energy changed
 | Pools | 6 | 1.92 | 0.79 | 3.35 | 6,228 |
 | Offices | 5 | 0.78 | 0.50 | 1.20 | 4,608 |
 
-Bringing every ranked facility above its peer median down to that median would save about 21,666 GJ a year, 13% of those facilities' energy.
+The ranked facilities above their peer median use about 21,666 GJ a year more than it, 13% of their energy. That is a gap to a benchmark, not an estimate of savings.
 
 ## Largest energy above peers
 
@@ -63,7 +63,7 @@ The same provincial reports cover every municipality, so each Kitchener facility
 | Community centres and halls | 228 | 68 | 0.71 | 0.80 | 19 | 0.74 | 2,607 |
 | Fire stations | 241 | 73 | 0.77 | 0.90 | 7 | 1.39 | 4,711 |
 
-58% of the compared Kitchener facilities use more energy per m² than the regional median for their type. The widest gap is fire stations. Bringing every facility above the regional median down to it would save about 24,511 GJ a year, 17% of their energy, against 21,666 GJ measured against the City's own peer medians above. Some of the gap may be longer hours or heavier use, which the data cannot show.
+58% of the compared Kitchener facilities use more energy per m² than the regional median for their type. The widest gap is fire stations. Together, the facilities above the regional median use about 24,511 GJ a year more than it, 17% of their energy, against 21,666 GJ measured against the City's own peer medians above. That is a gap to a benchmark, not a saving: some of it may be longer hours or heavier use, which the data cannot show, and only an audit can say what is avoidable.
 
 ### Furthest above the regional median
 
@@ -101,7 +101,7 @@ The main results, recomputed with other gas slopes (0 means no weather adjustmen
 | 0.40 | +0.9% | 21,557 | 10 |
 | 1.00 | +0.6% | 21,752 | 10 |
 
-Across slopes from 0 to 1 the buildings' energy changes by +0.6% to +1.1% over 2022–2025, energy above peers stays within 21,440–21,752 GJ a year, and at least 10 of the top 10 facilities stay the same. Every facility is restated with the same yearly factor, so the peer ranking barely moves. The southwestern Ontario comparison uses reported energy in the same years and does not depend on the slope at all.
+Across slopes from 0 to 1 the buildings' energy changes by +0.6% to +1.1% over 2022–2025, energy above peers stays within 21,440–21,752 GJ a year, and the top 10 facilities are the same. Every facility is restated with the same yearly factor, so the peer ranking barely moves. The southwestern Ontario comparison uses reported energy in the same years and does not depend on the slope at all.
 
 ## Rising fastest (weather-normalized)
 
