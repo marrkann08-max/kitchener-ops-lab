@@ -54,7 +54,7 @@ def test_lp_bound_is_at_least_any_plan():
 def test_exceed_probability_is_monotone_in_the_rate():
     p = R.exceed_probability(np.array([50.0, 90.0, 130.0]), network_km=1000, cv=0.3)
     assert p[0] < p[1] < p[2]
-    assert p[0] < 0.05 and p[2] > 0.85  # 50 needs the year factor to reach 1.8: about 2% at cv 0.3
+    assert p[0] < 0.05 and p[2] > 0.8  # 50 needs a year factor of 1.8 (about 2%), 130 only 0.69 (about 84%)
 
 
 def test_year_spread_is_zero_for_poisson_counts():
