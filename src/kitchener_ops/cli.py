@@ -22,6 +22,32 @@ def cmd_fetch(args) -> int:
     return 0
 
 
+def cmd_verify(args) -> int:
+    report = store.verify(record=args.record)
+    print(report.to_string(index=False))
+    bad = report[~report["status"].isin(["ok", "recorded"])]
+    if len(bad):
+        print(f"{len(bad)} source(s) differ from data/manifest.json: results may differ from the published ones")
+    return 1 if len(bad) else 0
+
+
+def cmd_reproduce(args) -> int:
+    """Rebuild every published report and the site from the data in data/raw."""
+    if args.fetch:
+        cmd_fetch(argparse.Namespace(names=[], force=False))
+    if cmd_verify(argparse.Namespace(record=False)) and not args.allow_changed:
+        print("kops reproduce: stopping; the data differs from the manifest (use --allow-changed to go on)")
+        return 1
+    steps = [("check", cmd_check), ("select", cmd_select), ("forecast", cmd_forecast), ("risk", cmd_risk),
+             ("simulate", lambda a: cmd_simulate(argparse.Namespace(checks_only=False))),
+             ("network", cmd_network), ("energy", cmd_energy), ("brief", cmd_brief), ("site", cmd_site)]
+    for name, step in steps:
+        print(f"== kops {name}")
+        if step(args):
+            return 1
+    return 0
+
+
 def cmd_check(args) -> int:
     from .data.quality import write_report
 
@@ -77,10 +103,7 @@ def cmd_simulate(args) -> int:
         save_tables({"calls_simulation_calibration": cal, "calls_simulation_daily": fit}, TABLE_DIR)
     q, cv = float(cal.iloc[0]["q"]), float(cal.iloc[0]["cv"])
     bias = S.bias_check(fit, shares, q, cv, log=print)
-    years = S.yearly(fit).join(bias[["implied_bias", "gap_bias", "gap_bias_se"]])
-    years["gap_corrected"] = years["gap_agents"] - years["gap_bias"]
-    years["gap_corrected_lo"] = years["gap_lo"] - years["gap_bias"]
-    years["gap_corrected_hi"] = years["gap_hi"] - years["gap_bias"]
+    years = S.correct_gap(S.yearly(fit), bias)
     reps = S.replication_check(S.observed(store.load("phone_queue_metrics")), shares, q, cv, log=print)
     ident = S.identifiability(shares, q, cv, calls=int(fit["calls"].median()), handle_s=float(fit["handle_s"].median()),
                               seeds=tuple(range(1, 16)))
@@ -130,6 +153,13 @@ def main(argv: list[str] | None = None) -> int:
     f.add_argument("names", nargs="*", help="sources to fetch (default: all)")
     f.add_argument("--force", action="store_true", help="download again even if cached")
     f.set_defaults(func=cmd_fetch)
+    v = sub.add_parser("verify", help="check downloaded data against data/manifest.json")
+    v.add_argument("--record", action="store_true", help="fill in content hashes missing from the manifest")
+    v.set_defaults(func=cmd_verify)
+    r = sub.add_parser("reproduce", help="verify the data, then rebuild every report and the site (about 2 hours)")
+    r.add_argument("--fetch", action="store_true", help="download any missing sources first")
+    r.add_argument("--allow-changed", action="store_true", help="go on even if the data differs from the manifest")
+    r.set_defaults(func=cmd_reproduce)
     sub.add_parser("check", help="write the data quality report").set_defaults(func=cmd_check)
     sub.add_parser("forecast", help="backtest the demand models and write the forecast report").set_defaults(func=cmd_forecast)
     sub.add_parser("select", help="check the demand model settings on validation years (slow)").set_defaults(func=cmd_select)

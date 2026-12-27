@@ -321,3 +321,24 @@ def bias_check(fit: pd.DataFrame, shares, q: float, cv: float, per_year: int = 4
     return pd.DataFrame({"days": g.size(), "implied_bias": g["implied_error"].mean(),
                          "gap_bias": g["gap_error"].mean(),
                          "gap_bias_se": g["gap_error"].std() / np.sqrt(g.size())})
+
+
+def correct_gap(years: pd.DataFrame, bias: pd.DataFrame, level: float = 0.9) -> pd.DataFrame:
+    """Subtract the pooled bias from each year's gap and widen its interval by the bias's own error.
+
+    Per-year bias estimates rest on 40 days each and do not differ by more than their noise,
+    so one pooled bias, weighted by days, corrects every year. Its standard error is added to
+    the week-bootstrap interval in quadrature.
+    """
+    from statistics import NormalDist
+
+    w = bias["days"]
+    pooled = float((bias["gap_bias"] * w).sum() / w.sum())
+    se = float(np.sqrt(((bias["gap_bias_se"] * w) ** 2).sum()) / w.sum())
+    z = NormalDist().inv_cdf(0.5 + level / 2)
+    out = years.join(bias[["implied_bias", "gap_bias", "gap_bias_se"]])
+    out["gap_bias_pooled"], out["gap_bias_pooled_se"] = pooled, se
+    out["gap_corrected"] = out["gap_agents"] - pooled
+    out["gap_corrected_lo"] = out["gap_corrected"] - np.hypot(out["gap_agents"] - out["gap_lo"], z * se)
+    out["gap_corrected_hi"] = out["gap_corrected"] + np.hypot(out["gap_hi"] - out["gap_agents"], z * se)
+    return out

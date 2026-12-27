@@ -185,9 +185,9 @@ def simulation_section(cal: pd.DataFrame, sim: pd.DataFrame, erlang_c: pd.DataFr
             "agents. To measure this, the fit was run on synthetic days with the calls, handle time, staffing and "
             "patience it found for 40 real days a year, each simulated once and fitted with other random callers. "
             f"It overstates agents by {sim['implied_bias'].mean():.2f} on average and so reads the gap "
-            f"{-sim['gap_bias'].mean():.2f} agents too low (about ±{sim['gap_bias_se'].mean():.2f} per year from the "
-            "sample). The corrected column subtracts each year's bias; its interval resamples whole weeks of the "
-            "real days.",
+            f"{-sim['gap_bias_pooled'].iat[0]:.2f} agents too low (standard error {sim['gap_bias_pooled_se'].iat[0]:.2f}). "
+            "The years' own estimates do not differ by more than their noise, so the corrected column subtracts that "
+            "one pooled bias. Its interval resamples whole weeks of the real days and adds the bias's own uncertainty.",
             "",
         ]
     rep = checks.get("replication")

@@ -96,3 +96,13 @@ def test_bias_check_reports_one_row_per_year():
     out = S.bias_check(fit, shares, q=0.1, cv=1.5, per_year=2)
     assert list(out.index) == [2021, 2022] and (out["days"] == 2).all()
     assert out["gap_bias"].abs().max() < 1.5
+
+
+def test_correct_gap_pools_the_bias_and_widens_the_interval():
+    years = pd.DataFrame({"gap_agents": [-0.3, 0.1], "gap_lo": [-0.4, 0.0], "gap_hi": [-0.2, 0.2]}, index=[2021, 2022])
+    bias = pd.DataFrame({"days": [40, 40], "implied_bias": [0.1, 0.1], "gap_bias": [-0.2, 0.0],
+                         "gap_bias_se": [0.05, 0.05]}, index=[2021, 2022])
+    out = S.correct_gap(years, bias)
+    assert out["gap_bias_pooled"].iat[0] == pytest.approx(-0.1)
+    assert out.loc[2022, "gap_corrected"] == pytest.approx(0.2)
+    assert out.loc[2022, "gap_corrected_hi"] - out.loc[2022, "gap_corrected"] > 0.1  # wider than the bootstrap alone

@@ -96,12 +96,13 @@ def test_simulation_section_reports_bias_corrected_gap_and_checks():
                         "needed_agents": [2.35, 2.32], "gap_agents": [-0.35, 0.07],
                         "service_level": [0.84, 0.76], "sim_service_level": [0.83, 0.77],
                         "implied_bias": [0.1, 0.12], "gap_bias": [-0.12, -0.13], "gap_bias_se": [0.04, 0.04],
+                        "gap_bias_pooled": [-0.125, -0.125], "gap_bias_pooled_se": [0.03, 0.03],
                         "gap_corrected": [-0.23, 0.20], "gap_corrected_lo": [-0.3, 0.12], "gap_corrected_hi": [-0.15, 0.28]})
     ec = pd.DataFrame({"implied_agents": [2.81, 2.45], "needed_agents": [3.15, 3.11]}, index=[2021, 2022])
     rep = pd.DataFrame({"year": [2021, 2021, 2022, 2022], "gap_agents": [-0.35, -0.33, 0.07, 0.10],
                         "run": ["3 runs a day", "12 runs a day"] * 2})
     text = "\n".join(report.simulation_section(cal, sim, ec, 2022, {"drop": (-0.45, -0.53, -0.33), "replication": rep}))
     assert "| 2022 | 2.25 | 2.32 | +0.07 | +0.20 (+0.12 to +0.28) | +0.66 |" in text
-    assert "reads the gap 0.12 agents too low" in text
+    assert "reads the gap 0.12 agents too low (standard error 0.03)" in text
     assert "(90% interval -0.53 to -0.33, resampling whole weeks)" in text
     assert "more than 0.03 agents" in text and "a shortfall of 0.20 from 2022" in text
