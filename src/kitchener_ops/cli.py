@@ -18,7 +18,20 @@ def cmd_sources(args) -> int:
 
 
 def cmd_fetch(args) -> int:
+    if getattr(args, "snapshot", None):
+        from .data.snapshot import fetch as fetch_snapshot
+
+        report = fetch_snapshot(args.snapshot)
+        return 0 if (report["status"] == "ok").all() else 1
     store.fetch(args.names or None, force=args.force)
+    return 0
+
+
+def cmd_snapshot(args) -> int:
+    from .data.snapshot import build
+
+    path = build(args.tag)
+    print(f"Wrote {path} ({path.stat().st_size / 1e6:.1f} MB)")
     return 0
 
 
@@ -34,7 +47,7 @@ def cmd_verify(args) -> int:
 def cmd_reproduce(args) -> int:
     """Rebuild every published report and the site from the data in data/raw."""
     if args.fetch:
-        cmd_fetch(argparse.Namespace(names=[], force=False))
+        cmd_fetch(argparse.Namespace(names=[], force=False, snapshot=None))
     if cmd_verify(argparse.Namespace(record=False)) and not args.allow_changed:
         print("kops reproduce: stopping; the data differs from the manifest (use --allow-changed to go on)")
         return 1
@@ -169,7 +182,11 @@ def main(argv: list[str] | None = None) -> int:
     f = sub.add_parser("fetch", help="download sources into data/")
     f.add_argument("names", nargs="*", help="sources to fetch (default: all)")
     f.add_argument("--force", action="store_true", help="download again even if cached")
+    f.add_argument("--snapshot", metavar="TAG", help="download a release's data snapshot (e.g. v0.2.0), not the live sources")
     f.set_defaults(func=cmd_fetch)
+    sn = sub.add_parser("snapshot", help="zip data/raw, the manifest and attribution for a release")
+    sn.add_argument("tag", help="release tag, e.g. v0.2.0")
+    sn.set_defaults(func=cmd_snapshot)
     v = sub.add_parser("verify", help="check downloaded data against data/manifest.json")
     v.add_argument("--record", action="store_true", help="fill in content hashes missing from the manifest")
     v.set_defaults(func=cmd_verify)
