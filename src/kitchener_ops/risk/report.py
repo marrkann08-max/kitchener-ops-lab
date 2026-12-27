@@ -21,9 +21,9 @@ from .model import (
     backtest,
     bootstrap_capture,
     capture,
+    current_scores,
     paired_bootstrap,
     score_table,
-    snapshots,
 )
 from .network import main_breaks, pipes, street_names
 from .survivorship import ghost_pipes, with_ghosts
@@ -313,12 +313,8 @@ def build_report(mains: pd.DataFrame, raw_breaks: pd.DataFrame, log: Callable[[s
 
     log("current ranking")
     closed = range(FIRST_CUTOFF, data_end.year - WINDOW_YEARS + 1)
-    train = snapshots(P, B, [f"{y}-01-01" for y in closed])
-    model = BreakRateModel().fit(train)
-    now = snapshots(P, B, [data_end + pd.Timedelta(days=1)])
-    for c in ("material", "pressure_zone", "ownership"):
-        now[c] = pd.Categorical(now[c].astype(str), categories=train[c].cat.categories)
-    imp = importance(model, last.assign(**{c: pd.Categorical(last[c].astype(str), categories=train[c].cat.categories)
+    now, model = current_scores(P, B)
+    imp = importance(model, last.assign(**{c: pd.Categorical(last[c].astype(str), categories=now[c].cat.categories)
                                           for c in ("material", "pressure_zone", "ownership")}))
     out += [
         "### What drives the ranking (latest window)",
@@ -330,7 +326,6 @@ def build_report(mains: pd.DataFrame, raw_breaks: pd.DataFrame, log: Callable[[s
         *[f"| {f} | {v:+.1%} |" for f, v in imp.head(8).items()],
         "",
     ]
-    now["expected"] = model.expected_breaks(now)
     now["cond_x_len"] = now["condition_score"] * now["length_m"]
     now["cond_len"] = now["length_m"].where(now["condition_score"].notna(), 0)
     segs = now.groupby("segment", observed=True).agg(

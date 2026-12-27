@@ -123,3 +123,16 @@ def paired_bootstrap(test: pd.DataFrame, a: str, b: str, fraction: float = 0.10,
         diffs.append(capture(s, a, (fraction,))[fraction] - capture(s, b, (fraction,))[fraction])
     lo, hi = np.nanpercentile(diffs, [5, 95])
     return float(point), float(lo), float(hi)
+
+
+def current_scores(pipes: pd.DataFrame, breaks: pd.DataFrame, **model_kw) -> tuple[pd.DataFrame, BreakRateModel]:
+    """Today's snapshot with ``expected`` breaks over the next window, from a model trained on every closed window."""
+    data_end = breaks["date"].max().normalize()
+    closed = range(FIRST_CUTOFF, data_end.year - WINDOW_YEARS + 1)
+    train = snapshots(pipes, breaks, [f"{y}-01-01" for y in closed])
+    model = BreakRateModel(**model_kw).fit(train)
+    now = snapshots(pipes, breaks, [data_end + pd.Timedelta(days=1)])
+    for c in ("material", "pressure_zone", "ownership"):
+        now[c] = pd.Categorical(now[c].astype(str), categories=train[c].cat.categories)
+    now["expected"] = model.expected_breaks(now)
+    return now, model
