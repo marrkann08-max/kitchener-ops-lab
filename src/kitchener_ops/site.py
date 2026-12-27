@@ -30,6 +30,8 @@ def _records(df: pd.DataFrame) -> list[dict]:
 
 def demand_data(folder: Path = TABLE_DIR, table: str = "demand_next_day") -> dict:
     bt = load_table(table, folder, index_col="date", parse_dates=["date"])
+    # Score only days with the actual and every forecast, as the report does; a week counts only if all 7 remain.
+    bt = bt[bt[["actual", *DEMAND_METHODS]].notna().all(axis=1)]
     weekly = bt[["actual", "mean"]].resample("W-MON", label="left", closed="left").sum()
     days = bt.resample("W-MON", label="left", closed="left").size()
     weekly = weekly[days == 7]  # whole weeks only
@@ -38,9 +40,8 @@ def demand_data(folder: Path = TABLE_DIR, table: str = "demand_next_day") -> dic
         s = point_scores(bt["actual"], bt[col])
         methods.append({"method": label, "wape": s["wape"], "mae": s["mae"], "bias": s["bias"]})
     iv = interval_scores(bt["actual"], bt["lo"], bt["hi"])
-    # Same definition as the report's weekly WAPE: calendar weeks ending Sunday, partial weeks included.
-    report_weeks = bt[["actual", "mean"]].resample("W-SUN").sum()
-    wk = point_scores(report_weeks["actual"], report_weeks["mean"])
+    # Same definition as the report's weekly WAPE: complete Monday-to-Sunday weeks only.
+    wk = point_scores(weekly["actual"], weekly["mean"])
     return {
         "start": bt.index[0].date().isoformat(), "end": bt.index[-1].date().isoformat(), "days": len(bt),
         "weekly": _records(weekly.reset_index().rename(columns={"date": "week", "mean": "forecast"}).assign(

@@ -65,3 +65,15 @@ def test_site_data_is_valid_json_and_summarises_each_stage(tmp_path):
     assert data["risk"]["paper"][0] == {"method": "Gradient boosting", "auc_pr": 0.29, "roc_auc": 0.91, "lift": 12.0}
     assert data["energy"]["ontario_top"][0]["facility"] == "X" and data["energy"]["ontario_share_above"] == 0.5
     assert "NaN" not in text
+
+
+def test_a_week_missing_a_published_day_is_left_out_of_weekly_error(tmp_path):
+    t = tables()
+    demand = t["demand_next_day"].copy()
+    demand.iloc[3, demand.columns.get_loc("actual")] = np.nan  # 2024-01-04, inside the first whole week
+    t["demand_next_day"] = demand
+    save_tables(t, tmp_path / "data")
+    data = site.demand_data(tmp_path / "data")
+    assert [w["week"] for w in data["weekly"]] == ["2024-01-08", "2024-01-15", "2024-01-22"]
+    weeks = demand.drop(demand.index[:7]).iloc[:21]
+    assert data["weekly_wape"] == abs(weeks["mean"] - weeks["actual"]).sum() / weeks["actual"].sum()
