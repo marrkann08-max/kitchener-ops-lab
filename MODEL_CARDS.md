@@ -26,9 +26,9 @@ All models are **historical prototypes on public data**. None runs live and none
 
 | Calls, test period | Daily error (WAPE) | Weekly error |
 | --- | ---: | ---: |
-| Best baseline (mean of last 4 same weekdays) | 18.1% | 11.8% |
-| Next day, gradient boosting | 12.1% | 7.4% |
-| Week ahead, gradient boosting | 14.1% | 10.4% |
+| Best baseline (mean of last 4 same weekdays) | 18.1% | 10.8% |
+| Next day, gradient boosting | 12.1% | 5.5% |
+| Week ahead, gradient boosting | 14.1% | 8.7% |
 
 The 80% interval contains 80.9% of days.
 

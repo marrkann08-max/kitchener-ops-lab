@@ -47,9 +47,9 @@ The City publishes daily statistics for its main phone queue (February 2019 to J
 
 | Next-day call forecast, Jul 2022 – Jul 2023 | Daily error (WAPE) | Weekly error |
 | --- | ---: | ---: |
-| Same weekday last week | 19.9% | 12.4% |
-| Mean of last 4 same weekdays | 18.1% | 11.8% |
-| **Gradient boosting** | **12.1%** | **7.4%** |
+| Same weekday last week | 19.9% | 10.5% |
+| Mean of last 4 same weekdays | 18.1% | 10.8% |
+| **Gradient boosting** | **12.1%** | **5.5%** |
 
 - **Service is slipping.** Calls answered within 30 seconds (the City's threshold) fell from 85% in 2019 to 75% in 2023, and average speed of answer went from 24 to 61 seconds, while calls barely rose: over the same 21 February to 31 December window (the 2019 data starts on 21 February), from about 80,700 in 2019 to 83,400 in 2022, 3% more.
 - **Logged requests undercount the phones.** Phone requests logged per call presented fell from 0.68 in 2019 to 0.31 in 2023. Most of the apparent drop in requests is a change in recording, not in demand.
@@ -63,15 +63,15 @@ Daily requests forecast with gradient boosting (Poisson loss), refit every Monda
 
 | Next-day forecast | Daily error (WAPE) | Weekly error | Bias |
 | --- | ---: | ---: | ---: |
-| Same weekday last week | 45.2% | 21.4% | -0.6% |
-| Mean of last 4 same weekdays | 42.1% | 23.6% | -0.7% |
-| **Gradient boosting** | **34.9%** | **17.3%** | **-0.2%** |
+| Same weekday last week | 45.2% | 21.3% | -0.6% |
+| Mean of last 4 same weekdays | 42.1% | 23.5% | -0.7% |
+| **Gradient boosting** | **34.9%** | **17.1%** | **-0.2%** |
 
 - The 80% prediction interval is calibrated on the model's own recent errors (conformal prediction) and covers 81% of days. The raw quantile models covered 70%.
 - **The published timestamps are local time labelled as UTC.** Treating them as UTC moves every request 4–5 hours earlier. The raw values peak 9am–4pm and don't shift with daylight saving time.
 - About a dozen weekdays a year since 2022 drop below 40% of normal volume across the whole day: likely closures, flagged from past data only and scored separately.
 - Observed weather does not improve daily accuracy. Storm surges are the biggest misses.
-- **Settings checked on earlier years.** The model settings were tuned while looking at the test period, so `kops select` re-picks them on a validation year that ends before testing starts. It agrees for next-day requests; elsewhere its pick scores between 0.5 points better and 0.7 points worse than the reported one, so tuning moved no headline number by more than 0.7 points.
+- **Settings checked on earlier years.** The model settings were tuned while looking at the test period, so `kops select` re-picks them on a validation year that ends before testing starts. It agrees for next-day requests; elsewhere its pick scores between 0.6 points better and 1.4 points worse than the reported one (week-ahead requests), so tuning moved no headline number by more than 1.4 points.
 
 ### Water main break risk ([report](reports/water-main-risk.md))
 
