@@ -48,3 +48,14 @@ def test_floor_area_change_is_flagged():
 def test_trend_is_yearly_percent_change_after_2021():
     t = trends(energy_rows())
     assert t.loc[0] == pytest.approx(0.05, abs=1e-9)  # 5% a year, the 2021 dip ignored
+
+
+def test_suspect_facilities_set_no_benchmark():
+    summary = pd.DataFrame({
+        "facility": [f"F{i}" for i in range(6)], "group": "Fire stations",
+        "eui": [1.0, 1.1, 1.2, 1.3, 1.4, 9.0], "floor_area_m2": 1000.0, "area_change": 0.0, "site_norm_gj": 0.0,
+    })
+    s = benchmark(summary, min_peers=5)
+    assert s.loc[5, "check_data"]  # 9.0 is far outside the group
+    assert s["peer_median_eui"].iloc[0] == pytest.approx(1.2)  # median of the five clean facilities, not of six
+    assert np.isnan(s.loc[5, "excess_gj"])

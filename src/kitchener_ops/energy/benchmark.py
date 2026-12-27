@@ -58,13 +58,18 @@ def benchmark(summary: pd.DataFrame, min_peers: int = MIN_PEERS) -> pd.DataFrame
     are not ranked: their energy depends on flow or use that floor area cannot capture.
     """
     s = summary.copy()
-    size = s.groupby("group")["eui"].transform("count")
-    rank = (s["group"] != WATER) & (s["group"] != "Other") & (size >= min_peers) & s["eui"].notna()
-    s["peer_median_eui"] = s["eui"].where(rank).groupby(s["group"]).transform("median")
+    eligible = (s["group"] != WATER) & (s["group"] != "Other") & s["eui"].notna()
+    # Suspect data first: a floor area that moves between years, or an intensity more than three times
+    # above or below a provisional group median. Suspect facilities set no benchmark and are not ranked.
+    provisional = s["eui"].where(eligible).groupby(s["group"]).transform("median")
+    far = (s["eui"] / provisional > 3) | (s["eui"] / provisional < 1 / 3)
+    s["check_data"] = (s["area_change"] > 0.1) | (eligible & far)
+    clean = eligible & ~s["check_data"]
+    size = clean.groupby(s["group"]).transform("sum")
+    rank = eligible & (size >= min_peers)
+    s["peer_median_eui"] = s["eui"].where(clean & rank).groupby(s["group"]).transform("median")
     s["ratio_to_peers"] = s["eui"] / s["peer_median_eui"]
-    s["excess_gj"] = ((s["eui"] - s["peer_median_eui"]).clip(lower=0) * s["floor_area_m2"]).where(rank)
-    # Suspect data: a floor area that moves between years, or an intensity far outside the group.
-    s["check_data"] = (s["area_change"] > 0.1) | (rank & ((s["ratio_to_peers"] > 3) | (s["ratio_to_peers"] < 1 / 3)))
+    s["excess_gj"] = ((s["eui"] - s["peer_median_eui"]).clip(lower=0) * s["floor_area_m2"]).where(rank & clean)
     s["ranked"] = rank
     return s
 
