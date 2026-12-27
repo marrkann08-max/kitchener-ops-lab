@@ -11,7 +11,7 @@ from sklearn.metrics import average_precision_score, roc_auc_score
 
 from ..data import store
 from ..outputs import save_tables
-from .context import ablation
+from .context import STATIC, ablation
 from .features import FEATURES
 from .model import (
     FIRST_CUTOFF,
@@ -99,6 +99,9 @@ def context_section(abl: pd.DataFrame) -> list[str]:
     base = abl.loc["current features", "mean"]
     diff = (abl["mean"] - base).drop("current features")
     best, spread = diff.idxmax(), abl.drop(columns="mean").loc["current features"]
+    latest = [c for c in abl.columns if c != "mean"][-1]
+    today = [f"+ {c}" for c in STATIC + ["pressure_psi"] if f"+ {c}" in abl.index]
+    late = (abl.loc[today, latest] - abl.loc["current features", latest]) * 100
     verdict = (f"None of them raises mean capture: the best, {best.lstrip('+ ')}, "
                f"changes it by {diff.max() * 100:+.1f} points, and "
                f"all six together by {diff['+ all six'] * 100:+.1f}. Window-to-window movement for the current model alone is "
@@ -111,11 +114,16 @@ def context_section(abl: pd.DataFrame) -> list[str]:
         "Kitchener also publishes static pressure at every hydrant, traffic counts and truck and bus routes for each "
         "road segment, and every service pipe with its main and install date. Each is a known break driver in the "
         "literature, so each was added to the model, one at a time and all together, on the same test windows "
-        "(share of breaks in the riskiest 10% of network length):",
+        "(share of breaks in the riskiest 10% of network length). Each snapshot only sees services and hydrants "
+        "installed before it and traffic counts made in earlier years. Pressure readings are all dated 2025–2026, "
+        "so they are today's values, as are truck routes, bus routes and road class, which have no history; the "
+        f"latest window ({latest}) is the fairest test for those:",
         "",
         _table(abl.rename(columns=str), pct=[str(c) for c in abl.columns]),
         "",
-        verdict + " Past breaks, breaks nearby, material and age already carry what these layers know, so the "
+        verdict + (f" In the latest window, today's-value features change capture by {late.min():+.1f} to "
+                   f"{late.max():+.1f} points. " if len(late) else " ")
+        + "Past breaks, breaks nearby, material and age already carry what these layers know, so the "
         "model keeps its current features. Soil was also checked: the provincial soil survey maps 82% of Kitchener's "
         "pipe length as \"urban\" with no soil class, and the surficial geology map is not under an open licence.",
         "",

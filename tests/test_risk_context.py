@@ -62,3 +62,18 @@ def test_context_section_calls_small_differences_noise():
     abl["mean"] = abl.mean(axis=1)
     text = "\n".join(context_section(abl))
     assert "None of them raises mean capture" in text and "noise" in text
+
+
+def test_traffic_counts_and_hydrants_are_only_used_once_they_exist():
+    mains, breaks = raw_network()
+    P = pipes(mains)
+    services, hydrants, roads = layers(mains)
+    roads["AADT_YEAR"] = 2019
+    hydrants["INSTALLATION_DATE"] = pd.to_datetime(["1990-01-01", "2022-01-01", "1990-01-01"]).tz_localize("UTC")
+    snaps = context.snapshots(P, main_breaks(breaks, P["pipe_id"]), ["2015-01-01", "2024-01-01"])
+    s = context.add_context(snaps, context.pipe_context(P, hydrants, roads), P, services, hydrants)
+    early, late = s[s["cutoff"].dt.year == 2015], s[s["cutoff"].dt.year == 2024]
+    assert early["log_aadt"].isna().all() and late["log_aadt"].notna().any()
+    first = mains["WATMAINID"].iloc[0]
+    assert early.loc[early["pipe_id"] == first, "pressure_psi"].item() == 70.0  # only the 1990 hydrant
+    assert late.loc[late["pipe_id"] == first, "pressure_psi"].item() == 75.0  # both hydrants
