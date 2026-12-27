@@ -32,3 +32,9 @@ def test_pinball_and_interval():
     s = interval_scores([1, 5, 9], [0, 0, 0], [4, 6, 8])
     assert s["coverage"] == pytest.approx(1 / 3 + 1 / 3)
     assert s["mean_width"] == 6
+
+
+def test_scores_skip_missing_days():
+    s = point_scores([10, np.nan, 20], [12, 50, np.nan])
+    assert s["mae"] == 2 and s["wape"] == pytest.approx(0.2)
+    assert interval_scores([1, np.nan], [0, 0], [2, 2])["coverage"] == 1

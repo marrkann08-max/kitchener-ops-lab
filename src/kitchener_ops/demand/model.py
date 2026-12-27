@@ -94,7 +94,7 @@ def backtest(y: pd.Series, start: str | pd.Timestamp, horizon: int = 7, daily_we
     parts = []
     for i, o in enumerate(origins):
         stop = origins[i + 1] if i + 1 < len(origins) else end + pd.Timedelta(days=1)
-        train = (X.index >= TRAIN_START) & (X.index < o) & X["mean_91d"].notna()
+        train = (X.index >= TRAIN_START) & (X.index < o) & X["mean_91d"].notna() & y.notna().to_numpy()
         test = (X.index >= o) & (X.index < stop)
         model = DemandModel(cols, **model_kw).fit(X.loc[train], y[train])
         parts.append(model.predict(X.loc[test]).assign(origin=o))
@@ -119,7 +119,7 @@ def conformalize(bt: pd.DataFrame, window: int = 182, coverage: float = 0.8, min
     score = np.maximum(bt["q10"] - bt["actual"], bt["actual"] - bt["q90"])
     bt["lo"], bt["hi"] = bt["q10"], bt["q90"]
     for o in bt["origin"].unique():
-        past = score[(bt["origin"] < o) & (bt.index < o)].tail(window)
+        past = score[(bt["origin"] < o) & (bt.index < o)].dropna().tail(window)
         rows = bt["origin"] == o
         if len(past) < min_history:
             continue
