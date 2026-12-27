@@ -18,6 +18,8 @@ QUOTED_IN = {
     "Erlang C against the simulation": ["reports/brief.md"],
     "simulated drop, exact": ["README.md", "MODEL_CARDS.md"],
     "energy above peers": ["README.md"],
+    "call forecast error, day and week": ["reports/brief.md"],
+    "call forecast weekly error": ["README.md"],
 }
 FIGURES = headlines.compute(ROOT / "reports" / "data")
 

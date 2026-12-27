@@ -34,6 +34,13 @@ def compute(folder: Path = TABLE_DIR) -> dict[str, str]:
     h["risk rule trade-off"] = (f"{_pct(1 - risk['customer_outages'] / lik['customer_outages'])} fewer customer outages "
                                 f"for {_pct(risk['breaks'] / lik['breaks'] - 1)} more breaks")
 
+    # Call forecast scores, on the same days and complete weeks as the report and the site.
+    from .site import demand_data
+    calls = demand_data(folder, "calls_next_day")
+    model = next(m for m in calls["methods"] if m["method"] == "Gradient boosting")
+    h["call forecast error, day and week"] = f"off by {model['wape']:.0%} a day and {calls['weekly_wape']:.0%} a week"
+    h["call forecast weekly error"] = f"**{calls['weekly_wape']:.1%}**"
+
     sim = pd.read_csv(folder / "calls_simulation_yearly.csv", index_col=0)
     gap = sim["gap_corrected"] if "gap_corrected" in sim else sim["gap_agents"]
     ec = pd.read_csv(folder / "calls_staffing.csv", index_col=0)
