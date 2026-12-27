@@ -1,0 +1,31 @@
+assumption,year,implied,needed
+even over 9 h (base),2019,2.6278,2.9417
+even over 9 h (base),2020,2.6332,2.9112
+even over 9 h (base),2021,2.81154,3.15
+even over 9 h (base),2022,2.45312,3.11328
+even over 9 h (base),2023,2.55479,3.24658
+even over 8 h,2019,2.82511,3.06278
+even over 8 h,2020,2.81853,3.14286
+even over 8 h,2021,3.04615,3.4
+even over 8 h,2022,2.66016,3.30469
+even over 8 h,2023,2.78082,3.46575
+even over 10 h,2019,2.41704,2.82063
+even over 10 h,2020,2.40927,2.71815
+even over 10 h,2021,2.62692,2.98846
+even over 10 h,2022,2.24609,2.92578
+even over 10 h,2023,2.35616,3.04795
+even over 12 h,2019,2.15695,2.50224
+even over 12 h,2020,2.15444,2.45174
+even over 12 h,2021,2.36538,2.75
+even over 12 h,2022,2.03125,2.67188
+even over 12 h,2023,2.04795,2.70548
+peaked like phone requests,2019,2.72646,3
+peaked like phone requests,2020,2.7529,2.98842
+peaked like phone requests,2021,2.95,3.26538
+peaked like phone requests,2022,2.58984,3.18359
+peaked like phone requests,2023,2.71918,3.34932
+handled calls only,2019,2.48879,2.84753
+handled calls only,2020,2.47104,2.77992
+handled calls only,2021,2.71538,3.06154
+handled calls only,2022,2.3125,2.94141
+handled calls only,2023,2.39726,3.06849
