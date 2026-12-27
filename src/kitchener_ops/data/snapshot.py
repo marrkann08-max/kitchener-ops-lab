@@ -58,7 +58,7 @@ def build(tag: str, out_dir: Path = Path("dist"), data_dir: Path = store.DATA_DI
     bad = report[report["status"] != "ok"]
     if len(bad):
         raise ValueError(f"data differs from the manifest: {', '.join(bad['source'])}")
-    manifest = store.read_manifest(data_dir)
+    manifest = store.read_reference(data_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / asset_name(tag)
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
@@ -83,7 +83,8 @@ def fetch(tag: str, data_dir: Path = store.DATA_DIR, log=print, get=requests.get
         (data_dir / "raw").mkdir(parents=True, exist_ok=True)
         for n in manifest:
             store.raw_path(n, data_dir).write_bytes(z.read(f"raw/{n}.parquet"))
-        store.manifest_path(data_dir).write_bytes(z.read("manifest.json"))
-    report = store.verify(data_dir)
+        store.local_manifest_path(data_dir).write_bytes(z.read("manifest.json"))
+    # Checked against the snapshot's own manifest: an older release may differ from today's reference.
+    report = store.verify(data_dir, reference=manifest)
     log(report.to_string(index=False))
     return report

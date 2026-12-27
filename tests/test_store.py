@@ -19,7 +19,8 @@ def test_fetch_saves_parquet_and_manifest(tmp_path, monkeypatch):
     monkeypatch.setitem(SOURCES, "fake", fake_source(calls))
     store.fetch(["fake"], data_dir=tmp_path, log=lambda *_: None)
     assert store.load("fake", tmp_path)["a"].tolist() == [1, 2, 3]
-    entry = json.loads((tmp_path / "manifest.json").read_text())["fake"]
+    assert not (tmp_path / "manifest.json").exists()  # downloads never touch the reference
+    entry = json.loads((tmp_path / "raw" / "manifest.json").read_text())["fake"]
     assert entry["rows"] == 3 and len(entry["sha256"]) == 64
     assert entry["licence"].startswith("Open Government Licence")
 
@@ -57,11 +58,24 @@ def test_content_hash_ignores_the_writer_but_not_the_values():
 def test_verify_flags_changed_and_missing_sources(tmp_path, monkeypatch):
     monkeypatch.setattr(store, "SOURCES", {"fake": fake_source([])})
     store.fetch(["fake"], data_dir=tmp_path, log=lambda *_: None)
-    assert store.verify(tmp_path).set_index("source").at["fake", "status"] == "ok"
+    assert store.verify(tmp_path).set_index("source").at["fake", "status"] == "not in manifest"
+    assert store.verify(tmp_path, lock=True).set_index("source").at["fake", "status"] == "ok"
     pd.DataFrame({"a": [1, 2, 4]}).to_parquet(store.raw_path("fake", tmp_path), index=False)
     assert store.verify(tmp_path).set_index("source").at["fake", "status"] == "changed"
     store.raw_path("fake", tmp_path).unlink()
     assert store.verify(tmp_path).set_index("source").at["fake", "status"] == "missing"
+
+
+def test_refetched_changed_data_cannot_pass_verification(tmp_path, monkeypatch):
+    """The reproduce path on a fresh checkout: reference committed, data downloaded anew."""
+    monkeypatch.setattr(store, "SOURCES", {"fake": fake_source([])})
+    store.fetch(["fake"], data_dir=tmp_path, log=lambda *_: None)
+    store.verify(tmp_path, lock=True)  # the published reference
+    changed = Source("fake", "Fake data", "Nobody", "https://example", KITCHENER_LICENCE,
+                     lambda: pd.DataFrame({"a": [1, 2, 3, 4]}))  # the City has since added a row
+    monkeypatch.setattr(store, "SOURCES", {"fake": changed})
+    store.fetch(["fake"], force=True, data_dir=tmp_path, log=lambda *_: None)
+    assert store.verify(tmp_path).set_index("source").at["fake", "status"] == "changed"
 
 
 def test_staff_columns_are_never_stored(tmp_path, monkeypatch):

@@ -21,12 +21,31 @@ def raw_path(name: str, data_dir: Path = DATA_DIR) -> Path:
 
 
 def manifest_path(data_dir: Path = DATA_DIR) -> Path:
+    """The reference manifest: the data the published results were built from (committed)."""
     return data_dir / "manifest.json"
 
 
+def local_manifest_path(data_dir: Path = DATA_DIR) -> Path:
+    """What was downloaded on this machine (not committed). ``fetch`` writes only this one."""
+    return data_dir / "raw" / "manifest.json"
+
+
+def _read(path: Path) -> dict:
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+def _write(path: Path, manifest: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+
 def read_manifest(data_dir: Path = DATA_DIR) -> dict:
-    p = manifest_path(data_dir)
-    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+    """The local download record, falling back to the reference where nothing was recorded."""
+    return _read(manifest_path(data_dir)) | _read(local_manifest_path(data_dir))
+
+
+def read_reference(data_dir: Path = DATA_DIR) -> dict:
+    return _read(manifest_path(data_dir))
 
 
 def sha256(path: Path) -> str:
@@ -70,9 +89,9 @@ def save(source: Source, df: pd.DataFrame, data_dir: Path = DATA_DIR) -> dict:
         "sha256": sha256(path),
         "content_sha256": content_hash(df),
     }
-    manifest = read_manifest(data_dir)
-    manifest[source.name] = entry
-    manifest_path(data_dir).write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    local = _read(local_manifest_path(data_dir))
+    local[source.name] = entry
+    _write(local_manifest_path(data_dir), local)
     return entry
 
 
@@ -95,31 +114,31 @@ def fetch(names: list[str] | None = None, force: bool = False, data_dir: Path = 
         log(f"{name}: {entry['rows']:,} rows")
 
 
-def verify(data_dir: Path = DATA_DIR, record: bool = False) -> pd.DataFrame:
-    """Check each downloaded table against the manifest the published reports were built from.
+def verify(data_dir: Path = DATA_DIR, reference: dict | None = None, lock: bool = False) -> pd.DataFrame:
+    """Check each downloaded table against the reference manifest, never against itself.
 
-    ``ok`` means the values match the recorded content hash; ``changed`` means the source has
-    been refreshed since, so results may differ from the published ones. With ``record``, a
-    missing content hash is filled in from the file on disk (for manifests written before it
-    was recorded) and the table counts as ``recorded``.
+    ``ok`` means the table's values match the reference content hash; ``changed`` means the
+    source has been refreshed since, so results may differ from the published ones. Downloads
+    never write the reference, so a fresh ``kops fetch`` cannot make changed data pass. With
+    ``lock``, the local download record replaces the reference: do that only to adopt new data
+    on purpose, then rerun everything.
     """
-    manifest = read_manifest(data_dir)
+    if lock:
+        local = _read(local_manifest_path(data_dir))
+        if not local:
+            raise FileNotFoundError("no local download record to lock; run kops fetch first")
+        _write(manifest_path(data_dir), read_reference(data_dir) | local)
+    reference = read_reference(data_dir) if reference is None else reference
     rows = []
-    for name in sorted(set(manifest) | set(SOURCES)):
-        entry, path = manifest.get(name), raw_path(name, data_dir)
+    for name in sorted(set(reference) | set(SOURCES)):
+        entry, path = reference.get(name), raw_path(name, data_dir)
         if entry is None or not path.exists():
             rows.append({"source": name, "status": "missing" if entry else "not in manifest", "rows": None})
             continue
         df = pd.read_parquet(path)
-        h = content_hash(df)
-        if "content_sha256" not in entry and record and sha256(path) == entry["sha256"]:
-            entry["content_sha256"] = h
-            status = "recorded"
-        elif "content_sha256" in entry:
-            status = "ok" if h == entry["content_sha256"] else "changed"
+        if "content_sha256" in entry:
+            status = "ok" if content_hash(df) == entry["content_sha256"] else "changed"
         else:
             status = "ok" if sha256(path) == entry["sha256"] else "changed"
         rows.append({"source": name, "status": status, "rows": len(df), "retrieved_at": entry.get("retrieved_at")})
-    if record:
-        manifest_path(data_dir).write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return pd.DataFrame(rows)

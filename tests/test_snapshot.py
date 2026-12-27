@@ -13,6 +13,7 @@ def data_dir(tmp_path, monkeypatch):
     monkeypatch.setattr(store, "SOURCES", {"fake": fake_source([])})
     monkeypatch.setitem(SOURCES, "fake", fake_source([]))
     store.fetch(["fake"], data_dir=tmp_path / "data", log=lambda *_: None)
+    store.verify(tmp_path / "data", lock=True)
     return tmp_path / "data"
 
 
