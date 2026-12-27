@@ -252,12 +252,20 @@ def build_report(mains, raw_breaks, valves, services, hydrants, log: Callable[[s
         "values from the break model, and the growth rates are fitted, not known.",
         "",
     ]
+    # For the site's map: every pipe section as a straight line in metres from the south-west corner,
+    # tagged with its road segment, and a street name for every renewal candidate.
+    road = P.set_index("pipe_id")["segment"].reindex(edges["pipe_id"]).to_numpy()
+    ox, oy = edges[["x0", "x1"]].min().min(), edges[["y0", "y1"]].min().min()
+    lines = pd.DataFrame({"segment": road, "x0": edges["x0"] - ox, "y0": edges["y0"] - oy,
+                          "x1": edges["x1"] - ox, "y1": edges["y1"] - oy}).round(0).dropna(subset=["segment"])
+    u = u.assign(street=u["segment"].map(streets).fillna(""))
     tables = {
         "network_segments": cons,
         "network_valves": vf.head(500),
         "network_pipe_consequence": pc[["customers_out", "hydrants_out", "length_m_out", "criticality", "diameter_mm"]],
         "renewal_candidates": u,
         "renewal_budget_curve": curve,
+        "network_map_lines": lines.astype({c: "int64" for c in ("x0", "y0", "x1", "y1")}),
     }
     return "\n".join(out), tables
 
