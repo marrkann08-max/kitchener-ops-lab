@@ -1,5 +1,6 @@
+from test_risk_model import synthetic_network
+
 from kitchener_ops.risk import benchmark as BM
-from tests.test_risk_model import synthetic_network
 
 
 def test_every_model_ranks_the_risky_material_and_the_report_renders():
