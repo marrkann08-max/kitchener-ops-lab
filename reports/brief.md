@@ -12,7 +12,7 @@ The queue data has no staffing figures, so I worked back from calls, handle time
 
 **Logged requests undercount the phones.** Phone requests logged per call presented fell from 0.68 to 0.31 between 2019 and 2023. The apparent drop in service requests is mostly a change in what gets recorded. That matters for any dashboard or AI tool trained on request counts.
 
-**What it could be used for.** A next-day call forecast that is off by 12% a day and 7% a week, against 18% for the best simple rule. It plugs into an hourly staffing plan built on the City's own handle time and 80/30 target. Mixing 4-hour shifts in with 8-hour ones covered the same hours with 19% fewer paid hours in the test week.
+**What it could be used for.** A next-day call forecast that is off by 12% a day and 6% a week, against 18% for the best simple rule. It plugs into an hourly staffing plan built on the City's own handle time and 80/30 target. Mixing 4-hour shifts in with 8-hour ones covered the same hours with 19% fewer paid hours in the test week.
 
 **What would make it real.** Interval-level (15- or 30-minute) call data and actual staffing would replace the two biggest assumptions: even arrivals over a 9-hour day and 30% shrinkage.
 
