@@ -5,7 +5,7 @@
 
 **Forecasting, risk and benchmarking models for City of Kitchener operations, built only on public open data.**
 
-**[See the results page →](https://marrkann08-max.github.io/kitchener-ops-lab/)** (charts for all three models; the full write-ups are in [reports/](reports/), and [a one-page brief](reports/brief.md) sums up the findings)
+**[See the results page →](https://marrkann08-max.github.io/kitchener-ops-lab/)** (charts for all three models; the full write-ups are in [reports/](reports/), and [a two-page brief](https://marrkann08-max.github.io/kitchener-ops-lab/brief.html) ([PDF](reports/brief.pdf)) sums up the findings)
 
 Kitchener's [Digital Kitchener 2.0](https://www.kitchener.ca/digitalkitchener) strategy (2026–2030) sets goals that this project takes as its questions:
 
