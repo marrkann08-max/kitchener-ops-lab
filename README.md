@@ -5,7 +5,7 @@
 
 **Forecasting, risk and benchmarking models for City of Kitchener operations, built only on public open data.**
 
-**[See the results page →](https://marrkann08-max.github.io/kitchener-ops-lab/)** (charts for all three models; the full write-ups are in [reports/](reports/))
+**[See the results page →](https://marrkann08-max.github.io/kitchener-ops-lab/)** (charts for all three models; the full write-ups are in [reports/](reports/), and [a one-page brief](reports/brief.md) sums up the findings)
 
 Kitchener's [Digital Kitchener 2.0](https://www.kitchener.ca/digitalkitchener) strategy (2026–2030) sets goals that this project takes as its questions:
 
@@ -34,7 +34,7 @@ The City publishes daily statistics for its main phone queue (February 2019 to J
 | Mean of last 4 same weekdays | 18.1% | 11.8% |
 | **Gradient boosting** | **12.1%** | **7.4%** |
 
-- **Service is slipping.** Calls answered within 30 seconds (the City's threshold) fell from 85% in 2019 to 75% in 2023, and average speed of answer went from 24 to 61 seconds, while calls rose from about 80,700 to 97,000 a year.
+- **Service is slipping.** Calls answered within 30 seconds (the City's threshold) fell from 85% in 2019 to 75% in 2023, and average speed of answer went from 24 to 61 seconds, while calls rose from about 80,700 in 2019 to 97,000 in 2022, the last full year.
 - **Logged requests undercount the phones.** Phone requests logged per call presented fell from 0.68 in 2019 to 0.31 in 2023. Most of the apparent drop in requests is a change in recording, not in demand.
 - **Staffing gap, inferred with Erlang C.** The City publishes no staffing data, but calls, handle time and wait pin down how many agents were on the phones. On weekdays, the agents needed for 80% in 30 seconds exceeded the agents implied by the observed wait by about 0.3 in 2019–2021 and 0.7 in 2022–2023. The gap tracks service level day by day (correlation −0.62). The 2022 jump came from fewer agents on the phones (2.8 to 2.5 on average), not more work: handle time fell that year.
 - **Forecast to roster.** The call forecast, the City's own handle time and the 80/30 target feed Erlang C per hour and an integer program that mixes 8-hour and 4-hour shifts to cover every hour with the fewest paid hours.
@@ -67,6 +67,8 @@ Each pipe's breaks over the next 3 years, predicted from breaks before a cutoff 
 
 Across five test windows from 2012 to 2026, the model beats ranking by past breaks every time, by 2 to 8 points; in four of the five, a paired bootstrap's 90% range stays at or above zero.
 
+**What did not help.** Hydrant static pressure, traffic counts, truck and bus routes, road class and service connections per km were each added to the model and tested on the same five windows. None raised capture: the history features already carry what these layers know. Soil was checked too, but the provincial soil survey marks 82% of Kitchener's pipe length as "urban" with no soil class, and the surficial geology map is not openly licensed.
+
 **Against published work.** Boloukasli Ahmadgourabi and Dziedzic ([Engineering Proceedings 69(1), 13, 2024](https://doi.org/10.3390/engproc2024069013)) trained gradient boosting on the same Kitchener data, trained to 2017 and tested on 2018–2023, and reported per-pipe AUC-PR of 0.40 and 0.34. On that split this model scores 0.29 at a 2.5% break rate (12× random), against 0.22 for past breaks and 0.17 for age. The paper reports neither its break rate nor any baselines, so the two figures can't be lined up directly. Its own random split scored 0.79 but about 0.5 on recent years, which is why every number here comes from a past-only split.
 
 \*The City's score is today's value, so it has already seen the breaks inside both test windows. It is an optimistic comparison, not a fair one. The model gets close to it on the latest window using only the history available at each cutoff.
@@ -86,7 +88,7 @@ Yearly energy for about 85 City facilities, 2021–2025, restated at normal weat
 
 ## Data
 
-Eleven public sources, downloaded with one command and checked by [an automated report](reports/data-quality.md).
+Fourteen public sources, downloaded with one command and checked by [an automated report](reports/data-quality.md).
 
 | Source | Publisher | Rows | Covers |
 | --- | --- | ---: | --- |
@@ -94,6 +96,9 @@ Eleven public sources, downloaded with one command and checked by [an automated 
 | Phone Queue Metrics (main queue) | City of Kitchener | 1,601 | Feb 2019 – Jul 2023 |
 | Water Main Breaks | City of Kitchener | 3,042 | 1985 – Dec 2026 |
 | Water Mains (material, age, condition score) | City of Kitchener | 16,236 | current inventory |
+| Water Service Pipes (service connections per main) | City of Kitchener | 71,573 | current, with install dates |
+| Water Hydrant (static pressure) | City of Kitchener | 4,860 | current |
+| Roads (traffic, truck and bus routes) | City of Kitchener | 6,151 | current |
 | Traffic Collisions | City of Kitchener | 8,928 | 2015 – Jul 2022 |
 | Buildings City-Owned | City of Kitchener | 306 | current |
 | Facility energy use, 2021 onward | Government of Ontario | 422 | 77–88 facilities a year |
