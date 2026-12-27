@@ -1,5 +1,6 @@
 import numpy as np
 import pandas as pd
+import pytest
 
 from kitchener_ops.demand.model import DemandModel, backtest, feature_columns, low_days
 
@@ -81,3 +82,28 @@ def test_next_day_backtest_does_see_the_day_before():
     future[future.index >= origin] *= 5
     before, after = _forecast_week(y, origin, 1), _forecast_week(future, origin, 1)
     assert not before["mean"].iloc[1:].equals(after["mean"].iloc[1:])
+
+
+
+@pytest.mark.parametrize("horizon,offset", [(7, 0), (7, 3), (1, 0), (1, 4)])
+def test_no_forecast_moves_when_data_after_its_issue_date_changes(horizon, offset):
+    """Each day's forecast and interval use only data up to ``horizon`` days before it.
+
+    The refit's training targets, the features and the conformal scores all count: the
+    week's first day is the strictest case, since its issue date is a full ``horizon``
+    days before the weekly refit.
+    """
+    y = synthetic(days=1800)
+    origin = pd.Timestamp("2024-03-04")
+    day = origin + pd.Timedelta(days=offset)
+    issued = day - pd.Timedelta(days=horizon)
+    future = y.copy()
+    future[future.index > issued] *= 5
+    before, after = _forecast_week(y, origin, horizon), _forecast_week(future, origin, horizon)
+    pd.testing.assert_series_equal(before.loc[day], after.loc[day])
+
+
+def test_backtest_records_issue_dates():
+    y = synthetic(days=900)
+    bt = backtest(y, y.index[-20], horizon=7, max_iter=20)
+    assert ((bt.index - bt["issued"]).dt.days == 7).all()

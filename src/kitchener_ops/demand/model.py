@@ -78,12 +78,14 @@ def feature_columns(weather: bool, lags: list[str] | None = None) -> list[str]:
 
 def backtest(y: pd.Series, start: str | pd.Timestamp, horizon: int = 7, daily_weather: pd.DataFrame | None = None,
              end: str | pd.Timestamp | None = None, lags: list[str] | None = None, **model_kw) -> pd.DataFrame:
-    """Refit every Monday on all earlier days, then forecast the next seven days.
+    """Refit every Monday, then forecast that week's seven days, each ``horizon`` days ahead.
 
-    Each forecast for day ``d`` uses features that are at least ``horizon`` days old, so the
-    result is what a ``horizon``-day-ahead forecast would have been. Returns one row per test
-    day with the actual value, the model forecast and interval, each baseline, and the
-    ``low_day`` flag.
+    The forecast for day ``d`` is issued at the end of day ``d - horizon``: its features, the
+    targets its model was trained on, and the past errors that calibrate its interval all
+    end on or before that day. A weekly refit serves every day of its week, so training stops
+    at ``origin - horizon``, the issue date of the week's first day. Returns one row per test
+    day with the actual value, issue date, the model forecast and interval, each baseline,
+    and the ``low_day`` flag.
     """
     y = y.astype(float)
     X = F.build(y, daily_weather, horizon)
@@ -96,23 +98,27 @@ def backtest(y: pd.Series, start: str | pd.Timestamp, horizon: int = 7, daily_we
     parts = []
     for i, o in enumerate(origins):
         stop = origins[i + 1] if i + 1 < len(origins) else end + pd.Timedelta(days=1)
-        train = (X.index >= TRAIN_START) & (X.index < o) & X["mean_91d"].notna() & y.notna().to_numpy()
+        cutoff = o - pd.Timedelta(days=horizon)
+        train = (X.index >= TRAIN_START) & (X.index <= cutoff) & X["mean_91d"].notna() & y.notna().to_numpy()
         test = (X.index >= o) & (X.index < stop)
         model = DemandModel(cols, **model_kw).fit(X.loc[train], y[train])
         parts.append(model.predict(X.loc[test]).assign(origin=o))
     out = pd.concat(parts)
     out.insert(0, "actual", y[out.index])
+    out["issued"] = out.index - pd.Timedelta(days=horizon)
     for name, f in BASELINES.items():
         out[name] = f(y, horizon)[out.index]
     out["low_day"] = low_days(y)[out.index]
-    return conformalize(out)
+    return conformalize(out, horizon)
 
 
-def conformalize(bt: pd.DataFrame, window: int = 182, coverage: float = 0.8, min_history: int = 28) -> pd.DataFrame:
+def conformalize(bt: pd.DataFrame, horizon: int = 1, window: int = 182, coverage: float = 0.8,
+                 min_history: int = 28) -> pd.DataFrame:
     """Widen (or narrow) the quantile interval so it covers ``coverage`` of recent days.
 
     Conformalised quantile regression: for each refit, take the forecast days from earlier
-    refits whose outcome is already known (at most ``window`` of them), score how far each
+    refits whose outcome was known when the week's first forecast was issued, ``horizon``
+    days before the refit (at most ``window`` of them), score how far each
     actual fell outside its interval, and shift both ends by the ``coverage`` quantile of
     those scores. Only the past is used. Adds ``lo`` and ``hi``; days without enough history
     keep the raw quantiles.
@@ -121,7 +127,8 @@ def conformalize(bt: pd.DataFrame, window: int = 182, coverage: float = 0.8, min
     score = np.maximum(bt["q10"] - bt["actual"], bt["actual"] - bt["q90"])
     bt["lo"], bt["hi"] = bt["q10"], bt["q90"]
     for o in bt["origin"].unique():
-        past = score[(bt["origin"] < o) & (bt.index < o)].dropna().tail(window)
+        known = o - pd.Timedelta(days=horizon)
+        past = score[(bt["origin"] < o) & (bt.index <= known)].dropna().tail(window)
         rows = bt["origin"] == o
         if len(past) < min_history:
             continue
