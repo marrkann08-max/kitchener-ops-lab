@@ -18,13 +18,28 @@ Kitchener's [Digital Kitchener 2.0](https://www.kitchener.ca/digitalkitchener) s
 | Stage | Status |
 | --- | --- |
 | 1. Data pipeline: reproducible downloads, licences, quality report | **Done** |
-| 2. Contact-centre demand forecasting and staffing | **Done**, [report](reports/demand-forecast.md) |
+| 2. Contact-centre calls, demand forecasting and staffing | **Done**, [report](reports/demand-forecast.md) |
 | 3. Water main break risk, compared with the City's condition score | **Done**, [report](reports/water-main-risk.md) |
 | 4. Facility energy benchmarking, weather-normalized | **Done**, [report](reports/facility-energy.md) |
 
 ## Results
 
-### Contact-centre demand ([report](reports/demand-forecast.md))
+### Contact-centre calls and staffing ([report](reports/demand-forecast.md))
+
+The City publishes daily statistics for its main phone queue (February 2019 to July 2023): calls presented, handle time, speed of answer and service level. Calls are the demand staffing has to meet, so they are the main forecast target.
+
+| Next-day call forecast, Jul 2022 – Jul 2023 | Daily error (WAPE) | Weekly error |
+| --- | ---: | ---: |
+| Same weekday last week | 19.9% | 12.4% |
+| Mean of last 4 same weekdays | 18.1% | 11.8% |
+| **Gradient boosting** | **12.1%** | **7.4%** |
+
+- **Service is slipping.** Calls answered within 30 seconds (the City's threshold) fell from 85% in 2019 to 75% in 2023, and average speed of answer went from 24 to 61 seconds, while calls rose from about 80,700 to 97,000 a year.
+- **Logged requests undercount the phones.** Phone requests logged per call presented fell from 0.68 in 2019 to 0.31 in 2023. Most of the apparent drop in requests is a change in recording, not in demand.
+- **Staffing gap, inferred with Erlang C.** The City publishes no staffing data, but calls, handle time and wait pin down how many agents were on the phones. On weekdays, the agents needed for 80% in 30 seconds exceeded the agents implied by the observed wait by about 0.3 in 2019–2021 and 0.7 in 2022–2023. The gap tracks service level day by day (correlation −0.62). The 2022 jump came from fewer agents on the phones (2.8 to 2.5 on average), not more work: handle time fell that year.
+- **Forecast to roster.** The call forecast, the City's own handle time and the 80/30 target feed Erlang C per hour and an integer program that mixes 8-hour and 4-hour shifts to cover every hour with the fewest paid hours.
+
+### Logged service requests
 
 Daily requests forecast with gradient boosting (Poisson loss), refit every Monday and backtested on every day from January 2024 to April 2025.
 
@@ -38,7 +53,6 @@ Daily requests forecast with gradient boosting (Poisson loss), refit every Monda
 - **The published timestamps are local time labelled as UTC.** Treating them as UTC moves every request 4–5 hours earlier. The raw values peak 9am–4pm and don't shift with daylight saving time.
 - About a dozen weekdays a year since 2022 drop below 40% of normal volume across the whole day: likely closures, flagged from past data only and scored separately.
 - Observed weather does not improve daily accuracy. Storm surges are the biggest misses.
-- Forecasts turn into staff via Erlang C and an integer program for shift start times. Handle time, service level and shrinkage are stated assumptions, since the open data has no call or staffing figures.
 
 ### Water main break risk ([report](reports/water-main-risk.md))
 
@@ -53,6 +67,8 @@ Each pipe's breaks over the next 3 years, predicted from breaks before a cutoff 
 
 Across five test windows from 2012 to 2026, the model beats ranking by past breaks every time, by 2 to 8 points; in four of the five, a paired bootstrap's 90% range stays at or above zero.
 
+**Against published work.** Boloukasli Ahmadgourabi and Dziedzic ([Engineering Proceedings 69(1), 13, 2024](https://doi.org/10.3390/engproc2024069013)) trained gradient boosting on the same Kitchener data, trained to 2017 and tested on 2018–2023, and reported per-pipe AUC-PR of 0.40 and 0.34. On that split this model scores 0.29 at a 2.5% break rate (12× random), against 0.22 for past breaks and 0.17 for age. The paper reports neither its break rate nor any baselines, so the two figures can't be lined up directly. Its own random split scored 0.79 but about 0.5 on recent years, which is why every number here comes from a past-only split.
+
 \*The City's score is today's value, so it has already seen the breaks inside both test windows. It is an optimistic comparison, not a fair one. The model gets close to it on the latest window using only the history available at each cutoff.
 
 - Breaks on pipes that have since been replaced (17%) can't be targets, but they still count as breaks near each pipe.
@@ -65,20 +81,23 @@ Yearly energy for about 85 City facilities, 2021–2025, restated at normal weat
 - **Weather sensitivity, estimated within buildings:** gas rises 0.75% for each 1% more heating degree days (± 0.20). Electricity barely responds to cooling degree days (0.14%). 2021 is left out because COVID closures were still lowering use.
 - **Flat use:** for the 53 buildings that reported every year, weather-normalized energy changed +0.7% from 2022 to 2025.
 - **Room to save:** bringing every facility above its peer-group median down to that median would save about 21,700 GJ a year, 13% of those buildings' energy. City Hall, Forest Heights Pool and Library, and Centre In The Square carry the most energy above their peers.
+- **Against other municipalities:** every Ontario municipality files the same report, so each facility is also placed among 1,164 municipal facilities from 92 organizations in southwestern Ontario (same years, so about the same weather). 58% of Kitchener's compared facilities are above the regional median for their type. Fire stations show the widest gap (median 1.39 GJ/m² against 0.77 regionally), and City Hall alone is about 7,200 GJ a year above the regional office median.
 - **Data checks:** pumping and wastewater sites (26) are tracked by trend only, since their energy follows pumped volume. Facilities whose floor area moves between years, or whose intensity is over 3× their peers', are listed as data to check rather than as waste.
 
 ## Data
 
-Nine public sources, downloaded with one command and checked by [an automated report](reports/data-quality.md).
+Eleven public sources, downloaded with one command and checked by [an automated report](reports/data-quality.md).
 
 | Source | Publisher | Rows | Covers |
 | --- | --- | ---: | --- |
 | Corporate Contact Centre Requests | City of Kitchener | 274,409 | Jun 2019 – Apr 2025 |
+| Phone Queue Metrics (main queue) | City of Kitchener | 1,601 | Feb 2019 – Jul 2023 |
 | Water Main Breaks | City of Kitchener | 3,042 | 1985 – Dec 2026 |
 | Water Mains (material, age, condition score) | City of Kitchener | 16,236 | current inventory |
 | Traffic Collisions | City of Kitchener | 8,928 | 2015 – Jul 2022 |
 | Buildings City-Owned | City of Kitchener | 306 | current |
 | Facility energy use, 2021 onward | Government of Ontario | 422 | 77–88 facilities a year |
+| Facility energy use, every Ontario municipality | Government of Ontario | 48,747 | 405 organizations, 2021–2025 |
 | Facility energy intensity, 2011–2020 | Government of Ontario | 659 | 64–70 facilities a year |
 | Daily weather, Kitchener-Waterloo airport | Environment and Climate Change Canada | 20,755 | Mar 1970 – today |
 | Hourly weather, Kitchener-Waterloo airport | Environment and Climate Change Canada | 146,192 | Apr 2010 – today |
@@ -87,7 +106,7 @@ Nine public sources, downloaded with one command and checked by [an automated re
 
 From the [data quality report](reports/data-quality.md):
 
-- **Residents are moving away from phone calls.** Email's share of requests rose from 4.2% in 2019 to 14.9% in 2025, and total requests fell from 62.8K in 2020 to 24.2K in 2024. Phone is still 84% of requests.
+- **Fewer requests logged, not fewer calls.** Email's share of logged requests rose from 4.2% in 2019 to 14.9% in 2025, and logged requests fell from 62.8K in 2020 to 24.2K in 2024. But calls to the main phone queue rose over the same years (see above), so the drop is mostly in what gets recorded. Phone is still 84% of logged requests.
 - **By-law enforcement is 41% of all requests,** the largest single division.
 - **Cast iron is 12% of water mains but about half of recorded breaks,** which is why material is central to the risk model.
 - **17% of recorded main breaks are on pipes no longer in the inventory.** A model trained only on today's pipes sees the survivors, so the risk model must account for this.
@@ -122,7 +141,8 @@ Downloads are cached in `data/` with a manifest recording each file's source URL
 - **ArcGIS layers** are read page by page in object-ID order, then the row count is checked against the server's total, so a dropped page fails loudly instead of silently shrinking the data.
 - **Weather** comes from three airport stations that replaced one another (1970, 2002, 2010). Their records are stitched into one daily series, preferring the newest station where they overlap.
 - **Backtests never look ahead.** Demand lags are always at least the forecast horizon old; pipe features use only breaks before each snapshot date; and models are trained only on windows that had closed by the test date.
-- **Energy** comes from Ontario's yearly public-sector reports. Only the City of Kitchener's facilities are kept, under stable column names, because the source column names change between years.
+- **Energy** comes from Ontario's yearly public-sector reports, under stable column names, because the source column names change between years. Kitchener's facilities are benchmarked on their own and against every other municipality's.
+- **Phone queue** records in the City's file run together with no line breaks. They are parsed by pattern; exact duplicates are collapsed and the three dates with conflicting copies are dropped.
 
 ## Disclaimer
 
