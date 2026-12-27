@@ -36,12 +36,21 @@ FORECASTS = {
 
 
 def score_table(bt: pd.DataFrame) -> pd.DataFrame:
-    normal = ~bt["low_day"]
+    """Scores for every forecast on the same days: those with an actual and every forecast.
+
+    Weekly WAPE sums only complete weeks (Monday to Sunday, all seven days scored), so a missing
+    day never leaves a forecast in a weekly total without its actual.
+    """
+    cols = ["actual", *FORECASTS]
+    bt = bt[bt[cols].notna().all(axis=1)]
+    normal = ~bt["low_day"].astype(bool)
+    week = bt.index.to_period("W-SUN")
+    full = bt.groupby(week)["actual"].transform("size") == 7
+    weekly = bt.loc[full, cols].groupby(week[full]).sum()
     rows = {}
     for col, label in FORECASTS.items():
         a = point_scores(bt["actual"], bt[col])
         n = point_scores(bt.loc[normal, "actual"], bt.loc[normal, col])
-        weekly = bt[["actual", col]].resample("W-SUN").sum()
         w = point_scores(weekly["actual"], weekly[col])
         rows[label] = {
             "WAPE": a["wape"], "WAPE without low days*": n["wape"], "MAE": a["mae"], "bias": a["bias"], "weekly WAPE": w["wape"],

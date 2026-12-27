@@ -1,5 +1,6 @@
 import numpy as np
 import pandas as pd
+import pytest
 
 from kitchener_ops.demand import model, report
 
@@ -106,3 +107,15 @@ def test_simulation_section_reports_bias_corrected_gap_and_checks():
     assert "reads the gap 0.12 agents too low (standard error 0.03)" in text
     assert "(90% interval -0.53 to -0.33, resampling whole weeks)" in text
     assert "more than 0.03 agents" in text and "a shortfall of 0.20 from 2022" in text
+
+
+def test_score_table_scores_every_forecast_on_the_same_days_and_full_weeks_only():
+    idx = pd.date_range("2024-01-01", periods=21)  # three Monday-to-Sunday weeks
+    bt = pd.DataFrame({"actual": 100.0, "seasonal_naive": 110.0, "same_weekday_mean": 100.0, "mean": 100.0,
+                       "low_day": False}, index=idx)
+    bt.loc["2024-01-10", "actual"] = float("nan")  # a missing day: its forecasts must not enter a weekly total
+    bt.loc["2024-01-17", "seasonal_naive"] = float("nan")  # one model has no forecast: no model is scored that day
+    t = report.score_table(bt)
+    assert t.loc["Gradient boosting", "weekly WAPE"] == 0
+    assert t.loc["Same weekday last week", "weekly WAPE"] == pytest.approx(0.1)
+    assert t.loc["Same weekday last week", "WAPE"] == pytest.approx(0.1)
