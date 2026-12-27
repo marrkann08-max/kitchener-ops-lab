@@ -36,7 +36,17 @@ def test_build_report_has_every_section():
     curve = tables["risk_capture_curve"]
     assert curve.iloc[0].eq(0).all() and curve.iloc[-1].eq(1).all()
     for heading in ("## Data", "## Backtest", "### Pipes in service on 2021-01-01", "### Pipes in service on 2024-01-01",
-                    "### Predicted against actual", "### What drives the ranking", "## Current ranking", "## Limitations"):
+                    "### Predicted against actual", "### What drives the ranking", "## Current ranking", "## Limitations",
+                    "### Against published work"):
         assert heading in text
     assert "Street " in text  # segment names come from break records
     assert "nan" not in text.lower()
+
+
+def test_paper_comparison_scores_every_ranking():
+    mains, breaks = raw_network()
+    P = report.pipes(mains)
+    pc = report.paper_comparison(P, report.main_breaks(breaks, P["pipe_id"]))
+    assert list(pc.index) == list(report.SCORES.values())
+    assert pc["AUC-PR"].between(0, 1).all() and pc["ROC AUC"].between(0, 1).all()
+    assert 0 < pc.attrs["prevalence"] < 1

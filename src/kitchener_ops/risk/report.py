@@ -7,6 +7,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from sklearn.metrics import average_precision_score, roc_auc_score
 
 from ..data import store
 from ..outputs import save_tables
@@ -27,6 +28,21 @@ from .network import main_breaks, pipes, street_names
 
 TEST_CUTOFFS = (2012, 2015, 2018, 2021, 2024)
 DETAILED = 2  # full tables for the latest windows; the rest are summarised
+# Boloukasli Ahmadgourabi & Dziedzic (2024), Eng. Proc. 69(1), 13: train to 2017, test 2018-2023, per pipe.
+PAPER = {"cutoff": 2018, "window": 6, "ap": {"LightGBM": 0.40, "XGBoost": 0.34}}
+PAPER_CITATION = ("Boloukasli Ahmadgourabi & Dziedzic, \"Machine learning for water main break prediction\", "
+                  "Engineering Proceedings 69(1), 13, 2024, doi:10.3390/engproc2024069013")
+
+
+def paper_comparison(P: pd.DataFrame, B: pd.DataFrame) -> pd.DataFrame:
+    """Per-pipe scores on the published split: did each pipe break at least once in the test window?"""
+    test = backtest(P, B, (PAPER["cutoff"],), window_years=PAPER["window"])[PAPER["cutoff"]]
+    y, prevalence = test["broke"], test["broke"].mean()
+    rows = {SCORES[k]: {"AUC-PR": average_precision_score(y, test[k]), "ROC AUC": roc_auc_score(y, test[k])} for k in SCORES}
+    out = pd.DataFrame(rows).T
+    out["× random"] = out["AUC-PR"] / prevalence
+    out.attrs.update(pipes=len(test), prevalence=prevalence, breaks=int(test["future_breaks"].sum()))
+    return out
 
 
 def _table(df: pd.DataFrame, pct=(), dec2=(), dec0=()) -> str:
@@ -135,6 +151,36 @@ def build_report(mains: pd.DataFrame, raw_breaks: pd.DataFrame,
         "absorbed older breaks and had less time to absorb recent ones.",
         "",
     ]
+    if data_end.year >= PAPER["cutoff"] + PAPER["window"]:
+        log("published split")
+        pc = paper_comparison(P, B)
+        first, last_year = PAPER["cutoff"], PAPER["cutoff"] + PAPER["window"] - 1
+        paper_ap = PAPER["ap"]
+        out += [
+            "### Against published work",
+            "",
+            f"{PAPER_CITATION} trained gradient boosting on Kitchener's open data up to 2017 and tested on "
+            f"{first}–{last_year}, reporting per-pipe AUC-PR of "
+            + " and ".join(f"{v:.2f} ({k})" for k, v in paper_ap.items())
+            + f". The same split here: features from data before {first}, training only on windows that had closed "
+            f"by the end of {first - 1}, target at least one break in {first}–{last_year}. "
+            f"{pc.attrs['pipes']:,} pipes, {pc.attrs['prevalence']:.1%} of them break.",
+            "",
+            _table(pc, pct=(), dec2=("AUC-PR", "ROC AUC")),
+            "",
+            f"The model's AUC-PR is {pc.loc[SCORES['model'], 'AUC-PR']:.2f}, below the paper's figures. AUC-PR moves "
+            "with the share of positives, and the paper gives neither its prevalence, its pipe filter nor its code, so "
+            "the numbers cannot be lined up directly. Two things the comparison does show: the paper reports no "
+            f"baselines, and here ranking by past breaks ({pc.loc[SCORES['past_breaks'], 'AUC-PR']:.2f}) and age "
+            f"({pc.loc[SCORES['age'], 'AUC-PR']:.2f}) already get a large part of the way. The paper's own random "
+            "split scored 0.79 but about 0.5 on the latest years, which is why every number in this report comes "
+            "from a past-only split. The City's condition score again looks strongest because it was built after "
+            "these breaks.",
+            "",
+        ]
+        tables_extra = {"risk_paper_split": pc}
+    else:
+        tables_extra = {}
     for t, test in list(folds.items())[-DETAILED:]:
         end = min(pd.Timestamp(f"{t + WINDOW_YEARS}-01-01"), data_end + pd.Timedelta(days=1))
         table = score_table(test)
@@ -252,6 +298,7 @@ def build_report(mains: pd.DataFrame, raw_breaks: pd.DataFrame,
         "risk_segments": ranked.head(100)[["street", "pipes", "length_m", "material", "oldest", "breaks_all",
                                           "breaks_5y", "expected", "per_km", "condition"]],
         "risk_scores": tm,
+        **tables_extra,
     }
     return "\n".join(out), tables
 
