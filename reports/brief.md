@@ -4,11 +4,11 @@
 
 Every result below was tested on periods the models never saw: each forecast and ranking uses only data from before the date it is scored on.
 
-## 1. Contact centre: phone service slipped as staffing fell behind calls
+## 1. Contact centre: phone service slipped as agent time on the phones fell behind calls
 
 **What the data shows.** On the main phone queue, the share of calls answered within 30 seconds fell from 85% in 2019 to 75% in 2023. Average speed of answer went from 24 to 61 seconds, while calls rose from about 80,700 a year in 2019 to 97,000 in 2022, the last full year.
 
-The queue data has no staffing figures, so I worked back from calls, handle time and wait with Erlang C, the standard queueing model. On weekdays, meeting 80% in 30 seconds needed about 0.3 more agents on the phones than the observed waits imply in 2019–2021, and about 0.7 more in 2022–2023. The 2022 jump came from fewer agents on the phones, not more work: handle time fell that year.
+The queue data has no staffing figures, so I worked back from calls, handle time and wait with Erlang C, the standard queueing model. On weekdays, meeting 80% in 30 seconds needed about 0.3 more agents on the phones than the observed waits imply in 2019–2021, and about 0.7 more in 2022–2023. The 2022 jump is on the agent side: calls rose only 3% and handle time fell, so the longer waits are consistent with fewer agent-hours on the phones. That direction holds whether the day is taken as 8, 9, 10 or 12 hours, with calls peaked like phone requests, or with abandoned calls left out of the load. The size of the gap moves with those assumptions, and the data cannot tell fewer staff from the same staff spending more time on email or other work.
 
 **Logged requests undercount the phones.** Phone requests logged per call presented fell from 0.68 to 0.31 between 2019 and 2023. The apparent drop in service requests is mostly a change in what gets recorded. That matters for any dashboard or AI tool trained on request counts.
 
@@ -40,7 +40,7 @@ The queue data has no staffing figures, so I worked back from calls, handle time
 ## Asks
 
 1. **Feedback on which of the three would be most useful to the Innovation Lab**, and who owns that question at the City.
-2. **For the contact centre:** interval call data and staffing for a past period, even anonymized or aggregated.
-3. **For water:** past condition scores, or break cause codes, under a data-sharing agreement if needed.
+2. **For the contact centre:** interval call data and staffing for a past period, even anonymized or aggregated. This would confirm or overturn the reading above.
+3. **For water:** past condition scores, and the abandoned mains the inventory schema already has a status for, with their removal dates. Older backtests carry up to ±10 points of doubt without them.
 
 *Sources: City of Kitchener open data (Open Government Licence – The Corporation of the City of Kitchener), Ontario Broader Public Sector energy reporting (Open Government Licence – Ontario), Environment and Climate Change Canada weather data, and the City of Kitchener Asset Management Plan, Proposed Levels of Service (2025).*
