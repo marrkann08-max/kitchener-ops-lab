@@ -80,6 +80,22 @@ def staffing_table(staff: pd.DataFrame) -> pd.DataFrame:
     }).rename_axis(None)
 
 
+def gap_split(by_year: pd.DataFrame, year: int) -> str:
+    """Say whether a year's wider staffing gap came from more work, fewer agents, or both."""
+    prev = by_year.loc[year - 1]
+    cur = by_year.loc[year]
+    need, have = cur["needed_agents"] - prev["needed_agents"], cur["implied_agents"] - prev["implied_agents"]
+    moves = (f"agents needed went from {prev['needed_agents']:.2f} to {cur['needed_agents']:.2f} and agents implied "
+             f"by the wait from {prev['implied_agents']:.2f} to {cur['implied_agents']:.2f}")
+    if have < 0 and need <= abs(have) / 4:
+        cause = "The workload barely changed; fewer agents on the phones explains the gap."
+    elif need > 0 and have >= -need / 4:
+        cause = "The agents on the phones barely changed; more workload explains the gap."
+    else:
+        cause = "Both sides moved."
+    return f"the gap widened most in {year}, when {moves}. {cause}"
+
+
 def calls_section(phone: pd.DataFrame, requests: pd.DataFrame, results: dict, log: Callable[[str], None]) -> list[str]:
     """Forecast the City's own call counts and read the staffing gap out of the queue statistics."""
     calls = daily_calls(phone)
@@ -154,11 +170,8 @@ def calls_section(phone: pd.DataFrame, requests: pd.DataFrame, results: dict, lo
         "",
         f"Over {len(staff):,} weekdays the gap between needed and implied agents correlates {corr:+.2f} with "
         f"service level (offered load alone: {load_corr:+.2f}). Since implied agents come from the observed wait, "
-        "this is a consistency check rather than an independent result. What it adds is the split: the gap widened "
-        f"most in {jump}, when the agents needed rose from {by_year.loc[jump - 1, 'needed_agents']:.1f} to "
-        f"{by_year.loc[jump, 'needed_agents']:.1f} with more calls and longer handling while the implied agents went "
-        f"from {by_year.loc[jump - 1, 'implied_agents']:.1f} to {by_year.loc[jump, 'implied_agents']:.1f}. Both "
-        "sides moved, so both more staff and shorter handling would close it.",
+        "this is a consistency check rather than an independent result. What it adds is the split: "
+        + gap_split(by_year, jump),
         "",
     ]
     return out

@@ -59,3 +59,11 @@ def test_build_report_with_phone_data(monkeypatch):
         assert heading in text
     assert "forecast calls" in text
     assert "nan" not in text.lower()
+
+
+def test_gap_split_names_the_side_that_moved():
+    by_year = pd.DataFrame({"needed_agents": [3.15, 3.11, 3.6, 3.9], "implied_agents": [2.81, 2.45, 2.45, 2.1]},
+                           index=[2021, 2022, 2023, 2024])
+    assert "fewer agents" in report.gap_split(by_year, 2022)
+    assert "more workload" in report.gap_split(by_year, 2023)
+    assert "Both sides moved" in report.gap_split(by_year, 2024)
