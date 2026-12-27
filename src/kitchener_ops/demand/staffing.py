@@ -103,15 +103,51 @@ def plan_shifts(requirement: pd.Series, shift_hours: int = 8,
     return pd.Series(np.round(res.x).astype(int), index=pd.Index(starts, name="start_hour"), name="staff")
 
 
+def plan_shift_mix(requirement: pd.Series, lengths=(8, 4)) -> pd.Series:
+    """Fewest paid hours that cover every hour, mixing shift lengths (an integer program).
+
+    Returns staff counts indexed by (shift length, start hour). Among plans with equal paid
+    hours, fewer people wins.
+    """
+    from scipy.optimize import Bounds, LinearConstraint, milp
+
+    hours = list(requirement.index)
+    shifts = [(n, s) for n in lengths for s in range(hours[0], hours[-1] - n + 2)]
+    if not shifts:
+        raise ValueError("no shift length fits inside the open hours")
+    cover = np.array([[1.0 if s <= h < s + n else 0.0 for n, s in shifts] for h in hours])
+    res = milp(
+        c=np.array([n + 0.01 for n, _ in shifts]),
+        constraints=LinearConstraint(cover, lb=requirement.to_numpy(float), ub=np.inf),
+        integrality=np.ones(len(shifts)),
+        bounds=Bounds(0, np.inf),
+    )
+    if not res.success:
+        raise ValueError(f"no shift plan covers the requirement: {res.message}")
+    return pd.Series(np.round(res.x).astype(int), index=pd.MultiIndex.from_tuples(shifts, names=["hours", "start_hour"]),
+                     name="staff")
+
+
 def week_plan(daily_forecast: pd.Series, profile: pd.DataFrame, target: ServiceTarget = ServiceTarget(),
-              open_hours: range = range(8, 17), shift_hours: int = 8) -> pd.DataFrame:
-    """One row per forecast day: demand, peak agents needed, staff to schedule and their shift starts."""
+              open_hours: range = range(8, 17), shift_hours: int = 8, part_time_hours: int | None = None) -> pd.DataFrame:
+    """One row per forecast day: demand, peak agents needed, staff to schedule and their shift starts.
+
+    With ``part_time_hours``, shorter shifts may be mixed in and the plan minimises paid hours.
+    """
     req = hourly_requirement(daily_forecast, profile, target, open_hours)
     rows = []
     for day, g in req.groupby("date"):
         need = g.set_index("hour")["scheduled"]
-        plan = plan_shifts(need, shift_hours=shift_hours)
-        starts = ", ".join(f"{n}×{h:02d}:00" for h, n in plan.items() if n)
+        if part_time_hours:
+            mix = plan_shift_mix(need, (shift_hours, part_time_hours))
+            mix = mix[mix > 0]
+            starts = ", ".join(f"{c}×{s:02d}:00 ({n}h)" for (n, s), c in mix.items())
+            staff, paid = int(mix.sum()), int(sum(n * c for (n, _), c in mix.items()))
+        else:
+            plan = plan_shifts(need, shift_hours=shift_hours)
+            starts = ", ".join(f"{n}×{h:02d}:00" for h, n in plan.items() if n)
+            staff, paid = int(plan.sum()), int(plan.sum()) * shift_hours
         rows.append({"date": day, "forecast": daily_forecast[day], "peak contacts/hour": g["contacts"].max(),
-                     "peak on phones": g["on_phone"].max(), "staff": int(plan.sum()), "shift starts": starts or "none"})
+                     "peak on phones": g["on_phone"].max(), "staff": staff, "paid hours": paid,
+                     "needed hours": int(need.sum()), "shift starts": starts or "none"})
     return pd.DataFrame(rows).set_index("date")

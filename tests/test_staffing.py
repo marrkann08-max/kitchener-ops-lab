@@ -69,3 +69,27 @@ def test_week_plan_has_a_row_per_day_and_staffs_busier_days_more():
     assert list(plan.index) == list(days)
     assert plan.loc[days[1], "staff"] > plan.loc[days[0], "staff"]
     assert "×08:00" in plan.loc[days[0], "shift starts"]
+
+
+def test_shift_mix_uses_part_time_shifts_to_cut_paid_hours():
+    from kitchener_ops.demand.staffing import plan_shift_mix
+
+    need = pd.Series([3, 3, 3, 3, 3, 3, 3, 3, 3], index=range(8, 17))  # 9 open hours
+    full_only = plan_shifts(need, shift_hours=8)
+    mix = plan_shift_mix(need, (8, 4))
+    covered = {h: sum(c for (n, s), c in mix.items() if s <= h < s + n) for h in need.index}
+    assert all(covered[h] >= need[h] for h in need.index)
+    paid = sum(n * c for (n, _), c in mix.items())
+    assert paid < full_only.sum() * 8  # 6 full shifts = 48 h; 3 full + 3 part-time = 36 h
+    assert paid == 36
+
+
+def test_week_plan_with_part_time_reports_paid_hours():
+    from kitchener_ops.demand.staffing import week_plan
+
+    days = pd.date_range("2024-03-04", periods=2)
+    profile = pd.DataFrame(1 / 9, index=range(7), columns=range(8, 17))
+    full = week_plan(pd.Series([300.0, 300.0], index=days), profile)
+    mixed = week_plan(pd.Series([300.0, 300.0], index=days), profile, part_time_hours=4)
+    assert (mixed["paid hours"] <= full["paid hours"]).all()
+    assert (mixed["paid hours"] >= mixed["needed hours"]).all()
