@@ -18,7 +18,7 @@ The queue data has no staffing figures, so I worked back from calls, handle time
 
 ## 2. Water mains: ranking pipes from break history alone
 
-**Why it matters.** The 2025 Asset Management Plan funds water renewal at $18.4M a year against a lifecycle renewal need of about $38.0M a year. With about half the long-run need funded, which kilometres get renewed matters.
+**Why it matters.** The 2025 Asset Management Plan puts water renewal needs at about $18.4M a year for the proposed level of service, while the long-run lifecycle average is about $38.0M a year (replacement value over service life). Most of the network is in good condition today, so renewal is spent below the long-run rate for now. That makes it more important which kilometres get renewed first.
 
 **What the data shows.** A model trained on each year's break history alone catches 46–52% of the next three years' breaks in the riskiest 10% of network length. Ranking by past breaks on the same pipe catches 39–49%, and ranking by age 24–30%. The model wins in all five test windows from 2012 to 2024. The riskiest 10% of the network today is about 94 km, 71% of it cast iron, ranked by road segment so it lines up with how renewal projects are scoped.
 
