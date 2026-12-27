@@ -12,7 +12,7 @@ from ..outputs import save_tables
 from .metrics import interval_scores, pinball, point_scores
 from .model import backtest
 from .series import daily_counts, hourly_counts
-from .service import OPEN_HOURS, TARGET, daily_calls, daily_staffing, yearly
+from .service import OPEN_HOURS, TARGET, daily_calls, daily_staffing, phone_request_shares, sensitivity, yearly
 from .staffing import ServiceTarget, hourly_profile, week_plan
 
 TEST_START = "2024-01-01"
@@ -89,12 +89,26 @@ def gap_split(by_year: pd.DataFrame, year: int) -> str:
     moves = (f"agents needed went from {prev['needed_agents']:.2f} to {cur['needed_agents']:.2f} and agents implied "
              f"by the wait from {prev['implied_agents']:.2f} to {cur['implied_agents']:.2f}")
     if have < 0 and need <= abs(have) / 4:
-        cause = "The workload barely changed; fewer agents on the phones explains the gap."
+        cause = ("The workload barely changed, so the change is on the agent side: the waits are consistent with "
+                 "fewer agent-hours on the phones.")
     elif need > 0 and have >= -need / 4:
-        cause = "The agents on the phones barely changed; more workload explains the gap."
+        cause = "The agents implied by the wait barely changed; more workload explains the gap."
     else:
         cause = "Both sides moved."
     return f"the gap widened most in {year}, when {moves}. {cause}"
+
+
+def sensitivity_lines(sens: pd.DataFrame, year: int) -> list[str]:
+    """One table row per assumption: the gap before and after ``year`` and that year's change on each side."""
+    gap = sens["needed"] - sens["implied"]
+    rows = []
+    for name in sens.index.get_level_values(0).unique():
+        s, g = sens.loc[name], gap.loc[name]
+        rows.append(f"| {name} | {g[g.index < year].mean():.2f} | {g[g.index >= year].mean():.2f} "
+                    f"| {s.loc[year, 'needed'] - s.loc[year - 1, 'needed']:+.2f} "
+                    f"| {s.loc[year, 'implied'] - s.loc[year - 1, 'implied']:+.2f} |")
+    return [f"| assumption | gap before {year} | gap {year} on | change in needed, {year} | change in implied, {year} |",
+            "|---|---:|---:|---:|---:|", *rows]
 
 
 def calls_section(phone: pd.DataFrame, requests: pd.DataFrame, results: dict, log: Callable[[str], None]) -> list[str]:
@@ -125,6 +139,13 @@ def calls_section(phone: pd.DataFrame, requests: pd.DataFrame, results: dict, lo
     results["calls yearly"], results["calls staffing"] = years, short
     by_year = staff.groupby(staff.index.year)[["implied_agents", "needed_agents"]].mean()
     jump = short["gap"].diff().idxmax()
+    log("staffing sensitivity")
+    sens = sensitivity(phone, phone_request_shares(requests))
+    results["calls sensitivity"] = sens
+    d_need = sens["needed"].xs(jump, level="year") - sens["needed"].xs(jump - 1, level="year")
+    d_have = sens["implied"].xs(jump, level="year") - sens["implied"].xs(jump - 1, level="year")
+    agree, n_cases = int(((d_have < 0) & (d_need.abs() < d_have.abs() / 2)).sum()), len(d_need)
+    gaps = (sens["needed"] - sens["implied"])[sens.index.get_level_values("year") >= jump].groupby(level=0).mean()
     out = [
         "## Phone calls",
         "",
@@ -176,6 +197,27 @@ def calls_section(phone: pd.DataFrame, requests: pd.DataFrame, results: dict, lo
         f"service level (offered load alone: {load_corr:+.2f}). Since implied agents come from the observed wait, "
         "this is a consistency check rather than an independent result. What it adds is the split: "
         + gap_split(by_year, jump),
+        "",
+        "### How much the staffing reading depends on the assumptions",
+        "",
+        "Each number above rests on an assumption the daily data cannot check. The same calculation was rerun "
+        "with calls spread over shorter and longer days, with calls peaked through the day the way weekday phone "
+        "requests are (the queue data has no hours), and with load counted from handled calls only:",
+        "",
+        *sensitivity_lines(sens, jump),
+        "",
+        f"Under {agree} of {n_cases} assumptions, the {jump} change is mostly on the agent side. The size of the gap "
+        f"moves with the assumptions ({gaps.min():.2f} to {gaps.max():.2f} agents from {jump} on), so it is a rough "
+        "estimate; the direction is what holds up. What the data cannot separate:",
+        "",
+        "- **Fewer staff, or the same staff doing other work.** Implied agents measure agent-hours on the phones. "
+        "Email requests rose over the same years (see below), and time spent on them, on training or on leave "
+        "looks the same in this data as fewer people.",
+        "- **Callers who hang up.** Erlang C assumes nobody abandons. With abandonment, the same wait needs fewer "
+        "agents, so implied agents are if anything too high, more so in years with more abandonment "
+        f"({years['abandoned'].min():.1%} to {years['abandoned'].max():.1%} of calls here).",
+        "- **The hourly pattern.** The profile above is borrowed from logged requests. Real call arrivals by "
+        "15-minute interval, and the staffing roster for the same days, would settle all three.",
         "",
     ]
     return out
@@ -353,5 +395,6 @@ def write_report(path: Path = Path("reports/demand-forecast.md"), log: Callable[
         "calls_next_day": results["calls next day"].drop(columns="origin").rename_axis("date"),
         "calls_yearly": results["calls yearly"],
         "calls_staffing": results["calls staffing"].rename_axis("year"),
+        "calls_staffing_sensitivity": results["calls sensitivity"],
     }, path.parent / "data")
     return path

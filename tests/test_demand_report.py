@@ -53,7 +53,7 @@ def test_build_report_with_phone_data(monkeypatch):
     monkeypatch.setattr(report, "CALLS_TEST_START", "2023-07-03")
     requests = synthetic_requests().assign(CHANNEL="Voice In")
     text, results = report.build_report(requests, synthetic_weather(), synthetic_phone(), log=lambda _: None)
-    assert set(results) == set(report.RUNS) | set(report.CALL_RUNS) | {"calls yearly", "calls staffing"}
+    assert set(results) == set(report.RUNS) | set(report.CALL_RUNS) | {"calls yearly", "calls staffing", "calls sensitivity"}
     for heading in ("## Phone calls", "### Calls next day (1-day horizon)", "## What the queue statistics show",
                     "### Agents on the phones", "## From forecast to staff"):
         assert heading in text
@@ -64,6 +64,14 @@ def test_build_report_with_phone_data(monkeypatch):
 def test_gap_split_names_the_side_that_moved():
     by_year = pd.DataFrame({"needed_agents": [3.15, 3.11, 3.6, 3.9], "implied_agents": [2.81, 2.45, 2.45, 2.1]},
                            index=[2021, 2022, 2023, 2024])
-    assert "fewer agents" in report.gap_split(by_year, 2022)
+    assert "fewer agent-hours on the phones" in report.gap_split(by_year, 2022)
     assert "more workload" in report.gap_split(by_year, 2023)
     assert "Both sides moved" in report.gap_split(by_year, 2024)
+
+
+def test_sensitivity_lines_show_each_side_of_the_change():
+    idx = pd.MultiIndex.from_product([["base", "peaked"], [2021, 2022]], names=["assumption", "year"])
+    sens = pd.DataFrame({"implied": [2.8, 2.4, 2.9, 2.6], "needed": [3.1, 3.1, 3.3, 3.2]}, index=idx)
+    lines = report.sensitivity_lines(sens, 2022)
+    assert lines[2] == "| base | 0.30 | 0.70 | +0.00 | -0.40 |"
+    assert lines[3] == "| peaked | 0.40 | 0.60 | -0.10 | -0.30 |"
