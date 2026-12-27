@@ -139,3 +139,22 @@ def test_tee_on_a_pipe_middle_is_joined():
     from scipy.sparse.csgraph import connected_components
     g = coo_matrix((np.ones(len(edges)), (edges["u"], edges["v"])), shape=(len(nodes), len(nodes)))
     assert connected_components(g, directed=False)[0] == 1
+
+
+def test_a_pressure_zone_keeps_its_own_supply(net):
+    edges, se, links, w = net
+    # Put pipes 3, 4 and 5 in their own zone: closing pipe 2 no longer cuts them off from pipe 1's side,
+    # and closing {3, 5} leaves pipe 4 as the longest part of zone Z2.
+    zone = edges["pipe_id"].map({1: "Z1", 2: "Z1", 3: "Z2", 4: "Z2", 5: "Z2"})
+    cons = G.consequences(se, links, w, zone)
+    assert cons.loc[seg_of(edges, se, 2), "customers_out"] == pytest.approx(1)
+    assert cons.loc[seg_of(edges, se, 3), "customers_out"] == pytest.approx(20 + 7)
+
+
+def test_road_names_prefer_the_roads_layer():
+    from kitchener_ops.risk.network_report import road_names
+    roads = pd.DataFrame({"ROADSEGMENTID": [11, 12], "STREET": ["KING ST W", None]})
+    breaks = pd.DataFrame({"ROADSEGMENTID": [12, 12, 13], "STREET": ["Queen St", "Queen St", "Weber St"],
+                           "BREAK_TYPE": "MAIN"})
+    names = road_names(roads, breaks)
+    assert names["R11"] == "King St W"

@@ -133,13 +133,24 @@ def segments(edges: pd.DataFrame, nodes: pd.DataFrame, valves: pd.DataFrame) -> 
 class Isolation:
     """The segment graph, ready to answer "what is shut off if these segments are closed?"."""
 
-    def __init__(self, seg_edge: pd.Series, links: pd.DataFrame, weights: pd.DataFrame):
+    def __init__(self, seg_edge: pd.Series, links: pd.DataFrame, weights: pd.DataFrame,
+                 edge_zone: pd.Series | None = None):
         S = int(max(seg_edge.max(), links["a"].max(), links["b"].max())) + 1  # junction-only segments too
         self.w = weights.groupby(seg_edge.to_numpy()).sum().reindex(range(S), fill_value=0)
         self.W = self.w.to_numpy()
         self.length = self.w["length_m"].to_numpy()
         open_links = links[~links["closed"]]
         pairs = np.unique(np.sort(open_links[["a", "b"]].to_numpy(), axis=1), axis=0)
+        if edge_zone is not None:
+            # A pressure zone has its own supply, so links between zones (pressure reducing valves,
+            # boosters) do not carry it: keep only links inside one zone.
+            z = (pd.DataFrame({"seg": seg_edge.to_numpy(), "zone": edge_zone.astype(str).to_numpy(),
+                               "len": weights["length_m"].to_numpy()})
+                 .groupby(["seg", "zone"])["len"].sum().reset_index()
+                 .sort_values("len").drop_duplicates("seg", keep="last").set_index("seg")["zone"])
+            label = z.reindex(range(S)).to_numpy()
+            same = (label[pairs[:, 0]] == label[pairs[:, 1]]) | pd.isna(label[pairs[:, 0]]) | pd.isna(label[pairs[:, 1]])
+            pairs = pairs[same]
         self.adj = coo_matrix((np.ones(2 * len(pairs)), (np.r_[pairs[:, 0], pairs[:, 1]], np.r_[pairs[:, 1], pairs[:, 0]])),
                               shape=(S, S)).tocsr()
         _, self.zone = connected_components(self.adj, directed=False)
@@ -162,13 +173,15 @@ class Isolation:
         return out + self.W[keep[lost]].sum(axis=0), int(lost.sum())
 
 
-def consequences(seg_edge: pd.Series, links: pd.DataFrame, weights: pd.DataFrame) -> pd.DataFrame:
+def consequences(seg_edge: pd.Series, links: pd.DataFrame, weights: pd.DataFrame,
+                 edge_zone: pd.Series | None = None) -> pd.DataFrame:
     """For every segment, what closing it shuts off: its own load plus anything cut off from supply.
 
     ``weights`` holds one row per edge with additive columns (customers, hydrants, length). The
-    supply side of each pressure zone is the remaining part with the most pipe length.
+    supply side of each pressure zone (``edge_zone``, or else each connected part) is the remaining
+    part with the most pipe length.
     """
-    iso = Isolation(seg_edge, links, weights)
+    iso = Isolation(seg_edge, links, weights, edge_zone)
     cols = list(iso.w.columns)
     rows, cut = [], []
     for s in range(iso.S):
@@ -208,13 +221,14 @@ def pipe_consequence(edges: pd.DataFrame, seg_edge: pd.Series, cons: pd.DataFram
     return per_edge.sort_values("customers_out").groupby("pipe_id").last()
 
 
-def valve_failure(seg_edge: pd.Series, links: pd.DataFrame, cons: pd.DataFrame, weights: pd.DataFrame) -> pd.DataFrame:
+def valve_failure(seg_edge: pd.Series, links: pd.DataFrame, cons: pd.DataFrame, weights: pd.DataFrame,
+                  edge_zone: pd.Series | None = None) -> pd.DataFrame:
     """For each open valve: customers out if it will not close when a segment next to it is isolated.
 
     Isolation then spreads to the segment on the valve's other side, so both are closed together.
     ``extra_customers`` is the rise over the worse of the two normal isolations.
     """
-    iso = Isolation(seg_edge, links, weights)
+    iso = Isolation(seg_edge, links, weights, edge_zone)
     k = list(iso.w.columns).index("customers")
     rows = []
     for vid, a, b in links.loc[~links["closed"], ["valve_id", "a", "b"]].itertuples(index=False):
