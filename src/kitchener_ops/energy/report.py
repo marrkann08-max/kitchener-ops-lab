@@ -11,6 +11,7 @@ from ..data import store
 from ..outputs import save_tables
 from .benchmark import WATER, YEARS, benchmark, facility_summary, peer_group, trends
 from .normalize import EXCLUDE_FROM_FIT, NORMAL_YEARS, weather_normalize
+from .ontario import MIN_REGION_PEERS, compare, facilities
 
 
 def _rows(df: pd.DataFrame, cols: list[tuple[str, str, str]]) -> list[str]:
@@ -31,7 +32,58 @@ def _rows(df: pd.DataFrame, cols: list[tuple[str, str, str]]) -> list[str]:
     return lines
 
 
-def build_report(energy: pd.DataFrame, daily_weather: pd.DataFrame) -> tuple[str, dict[str, pd.DataFrame]]:
+def ontario_section(ontario: pd.DataFrame, s: pd.DataFrame) -> tuple[list[str], dict[str, pd.DataFrame]]:
+    """Kitchener's facilities against other municipalities' in southwestern Ontario."""
+    f = facilities(ontario)
+    groups, kit = compare(f)
+    if groups.empty:
+        return [], {}
+    kit["check_data"] = s["check_data"].reindex(kit.index).fillna(False).astype(bool).to_numpy()
+    kit["facility"] = kit["facility"].str.title()
+    clean = kit[kit["regional_percentile"].notna() & ~kit["check_data"]]
+    top = clean.sort_values("excess_gj", ascending=False).head(10)
+    excess, total = clean["excess_gj"].sum(), clean["site_gj"].sum()
+    above = (clean["regional_percentile"] > 0.5).mean()
+    worst = groups.assign(gap=groups["Kitchener median"] / groups["regional median"]).sort_values("gap").index[-1]
+    peers = f[~f["kitchener"] & (f["region"] == "N")]
+    internal = s.loc[s["ranked"] & ~s["check_data"], "excess_gj"].sum()
+    lines = [
+        "## Against southwestern Ontario municipalities",
+        "",
+        f"The same provincial reports cover every municipality, so each Kitchener facility can also be placed among "
+        f"{len(peers):,} municipal facilities from {peers.index.get_level_values(0).nunique()} other organizations "
+        f"with postal codes starting in N (southwestern Ontario), over {min(YEARS)}–{max(YEARS)}. This uses reported "
+        "site energy, not the weather-normalized figure above: peers in the same region and years saw about the same "
+        f"weather, and Portfolio Manager's own normalized figure is missing for most of them. Groups need at least "
+        f"{MIN_REGION_PEERS} regional peers; the top and bottom 2% of each group's intensities are trimmed as likely "
+        "reporting errors.",
+        "",
+        *_rows(groups.reset_index(names="group"), [
+            ("group", "group", "s"), ("regional peers", "regional peers", "d"), ("municipalities", "municipalities", "d"),
+            ("regional median", "regional median GJ/m²", ".2f"), ("Ontario median", "Ontario median", ".2f"),
+            ("Kitchener facilities", "Kitchener facilities", "d"), ("Kitchener median", "Kitchener median", ".2f"),
+            ("excess GJ/yr", "Kitchener GJ/yr above regional median", ",.0f")]),
+        "",
+        f"{above:.0%} of the compared Kitchener facilities use more energy per m² than the regional median for their "
+        f"type. The widest gap is {worst.lower()}. Bringing every facility above the regional median down to it "
+        f"would save about {excess:,.0f} GJ a year, {excess / total:.0%} of their energy, against {internal:,.0f} GJ "
+        "measured against the City's own peer medians above. Some of the gap may be longer hours or heavier use, "
+        "which the data cannot show.",
+        "",
+        "### Furthest above the regional median",
+        "",
+        *_rows(top, [("facility", "facility", "s"), ("group", "group", "s"), ("floor_area_m2", "m²", ",.0f"),
+                     ("eui", "GJ/m²", ".2f"), ("regional_median", "regional median", ".2f"),
+                     ("regional_percentile", "percentile in region", ".0%"), ("excess_gj", "GJ/yr above", ",.0f")]),
+        "",
+    ]
+    return lines, {"energy_ontario_groups": groups, "energy_ontario_facilities": kit[[
+        "facility", "group", "floor_area_m2", "site_gj", "eui", "regional_median", "regional_percentile", "excess_gj",
+        "check_data"]]}
+
+
+def build_report(energy: pd.DataFrame, daily_weather: pd.DataFrame,
+                 ontario: pd.DataFrame | None = None) -> tuple[str, dict[str, pd.DataFrame]]:
     is_building = peer_group(energy["property_type"], energy["facility"]) != WATER
     e, info = weather_normalize(energy, daily_weather, fit_on=is_building)
     s = benchmark(facility_summary(e)).join(trends(e))
@@ -59,6 +111,7 @@ def build_report(energy: pd.DataFrame, daily_weather: pd.DataFrame) -> tuple[str
     rising = s[s["trend_per_year"].notna() & (s["group"] != WATER)].sort_values("trend_per_year", ascending=False)
     water = s[s["group"] == WATER].sort_values("site_norm_gj", ascending=False)
     checks = s[s["check_data"]].sort_values("ratio_to_peers", ascending=False)
+    ontario_lines, ontario_tables = ontario_section(ontario, s) if ontario is not None else ([], {})
 
     out = [
         "# Facility energy benchmarking",
@@ -107,6 +160,7 @@ def build_report(energy: pd.DataFrame, daily_weather: pd.DataFrame) -> tuple[str
                      ("eui", "GJ/m²", ".2f"), ("ratio_to_peers", "× peer median", ".2f"),
                      ("excess_gj", "GJ/yr above peers", ",.0f"), ("trend_per_year", "trend per year", "+.1%")]),
         "",
+        *ontario_lines,
         "## Rising fastest (weather-normalized)",
         "",
         f"Change per year over {first}–{last}, buildings with at least three years.",
@@ -140,11 +194,12 @@ def build_report(energy: pd.DataFrame, daily_weather: pd.DataFrame) -> tuple[str
     ]
     cols = ["facility", "group", "floor_area_m2", "site_norm_gj", "eui", "peer_median_eui", "ratio_to_peers", "excess_gj",
             "trend_per_year", "ranked", "check_data"]
-    return "\n".join(out), {"energy_benchmark": s[cols], "energy_by_year": by_year}
+    return "\n".join(out), {"energy_benchmark": s[cols], "energy_by_year": by_year, **ontario_tables}
 
 
 def write_report(path: Path = Path("reports/facility-energy.md")) -> Path:
-    text, tables = build_report(store.load("facility_energy"), store.load("weather_daily"))
+    text, tables = build_report(store.load("facility_energy"), store.load("weather_daily"),
+                                store.load("ontario_municipal_energy"))
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8")
     save_tables(tables, path.parent / "data")

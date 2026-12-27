@@ -34,3 +34,14 @@ def test_energy_report_sections_and_recovered_weather_sensitivity():
         assert heading in text
     assert "gas rises 0.75%" in text
     assert "nan" not in text.lower()
+
+
+def test_energy_report_adds_the_ontario_comparison():
+    from test_energy_ontario import ontario
+
+    energy, weather = inputs()
+    text, tables = build_report(energy, weather, ontario())
+    assert "## Against southwestern Ontario municipalities" in text
+    assert "### Furthest above the regional median" in text
+    assert {"energy_ontario_groups", "energy_ontario_facilities"} <= set(tables)
+    assert "nan" not in text.lower()
