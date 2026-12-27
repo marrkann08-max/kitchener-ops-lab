@@ -20,7 +20,7 @@ The City also publishes daily statistics for its main phone queue (2019-02-21 to
 |---|---:|---:|---:|---:|---:|
 | Same weekday last week | 19.9% | 19.8% | 53.5 | +0.2% | 12.4% |
 | Mean of last 4 same weekdays | 18.1% | 17.8% | 48.5 | +0.4% | 11.8% |
-| Gradient boosting | 13.4% | 13.0% | 35.9 | +1.6% | 10.0% |
+| Gradient boosting | 14.1% | 13.8% | 38.0 | +2.1% | 10.4% |
 
 Next-day gradient boosting cuts 33% off daily error against the best baseline. The calibrated 80% interval contains 80.9% of days (mean width 103 calls).
 
@@ -78,17 +78,25 @@ Under 6 of 6 assumptions, the 2022 change is mostly on the agent side. The size 
 
 Erlang C is a formula with three assumptions the published data contradicts: nobody hangs up, calls arrive evenly, and handle times are exponential. A simulation of every call drops all three (`kops simulate`). Calls arrive through the day the way phone requests do; handle times keep each day's published mean but can vary more; a share of callers is very impatient and the rest have a patience solved each day to match the published abandonment rate; and staffing is counted in agent-hours, with extra agents in the busiest hours. The agent-hours whose simulated speed of answer matches the published one are the day's implied staffing.
 
-Two settings were chosen on 2019–2020 days only, by how well the simulation reproduced what it was not fitted to: service level and the share of hang-ups within 30 seconds. The best has 15% of callers very impatient and handle times with a coefficient of variation of 2.5; the textbook queue (nobody very impatient, exponential handle times) misses service level by 7.1 points a day against 3.8. On 662 later weekdays, which played no part in choosing them, it misses the published service level by 1.3 points a year on average:
+This is an inverse estimate: it reads the staffing that each day's published wait and abandonment imply. It does not forecast a day it has not seen, and it has not been checked against real rosters, which are not published.
 
-| year | implied agents | needed for 80/30 | gap | gap by Erlang C | published service level | simulated |
-|---|---:|---:|---:|---:|---:|---:|
-| 2019 | 2.34 | 2.00 | -0.34 | +0.31 | 87% | 86% |
-| 2020 | 2.34 | 2.00 | -0.34 | +0.28 | 86% | 86% |
-| 2021 | 2.68 | 2.34 | -0.34 | +0.34 | 85% | 86% |
-| 2022 | 2.25 | 2.32 | +0.07 | +0.66 | 76% | 78% |
-| 2023 | 2.34 | 2.41 | +0.07 | +0.69 | 77% | 78% |
+Two settings were chosen on 2019–2020 days only, by how well the simulation reproduced what it was not fitted to: service level and the share of hang-ups within 30 seconds. The best has 15% of callers very impatient and handle times with a coefficient of variation of 2.5; the textbook queue (nobody very impatient, exponential handle times) misses service level by 7.1 points a day against 3.8. On 662 later weekdays, which played no part in choosing them, it misses the published service level by 1.3 points a year on average. Service level is not fitted, but it moves with the wait, which is, so this check tests the shape of the wait more than the staffing:
 
-The 2022 drop in agent time holds: -0.43 agents in the simulation against -0.36 by Erlang C. The size of the shortfall does not. With callers who hang up and uneven calls, fewer agents meet the target than Erlang C says (it asks for 39% more), so the simulation finds a margin of 0.34 agents before 2022 and a shortfall of 0.07 from 2022 on, against 0.68 by Erlang C. A shortfall that small fits the published service level slipping just below 80%; the Erlang C figures above overstate it, and the gap the staffing plan below works from is Erlang C's.
+| year | implied agents | needed for 80/30 | gap as fitted | gap corrected for bias (90% interval) | gap by Erlang C | published service level | simulated |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 2019 | 2.34 | 2.00 | -0.34 | -0.22 (-0.30 to -0.13) | +0.31 | 87% | 86% |
+| 2020 | 2.34 | 2.00 | -0.34 | -0.22 (-0.31 to -0.12) | +0.28 | 86% | 86% |
+| 2021 | 2.68 | 2.34 | -0.34 | -0.21 (-0.31 to -0.12) | +0.34 | 85% | 86% |
+| 2022 | 2.25 | 2.32 | +0.07 | +0.19 (+0.10 to +0.29) | +0.66 | 76% | 78% |
+| 2023 | 2.34 | 2.41 | +0.07 | +0.19 (+0.09 to +0.30) | +0.69 | 77% | 78% |
+
+**Bias.** A real day happens once, and one day's wait is skewed: usually a little below its long-run average, sometimes far above it. Matching it to a simulated average therefore tends to find too many agents. To measure this, the fit was run on synthetic days with the calls, handle time, staffing and patience it found for 40 real days a year, each simulated once and fitted with other random callers. It overstates agents by 0.07 on average and so reads the gap 0.12 agents too low (standard error 0.03). The years' own estimates do not differ by more than their noise, so the corrected column subtracts that one pooled bias. Its interval resamples whole weeks of the real days and adds the bias's own uncertainty.
+
+**Random noise.** Each day is fitted with three runs. Refitting every fifth day with other random callers, and again with 12 runs a day, moves no year's mean gap by more than 0.10 agents.
+
+**Can staffing and patience be told apart?** On 135 synthetic days with known staffing (2.2 to 3.1 agents) and patience (2.5 to 20 minutes), one day's fit lands within 0.56 agents of the truth nine times in ten, and half of its patience estimates are within 52% of the truth. Single days are noisy; yearly means of about 250 days are what the table above reports.
+
+The 2022 drop in agent time holds: -0.43 agents in the simulation (90% interval -0.53 to -0.33, resampling whole weeks), against -0.36 by Erlang C. The size of the shortfall does not. With callers who hang up and uneven calls, fewer agents meet the target than Erlang C says (it asks for 39% more), so the simulation, after the bias correction, finds a margin of 0.22 agents before 2022 and a shortfall of 0.19 from 2022 on, against 0.68 by Erlang C. That fits the published service level slipping just below 80%; the Erlang C figures above overstate the shortfall, and the gap the staffing plan below works from is Erlang C's.
 
 ## Logged service requests
 
@@ -124,7 +132,7 @@ WAPE is the total absolute error as a share of total requests. Bias below zero m
 |---|---:|---:|---:|---:|---:|
 | Same weekday last week | 45.2% | 42.9% | 31.4 | -0.6% | 21.4% |
 | Mean of last 4 same weekdays | 42.1% | 39.0% | 29.2 | -0.7% | 23.6% |
-| Gradient boosting | 35.6% | 32.8% | 24.7 | -0.3% | 18.4% |
+| Gradient boosting | 37.8% | 34.7% | 26.2 | +0.4% | 20.6% |
 
 Next-day gradient boosting cuts 17% off daily error against the best baseline. Adding observed weather, an upper bound on what a weather forecast could add, adds 0.1% to it.
 
