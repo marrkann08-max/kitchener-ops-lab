@@ -45,6 +45,11 @@ def compute(folder: Path = TABLE_DIR) -> dict[str, str]:
     h["Erlang C shortfall since 2022"] = f"{ec_after:.2f}"
     h["Erlang C against the simulation"] = f"about {ec_after / gap[gap.index >= JUMP].mean():.1f} times higher"
     h["simulated drop, exact"] = f"\u2212{abs(drop):.2f} agents"
+    energy = pd.read_csv(folder / "energy_benchmark.csv", index_col=0)
+    ranked = energy[energy["ranked"].astype(bool) & ~energy["check_data"].astype(bool)]
+    excess = ranked["excess_gj"].sum()
+    share = excess / ranked["site_norm_gj"].sum()
+    h["energy above peers"] = f"about {round(excess, -2):,.0f} GJ a year more than it, {share:.0%}"
     return h
 
 

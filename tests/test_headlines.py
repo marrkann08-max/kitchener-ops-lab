@@ -17,6 +17,7 @@ QUOTED_IN = {
     "Erlang C shortfall since 2022": ["README.md", "reports/brief.md"],
     "Erlang C against the simulation": ["reports/brief.md"],
     "simulated drop, exact": ["README.md"],
+    "energy above peers": ["README.md"],
 }
 FIGURES = headlines.compute(ROOT / "reports" / "data")
 
