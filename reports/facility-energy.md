@@ -51,6 +51,35 @@ Bringing every ranked facility above its peer median down to that median would s
 | Mill Courtland Community Centre | Community centres and halls | 929 | 1.01 | 1.32 | 229 | +0.9% |
 | 2 King St W | Offices | 994 | 1.17 | 1.20 | 193 | +7.1% |
 
+## Against southwestern Ontario municipalities
+
+The same provincial reports cover every municipality, so each Kitchener facility can also be placed among 1,164 municipal facilities from 92 other organizations with postal codes starting in N (southwestern Ontario), over 2022–2025. This uses reported site energy, not the weather-normalized figure above: peers in the same region and years saw about the same weather, and Portfolio Manager's own normalized figure is missing for most of them. Groups need at least 20 regional peers; the top and bottom 2% of each group's intensities are trimmed as likely reporting errors.
+
+| group | regional peers | municipalities | regional median GJ/m² | Ontario median | Kitchener facilities | Kitchener median | Kitchener GJ/yr above regional median |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Arenas and rinks | 192 | 62 | 0.96 | 1.04 | 7 | 1.10 | 8,220 |
+| Offices | 269 | 86 | 0.81 | 0.84 | 6 | 0.95 | 7,752 |
+| Culture (arts, museums, libraries) | 161 | 57 | 0.79 | 0.87 | 6 | 0.66 | 1,442 |
+| Community centres and halls | 228 | 68 | 0.71 | 0.80 | 19 | 0.74 | 2,607 |
+| Fire stations | 241 | 73 | 0.77 | 0.90 | 7 | 1.39 | 4,711 |
+
+58% of the compared Kitchener facilities use more energy per m² than the regional median for their type. The widest gap is fire stations. Bringing every facility above the regional median down to it would save about 24,511 GJ a year, 17% of their energy, against 21,666 GJ measured against the City's own peer medians above. Some of the gap may be longer hours or heavier use, which the data cannot show.
+
+### Furthest above the regional median
+
+| facility | group | m² | GJ/m² | regional median | percentile in region | GJ/yr above |
+|---|---|---:|---:|---:|---:|---:|
+| Kitchener City Hall | Offices | 20,130 | 1.17 | 0.81 | 70% | 7,205 |
+| Sportsworld Arena | Arenas and rinks | 7,417 | 1.47 | 0.96 | 83% | 3,779 |
+| Activa Sportsplex | Arenas and rinks | 10,283 | 1.29 | 0.96 | 75% | 3,426 |
+| Fire Station 1 | Fire stations | 3,084 | 1.42 | 0.77 | 87% | 1,992 |
+| Centre In The Square | Culture (arts, museums, libraries) | 13,239 | 0.89 | 0.79 | 61% | 1,442 |
+| Doon Valley Golf Club House | Community centres and halls | 1,085 | 1.56 | 0.71 | 92% | 914 |
+| Fire Station #5 & Forest Heights Community Centre | Fire stations | 1,965 | 1.13 | 0.77 | 78% | 697 |
+| Rockway Golf Club House | Community centres and halls | 1,405 | 1.09 | 0.71 | 79% | 526 |
+| Fire Station 2 | Fire stations | 648 | 1.56 | 0.77 | 93% | 514 |
+| Grand River Arena | Arenas and rinks | 2,688 | 1.14 | 0.96 | 66% | 487 |
+
 ## Rising fastest (weather-normalized)
 
 Change per year over 2022–2025, buildings with at least three years.

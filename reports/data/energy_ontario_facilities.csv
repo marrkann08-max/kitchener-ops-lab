@@ -1,0 +1,60 @@
+pm_property_id,facility,group,floor_area_m2,site_gj,eui,regional_median,regional_percentile,excess_gj,check_data
+26582966,91 Moore Ave,Offices,1297,631.3,0.486739,0.813319,0.208178,0,False
+26634938,79 Joseph Street Commercial,Offices,283,216.275,0.764223,0.813319,0.453532,0,False
+26634939,Centre In The Square,"Culture (arts, museums, libraries)",13239,11835.6,0.893999,0.785106,0.608696,1441.63,False
+26634940,Conrad Centre For The Performing Arts,"Culture (arts, museums, libraries)",2230,1309.22,0.587096,0.785106,0.298137,0,False
+26634941,Doon Valley Golf Club House,Community centres and halls,1085,1687.7,1.55548,0.713503,0.921053,913.549,False
+26634942,2 King St W,Offices,994,1135,1.14185,0.813319,0.698885,326.561,False
+26634943,Harry Class Pool,Pools,388,300.55,0.774613,,,,False
+26634945,Idlewood Pool,Pools,219,383.075,1.7492,,,,False
+26634946,Kitchener Public Library,"Culture (arts, museums, libraries)",10277,6652.52,0.647322,0.785106,0.360248,0,False
+26634949,Rockway Golf Club House,Community centres and halls,1405,1528.58,1.08795,0.713503,0.79386,526.103,False
+26634950,Themuseum,"Culture (arts, museums, libraries)",5340,2609.65,0.488699,0.785106,0.217391,0,False
+26634951,Wilson Pool,Pools,189,374.325,1.98056,,,,False
+26634952,Woodland Cemetery Office,Offices,91,295.175,3.24368,0.813319,0.947955,221.163,True
+26639092,Victoria Park Pavilion,Community centres and halls,1202,622.775,0.518116,0.713503,0.289474,0,False
+27912494,Victoria Park Machine Shop,Works yards and repair,352,152.45,0.433097,,,,False
+29005478,Cameron Heights Pool,Pools,1291,1800.83,1.39491,,,,False
+29005549,Downtown Community Centre,Community centres and halls,3389,1836.58,0.541922,0.713503,0.302632,0,False
+29005556,Gymnastics/Judo Centre,Fitness,2594,1514.92,0.584011,,,,False
+29005607,Homer Watson House And Gallery,"Culture (arts, museums, libraries)",661,484.45,0.732905,0.785106,0.428571,0,False
+31477875,Williamsburg Cemetery: Office & Maint. And Dedication Centre & Crematorium,Community centres and halls,603,766.35,1.2709,0.713503,0.855263,336.107,False
+49797692,Huron Community Centre,Community centres and halls,1340,696.5,0.519776,0.713503,0.289474,0,False
+5091413,Kof - Kitchener Operations Facility,Works yards and repair,28874,22290.8,0.772004,,,,False
+5219282,Activa Sportsplex,Arenas and rinks,10283,13310.2,1.29439,0.961233,0.75,3425.87,False
+5219283,Breithaupt Centre Pool,Fitness,4060,7182.85,1.76917,,,,False
+5219284,Bridgeport Community Centre,Community centres and halls,545,273.15,0.501193,0.713503,0.258772,0,False
+5219285,Bridgeport Child Care Centre,Community centres and halls,532,421.6,0.792481,0.713503,0.570175,42.0162,False
+5219286,Budd Park Sports Facility,Arenas and rinks,2295,2017.38,0.879031,0.961233,0.427083,0,False
+5219287,44-50 Gaukel Street Commercial,Offices,3603,2668.72,0.740695,0.813319,0.449814,0,False
+5219288,Centreville Chicopee Community Centre,Community centres and halls,747,625.6,0.837483,0.713503,0.635965,92.613,False
+5219289,Chandler Mowat Community Centre,Community centres and halls,887,666.3,0.751184,0.713503,0.535088,33.4225,False
+5219290,Charles And Benton Parking Garage,Parking garages,1043,1293.97,1.24063,,,,False
+5219291,Kitchener City Hall,Offices,20130,23576.8,1.17123,0.813319,0.702602,7204.71,False
+5219293,Civic District Parking Garage,Parking garages,1052,705.7,0.670817,,,,False
+5219294,Country Hills Community Centre,Community centres and halls,1437,1064.88,0.74104,0.713503,0.52193,39.5707,False
+5219295,Don Mclaren Arena,Arenas and rinks,2592,2562.6,0.988657,0.961233,0.536458,71.0846,False
+5219296,Doon Pioneer Park Community Centre And Library,Community centres and halls,2039,1003.52,0.492165,0.713503,0.245614,0,False
+5219299,Fire Station 2,Fire stations,648,1013.38,1.56385,0.771115,0.929461,513.692,False
+5219300,Fire Station 3 And Ambulance Station,Fire stations,746,1039.47,1.3934,0.771115,0.863071,464.223,False
+5219301,Fire Station 4,Fire stations,648,786.9,1.21435,0.771115,0.813278,287.217,False
+5219302,Fire Station #5 & Forest Heights Community Centre,Fire stations,1965,2212.72,1.12607,0.771115,0.775934,697.484,False
+5219303,Fire Station 6,Fire stations,646,795,1.23065,0.771115,0.825726,296.86,False
+5219304,Fire Station 7,Fire stations,648,959.15,1.48017,0.771115,0.904564,459.467,False
+5219305,Fire Station 1,Fire stations,3084.4,4370.15,1.41686,0.771115,0.871369,1991.72,False
+5219307,Forest Heights Pool And Library,Pools,2686,8759.77,3.26127,,,,False
+5219308,Grand River Arena,Arenas and rinks,2688,3070.4,1.14226,0.961233,0.65625,486.606,False
+5219309,Kingsdale Community Centre,Community centres and halls,1536,1167.97,0.7604,0.713503,0.54386,72.0338,False
+5219310,The Aud,Arenas and rinks,28588,27519.1,0.96261,0.961233,0.5,39.3771,False
+5219312,Lions Arena,Arenas and rinks,2954,3258.28,1.103,0.961233,0.635417,418.793,False
+5219313,Grand River Recreation Complex,Pools,2271,6542.85,2.88104,,,,False
+5219314,Mill Courtland Community Centre,Community centres and halls,929,913.675,0.983504,0.713503,0.719298,250.83,False
+5219315,Duke And Ontario Street Parking Garage,Parking garages,571,1554.05,2.72163,,,,False
+5219316,Queensmount Sports Building,Fitness,2568,1722.78,0.670863,,,,False
+5219317,The Registry Theatre,"Culture (arts, museums, libraries)",823,547.225,0.664915,0.785106,0.385093,0,False
+5219318,Rockway Centre,Community centres and halls,1537,944.05,0.614216,0.713503,0.385965,0,False
+5219319,Sportsworld Arena,Arenas and rinks,7417,10908.1,1.47069,0.961233,0.828125,3778.61,False
+5219320,Stanley Park Community Centre,Community centres and halls,1785,1117.2,0.625882,0.713503,0.385965,0,False
+5219321,Victoria Hills Community Centre,Community centres and halls,1521,1386.03,0.911259,0.713503,0.679825,300.786,False
+5219326,Williamsburg Community Centre (Fischer Hallman Location),Community centres and halls,274,162.925,0.594617,0.713503,0.359649,0,False
+87665825,Williamsburg Community Centre,Community centres and halls,1579.4,387.8,0.245536,0.713503,0.109649,0,True

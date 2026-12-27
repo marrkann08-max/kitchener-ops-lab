@@ -1,0 +1,5 @@
+,AUC-PR,ROC AUC,× random
+Gradient boosting,0.294063,0.912009,11.9918
+Past breaks on the pipe,0.217667,0.86006,8.87642
+Pipe age,0.167811,0.887852,6.8433
+City condition score (today),0.38325,0.947798,15.6289

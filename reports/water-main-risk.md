@@ -31,6 +31,19 @@ Share of breaks on the riskiest 10% of network length. The last column is the mo
 
 The model beats ranking by past breaks in 5 of 5 windows. The City's condition score catches 74%–79% in the older windows but 53% in the latest one. That is the pattern of a score built after the breaks it is being tested on: it has absorbed older breaks and had less time to absorb recent ones.
 
+### Against published work
+
+Boloukasli Ahmadgourabi and Dziedzic (Engineering Proceedings 69(1), 13, 2024, doi:10.3390/engproc2024069013) trained gradient boosting on Kitchener's open data up to 2017 and tested on 2018–2023, reporting per-pipe AUC-PR of 0.40 (LightGBM) and 0.34 (XGBoost). The same split here: features from data before 2018, training only on windows that had closed by the end of 2017, target at least one break in 2018–2023. 13,702 pipes, 2.5% of them break.
+
+| | AUC-PR | ROC AUC | × random |
+|---|---:|---:|---:|
+| Gradient boosting | 0.294 | 0.912 | 12.0 |
+| Past breaks on the pipe | 0.218 | 0.860 | 8.9 |
+| Pipe age | 0.168 | 0.888 | 6.8 |
+| City condition score (today) | 0.383 | 0.948 | 15.6 |
+
+The model's AUC-PR is 0.29, below the paper's figures. AUC-PR moves with the share of positives, and the paper gives neither its prevalence, its pipe filter nor its code, so the numbers cannot be lined up directly. Two things the comparison does show: the paper reports no baselines, and here ranking by past breaks (0.22) and age (0.17) already get a large part of the way. The paper's own random split scored 0.79 but about 0.5 on the latest years, which is why every number in this report comes from a past-only split. The City's condition score again looks strongest because it was built after these breaks.
+
 ### Pipes in service on 2021-01-01, breaks to 2023-12-31
 
 15,220 pipes, 208 breaks on them in the window.
