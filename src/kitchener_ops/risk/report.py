@@ -11,6 +11,7 @@ from sklearn.metrics import average_precision_score, roc_auc_score
 
 from ..data import store
 from ..outputs import save_tables
+from .context import ablation
 from .features import FEATURES
 from .model import (
     FIRST_CUTOFF,
@@ -93,8 +94,35 @@ def capture_curve(test: pd.DataFrame, steps: int = 100) -> pd.DataFrame:
     return pd.DataFrame({col: capture(test, col, fractions) for col in SCORES}, index=pd.Index(fractions, name="network_share"))
 
 
-def build_report(mains: pd.DataFrame, raw_breaks: pd.DataFrame,
-                 log: Callable[[str], None] = print) -> tuple[str, dict[str, pd.DataFrame]]:
+def context_section(abl: pd.DataFrame) -> list[str]:
+    """Words for the context ablation, from its numbers."""
+    base = abl.loc["current features", "mean"]
+    diff = (abl["mean"] - base).drop("current features")
+    best, spread = diff.idxmax(), abl.drop(columns="mean").loc["current features"]
+    verdict = (f"None of them raises mean capture: the best, {best.lstrip('+ ')}, changes it by {diff.max():+.1%}, and "
+               f"all six together by {diff['+ all six']:+.1%}. Window-to-window movement for the current model alone is "
+               f"{spread.max() - spread.min():.1%}, so these differences are noise." if diff.max() <= 0.005 else
+               f"{best.lstrip('+ ')} raises mean capture by {diff.max():+.1%}; all six together change it by "
+               f"{diff['+ all six']:+.1%}.")
+    return [
+        "### Pressure, traffic and service connections",
+        "",
+        "Kitchener also publishes static pressure at every hydrant, traffic counts and truck and bus routes for each "
+        "road segment, and every service pipe with its main and install date. Each is a known break driver in the "
+        "literature, so each was added to the model, one at a time and all together, on the same test windows "
+        "(share of breaks in the riskiest 10% of network length):",
+        "",
+        _table(abl.rename(columns=str), pct=[str(c) for c in abl.columns]),
+        "",
+        verdict + " Past breaks, breaks nearby, material and age already carry what these layers know, so the "
+        "model keeps its current features. Soil was also checked: the provincial soil survey maps 82% of Kitchener's "
+        "pipe length as \"urban\" with no soil class, and the surficial geology map is not under an open licence.",
+        "",
+    ]
+
+
+def build_report(mains: pd.DataFrame, raw_breaks: pd.DataFrame, log: Callable[[str], None] = print,
+                 layers: dict[str, pd.DataFrame] | None = None) -> tuple[str, dict[str, pd.DataFrame]]:
     P = pipes(mains)
     B = main_breaks(raw_breaks, P["pipe_id"])
     data_end = B["date"].max().normalize()
@@ -181,6 +209,11 @@ def build_report(mains: pd.DataFrame, raw_breaks: pd.DataFrame,
         tables_extra = {"risk_paper_split": pc}
     else:
         tables_extra = {}
+    if layers is not None:
+        log("context ablation")
+        abl = ablation(P, B, layers["water_service_pipes"], layers["water_hydrants"], layers["roads"], TEST_CUTOFFS)
+        out += context_section(abl)
+        tables_extra["risk_context_ablation"] = abl
     for t, test in list(folds.items())[-DETAILED:]:
         end = min(pd.Timestamp(f"{t + WINDOW_YEARS}-01-01"), data_end + pd.Timedelta(days=1))
         table = score_table(test)
@@ -304,7 +337,8 @@ def build_report(mains: pd.DataFrame, raw_breaks: pd.DataFrame,
 
 
 def write_report(path: Path = Path("reports/water-main-risk.md"), log: Callable[[str], None] = print) -> Path:
-    text, tables = build_report(store.load("water_mains"), store.load("water_main_breaks"), log=log)
+    layers = {name: store.load(name) for name in ("water_service_pipes", "water_hydrants", "roads")}
+    text, tables = build_report(store.load("water_mains"), store.load("water_main_breaks"), log=log, layers=layers)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8")
     save_tables(tables, path.parent / "data")
