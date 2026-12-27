@@ -4,7 +4,7 @@
 
 Every result below was tested on periods the models were not trained on: each forecast uses only data up to the day it would have been issued, and each pipe ranking only breaks before the period it is scored on.
 
-## 1. Contact centre: phone service slipped as agent time on the phones fell behind calls
+## 1. Contact centre: phone service slipped in 2022 while calls barely changed
 
 **What the data shows.** On the main phone queue, the share of calls answered within 30 seconds fell from 85% in 2019 to 75% in 2023. Average speed of answer went from 24 to 61 seconds, while calls barely rose: over the same 21 February to 31 December window (the data starts on 21 February 2019), from about 80,700 in 2019 to 83,400 in 2022, 3% more.
 
