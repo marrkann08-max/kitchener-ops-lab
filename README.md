@@ -5,6 +5,8 @@
 
 **Forecasting, risk and benchmarking models for City of Kitchener operations, built only on public open data.**
 
+**[See the results page →](https://marrkann08-max.github.io/kitchener-ops-lab/)** (charts for all three models; the full write-ups are in [reports/](reports/))
+
 Kitchener's [Digital Kitchener 2.0](https://www.kitchener.ca/digitalkitchener) strategy (2026–2030) sets goals that this project takes as its questions:
 
 - *"Use AI and data to inform predictive maintenance and monitor infrastructure."* Which water mains are most likely to break next?
@@ -48,6 +50,8 @@ Each pipe's breaks over the next 3 years, predicted from breaks before a cutoff 
 | Past breaks on the pipe | 49% | 46% |
 | **Gradient boosting (public data only)** | **51%** | **52%** |
 | City condition score (today's value) | 76%* | 53%* |
+
+Across five test windows from 2012 to 2026, the model beats ranking by past breaks every time, by 2 to 8 points; in four of the five, a paired bootstrap's 90% range stays at or above zero.
 
 \*The City's score is today's value, so it has already seen the breaks inside both test windows. It is an optimistic comparison, not a fair one. The model gets close to it on the latest window using only the history available at each cutoff.
 
@@ -107,6 +111,7 @@ kops check     # rewrite reports/data-quality.md
 kops forecast  # backtest the demand models (about 7 minutes), rewrite reports/demand-forecast.md
 kops risk      # backtest the break risk model (about 1 minute), rewrite reports/water-main-risk.md
 kops energy    # benchmark facility energy (seconds), rewrite reports/facility-energy.md
+kops site      # rebuild docs/data.js for the results page from reports/data
 pytest         # tests use fakes and synthetic data, never the live servers
 ```
 
