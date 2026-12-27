@@ -19,8 +19,40 @@ import pandas as pd
 
 from .staffing import ServiceTarget, agents_needed, erlang_c
 
-OPEN_HOURS = 8.5
+OPEN_HOURS = 9.0  # 8:00 to 17:00, the window that holds 83% of weekday phone requests
+QUEUE = "MainCSQ"
 TARGET = {"answer_within_s": 30.0, "service_level": 0.8}
+
+
+def daily_calls(phone: pd.DataFrame, queue: str = QUEUE) -> pd.Series:
+    """Calls presented per day on one queue, every calendar day present (missing days are NaN)."""
+    d = phone[phone["queue"] == queue] if "queue" in phone else phone
+    s = d.set_index("date")["calls_presented"].astype(float).sort_index()
+    return s.reindex(pd.date_range(s.index[0], s.index[-1], freq="D", name="date"))
+
+
+def yearly(phone: pd.DataFrame, requests_by_channel: pd.DataFrame | None = None, queue: str = QUEUE) -> pd.DataFrame:
+    """Calls, handle time, speed of answer, service level and abandonment by year.
+
+    With daily request counts by channel, also the phone requests logged per call presented,
+    over the days both sources cover.
+    """
+    d = phone[phone["queue"] == queue] if "queue" in phone else phone
+    d = d.set_index("date").sort_index()
+    g = d.groupby(d.index.year)
+    out = pd.DataFrame({
+        "days": g.size(),
+        "calls": g["calls_presented"].sum(),
+        "handle_s": g.apply(lambda x: (x["avg_handle_s"] * x["calls_handled"]).sum() / x["calls_handled"].sum()),
+        "answer_s": g.apply(lambda x: (x["avg_answer_s"] * x["calls_handled"]).sum() / x["calls_handled"].sum()),
+        "service_level": g["handled_within_sl"].sum() / g["calls_handled"].sum(),
+        "abandoned": g["calls_abandoned"].sum() / g["calls_presented"].sum(),
+    })
+    if requests_by_channel is not None and "Voice In" in requests_by_channel:
+        both = requests_by_channel["Voice In"].reindex(d.index).dropna()
+        calls = d.loc[both.index, "calls_presented"]
+        out["phone_requests_per_call"] = both.groupby(both.index.year).sum() / calls.groupby(calls.index.year).sum()
+    return out.rename_axis("year")
 
 
 def mean_wait(agents: int, load: float, handle_s: float) -> float:
