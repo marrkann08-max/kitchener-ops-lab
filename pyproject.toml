@@ -22,6 +22,11 @@ dependencies = [
     "holidays>=0.60",
 ]
 
+[project.urls]
+Homepage = "https://marrkann08-max.github.io/kitchener-ops-lab/"
+Source = "https://github.com/marrkann08-max/kitchener-ops-lab"
+Changelog = "https://github.com/marrkann08-max/kitchener-ops-lab/blob/main/CHANGELOG.md"
+
 [project.scripts]
 kops = "kitchener_ops.cli:main"
 
@@ -39,3 +44,8 @@ target-version = "py311"
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP"]
 ignore = ["B905"]
+
+[tool.hatch.build.targets.sdist]
+# Code, tests and the result tables the tests check; the site (docs/) and data are not packaged.
+include = ["src", "tests", "reports", "data/manifest.json", "README.md", "LICENSE", "CHANGELOG.md", "CITATION.cff",
+           "requirements.lock"]
