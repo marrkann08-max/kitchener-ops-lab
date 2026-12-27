@@ -101,7 +101,9 @@
       const n = opts.x.length;
       const all = opts.series.flatMap((s) => s.values).concat(opts.ref ? opts.ref.values : []);
       const yMax = opts.yMax || niceMax(Math.max(...all.filter((v) => v !== null)));
-      const xs = (i) => m.l + (i / (n - 1)) * (W - m.l - m.r);
+      // opts.xNumeric: place points by their x value instead of evenly by index.
+      const x0 = opts.x[0], x1 = opts.x[n - 1];
+      const xs = opts.xNumeric ? (i) => m.l + ((opts.x[i] - x0) / (x1 - x0)) * (W - m.l - m.r) : (i) => m.l + (i / (n - 1)) * (W - m.l - m.r);
       const ys = (v) => H - m.b - (v / yMax) * (H - m.t - m.b);
       for (let k = 0; k <= 4; k++) {
         const v = (yMax * k) / 4, y = ys(v);
@@ -141,7 +143,9 @@
       hit.addEventListener("pointermove", (e) => {
         const box = svg.getBoundingClientRect(), cb = card.getBoundingClientRect();
         const x = ((e.clientX - box.left) / box.width) * W;
-        at(Math.round(((x - m.l) / (W - m.l - m.r)) * (n - 1)), undefined, e.clientY - cb.top);
+        let i = Math.round(((x - m.l) / (W - m.l - m.r)) * (n - 1));
+        if (opts.xNumeric) i = opts.x.reduce((best, _, k) => (Math.abs(xs(k) - x) < Math.abs(xs(best) - x) ? k : best), 0);
+        at(i, undefined, e.clientY - cb.top);
       });
       hit.addEventListener("pointerleave", off);
       hit.addEventListener("focus", () => at(focusIdx));
@@ -209,7 +213,7 @@
   function render() {
     redraws.length = 0;
     document.querySelectorAll("#calls-tiles, #calls-line, #calls-bars, #demand-tiles, #risk-tiles, #energy-tiles, #demand-line, " +
-      "#demand-bars, #risk-curve, #risk-bars, #risk-paper, #energy-bars, #energy-ontario")
+      "#demand-bars, #risk-curve, #risk-bars, #risk-paper, #energy-bars, #energy-ontario, #network-tiles, #network-curve")
       .forEach((n) => (n.textContent = ""));
     document.querySelectorAll(".card .tip").forEach((n) => n.remove());
 
@@ -326,6 +330,33 @@
     })), { label: "Per-pipe AUC-PR on the published split", fmt: (v) => num(v, 2), valueName: "AUC-PR", labelWidth: 190 }));
     tableView(paperHost, "Table view", [{ key: "method", label: "Ranking" }, { key: "auc_pr", label: "AUC-PR", fmt: (v) => num(v, 3) },
       { key: "roc_auc", label: "ROC AUC", fmt: (v) => num(v, 3) }, { key: "lift", label: "× random", fmt: (v) => num(v, 1) }], rk.paper);
+
+    // ---------- network ----------
+    const nw = D.network;
+    const netSection = document.getElementById("network");
+    if (!nw) {
+      if (netSection) netSection.hidden = true;
+    } else {
+      const nt = document.getElementById("network-tiles");
+      tile(nt, "Segments crews can shut off", num(nw.segments), `A median break shuts off ${num(nw.median_customers)} customers`);
+      tile(nt, "Chance a year misses the target", pct(nw.none, 0) + " with no renewal",
+        `${pct(nw.at_ref.oldest, 0)} oldest-first, ${pct(nw.at_ref.likelihood, 0)} by the break model, at $${nw.reference_budget}M a year`);
+      tile(nt, "Valves to exercise first", num(nw.valves_100), "Each would add 100+ customers to an outage if it stuck");
+      const ncHost = document.getElementById("network-curve");
+      const ncColors = ["--series-1", "--series-2", "--series-3", "--series-4"];
+      legend(ncHost, nw.series.map((s, i) => ({ name: s.name, color: css(ncColors[i]) })));
+      redraws.push(lineChart(ncHost, {
+        label: "Chance a year misses the breaks target, by renewal budget and rule",
+        x: nw.budgets, xNumeric: true, series: nw.series.map((s, i) => ({ name: s.name, colorVar: ncColors[i], values: s.values })),
+        yFmt: (v) => pct(v), tipFmt: (v) => pct(v, 0), tipTitle: (x) => `$${x}M a year`, xFmt: (x) => `$${x}M`,
+        xTicks: (n) => [...Array(n).keys()].filter((i) => nw.budgets[i] % 4 === 0 || i === n - 1),
+      }));
+      tableView(ncHost, "Table view", [{ key: "budget", label: "Budget", fmt: (v) => `$${v}M` }]
+        .concat(nw.series.map((s) => ({ key: s.key, label: s.name, fmt: (v) => pct(v, 0) })))
+        .concat(nw.series.map((s) => ({ key: s.key + "_b", label: s.name + ", breaks over 20 y", fmt: (v) => num(v) }))),
+        nw.budgets.map((b, i) => Object.assign({ budget: b }, Object.fromEntries(nw.series.map((s) => [s.key, s.values[i]])),
+          Object.fromEntries(nw.series.map((s) => [s.key + "_b", s.breaks[i]])))));
+    }
 
     // ---------- energy ----------
     const en = D.energy;

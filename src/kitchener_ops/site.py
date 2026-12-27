@@ -79,6 +79,36 @@ def risk_data(folder: Path = TABLE_DIR) -> dict:
     }
 
 
+NETWORK_RULES = {"oldest": "Oldest first", "past breaks": "Most past breaks", "likelihood": "Break model",
+                 "risk": "Risk per dollar"}
+
+
+def network_data(folder: Path = TABLE_DIR) -> dict | None:
+    """Valve segments and the renewal budget curve, if ``kops network`` has run."""
+    if not (folder / "renewal_budget_curve.csv").exists():
+        return None
+    curve = load_table("renewal_budget_curve", folder)
+    segs = load_table("network_segments", folder)
+    valves = load_table("network_valves", folder)
+    real = segs[segs["own_length_m"] > 0]
+    budgets = sorted(curve["budget_m"].unique())
+    piv = curve.pivot(index="budget_m", columns="strategy", values="chance_over_target").reindex(budgets)
+    brk = curve.pivot(index="budget_m", columns="strategy", values="breaks").reindex(budgets)
+    ref = min(budgets, key=lambda b: abs(b - 8.3))
+    return {
+        "budgets": [_clean(float(b)) for b in budgets],
+        "series": [{"key": k, "name": v, "values": [_clean(float(x)) for x in piv[k]],
+                    "breaks": [_clean(float(x)) for x in brk[k]]} for k, v in NETWORK_RULES.items()],
+        "segments": int(len(real)),
+        "median_customers": _clean(float(real["own_customers"].median())),
+        "valves_100": int((valves["extra_customers"] >= 100).sum()),
+        "reference_budget": _clean(float(ref)),
+        "none": _clean(float(piv.iloc[0].mean())),
+        "at_ref": {k: _clean(float(piv.loc[ref, k])) for k in NETWORK_RULES},
+        "breaks_at_ref": {k: _clean(float(brk.loc[ref, k])) for k in NETWORK_RULES},
+    }
+
+
 def energy_data(folder: Path = TABLE_DIR) -> dict:
     b = load_table("energy_benchmark", folder, index_col=0)
     ranked = b[b["ranked"] & ~b["check_data"]]
@@ -102,7 +132,7 @@ def energy_data(folder: Path = TABLE_DIR) -> dict:
 
 def build(folder: Path = TABLE_DIR) -> dict:
     return {"generated": dt.date.today().isoformat(), "calls": calls_data(folder), "demand": demand_data(folder),
-            "risk": risk_data(folder),
+            "risk": risk_data(folder), "network": network_data(folder),
             "energy": energy_data(folder)}
 
 
