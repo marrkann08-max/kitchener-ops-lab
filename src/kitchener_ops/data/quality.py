@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from . import store
+from . import contracts, store
 from .sources import SOURCES
 
 REPORT = Path("reports") / "data-quality.md"
@@ -138,6 +138,29 @@ def check_generic(df: pd.DataFrame) -> list[str]:
     return [f"Rows: {len(df):,}; columns: {len(df.columns)}." + (f" Most-missing columns: {worst}." if worst else "")]
 
 
+def contract_section(loaded: dict[str, pd.DataFrame], data_dir: Path = store.DATA_DIR) -> list[str]:
+    """One row per source: its contract, its latest date, and whether it matches the reference data."""
+    status = store.verify(data_dir).set_index("source")["status"]
+    rows = ["## Contracts and freshness", "",
+            "Each source is checked against a contract for the columns the models read: type, missing values, "
+            "plausible range and uniqueness (`src/kitchener_ops/data/contracts.py`). *Matches published data* compares "
+            "it with `data/manifest.json`, the data the published results were built from.", "",
+            "| Source | Contract | Latest date in data | Matches published data |", "| --- | --- | --- | --- |"]
+    for name in SOURCES:
+        if name not in loaded:
+            rows.append(f"| `{name}` | not downloaded | | {status.get(name, '')} |")
+            continue
+        df = loaded[name]
+        problems = contracts.check(name, df)
+        dates = [c.name for c in contracts.CONTRACTS[name].columns if c.kind == "datetime" and c.name in df]
+        years = [c for c in ("year", "LOCAL_YEAR") if c in df]
+        latest = (str(df[dates[0]].max())[:10] if dates else f"year {int(df[years[0]].max())}" if years
+                  else "current inventory")
+        verdict = "passes" if not problems else "**fails**: " + "; ".join(problems)
+        rows.append(f"| `{name}` | {verdict} | {latest} | {status.get(name, '')} |")
+    return rows
+
+
 def build_report(data_dir: Path = store.DATA_DIR) -> str:
     manifest = store.read_manifest(data_dir)
     loaded = {n: store.load(n, data_dir) for n in SOURCES if store.raw_path(n, data_dir).exists()}
@@ -148,6 +171,7 @@ def build_report(data_dir: Path = store.DATA_DIR) -> str:
         m = manifest.get(name, {})
         lines.append(f"| `{name}` | {s.publisher} | {m.get('rows', 0):,} | {m.get('retrieved_at', 'not fetched')[:10]} | "
                      f"[{s.licence['name']}]({s.licence['url']}) |")
+    lines += ["", *contract_section(loaded, data_dir)]
     checks = {
         "contact_centre_requests": lambda d: check_contact_centre(d),
         "water_main_breaks": lambda d: check_breaks(d, loaded.get("water_mains")),
