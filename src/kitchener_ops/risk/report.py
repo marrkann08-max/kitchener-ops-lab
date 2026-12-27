@@ -19,12 +19,14 @@ from .model import (
     backtest,
     bootstrap_capture,
     capture,
+    paired_bootstrap,
     score_table,
     snapshots,
 )
 from .network import main_breaks, pipes, street_names
 
-TEST_CUTOFFS = (2021, 2024)
+TEST_CUTOFFS = (2012, 2015, 2018, 2021, 2024)
+DETAILED = 2  # full tables for the latest windows; the rest are summarised
 
 
 def _table(df: pd.DataFrame, pct=(), dec2=(), dec0=()) -> str:
@@ -110,7 +112,30 @@ def build_report(mains: pd.DataFrame, raw_breaks: pd.DataFrame,
         "riskiest 10% of network length. Random ranking would score about 10%.",
         "",
     ]
+    rows = []
     for t, test in folds.items():
+        c = {SCORES[k]: capture(test, k, (0.10,))[0.10] for k in SCORES}
+        d, lo, hi = paired_bootstrap(test, "model", "past_breaks")
+        rows.append({"window": f"{t}–{min(t + WINDOW_YEARS - 1, data_end.year)}", "breaks": int(test["future_breaks"].sum()),
+                     **c, "model − past breaks": f"{d:+.1%} ({lo:+.1%} to {hi:+.1%})"})
+    summary = pd.DataFrame(rows).set_index("window")
+    wins = sum(1 for t in folds if capture(folds[t], "model", (0.10,))[0.10] > capture(folds[t], "past_breaks", (0.10,))[0.10])
+    city = summary[SCORES["city_condition"]]
+    out += [
+        "### Every test window",
+        "",
+        "Share of breaks on the riskiest 10% of network length. The last column is the model's lead over "
+        "ranking by past breaks, with a 90% paired bootstrap range (the same resampled pipes for both rankings).",
+        "",
+        _table(summary, pct=list(SCORES.values()), dec0=("breaks",)),
+        "",
+        f"The model beats ranking by past breaks in {wins} of {len(folds)} windows. The City's condition score "
+        f"catches {city.iloc[:-1].min():.0%}–{city.iloc[:-1].max():.0%} in the older windows but {city.iloc[-1]:.0%} in "
+        "the latest one. That is the pattern of a score built after the breaks it is being tested on: it has "
+        "absorbed older breaks and had less time to absorb recent ones.",
+        "",
+    ]
+    for t, test in list(folds.items())[-DETAILED:]:
         end = min(pd.Timestamp(f"{t + WINDOW_YEARS}-01-01"), data_end + pd.Timedelta(days=1))
         table = score_table(test)
         ci = {SCORES[s]: bootstrap_capture(test, s) for s in SCORES}

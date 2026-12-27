@@ -109,3 +109,16 @@ def bootstrap_capture(test: pd.DataFrame, score: str, fraction: float = 0.10, n:
     rng = np.random.default_rng(seed)
     vals = [capture(test.iloc[rng.integers(0, len(test), len(test))], score, (fraction,))[fraction] for _ in range(n)]
     return float(np.nanpercentile(vals, 5)), float(np.nanpercentile(vals, 95))
+
+
+def paired_bootstrap(test: pd.DataFrame, a: str, b: str, fraction: float = 0.10, n: int = 500,
+                     seed: int = 0) -> tuple[float, float, float]:
+    """Difference in capture between rankings ``a`` and ``b`` on the same resampled pipes, with a 90% range."""
+    rng = np.random.default_rng(seed)
+    point = capture(test, a, (fraction,))[fraction] - capture(test, b, (fraction,))[fraction]
+    diffs = []
+    for _ in range(n):
+        s = test.iloc[rng.integers(0, len(test), len(test))]
+        diffs.append(capture(s, a, (fraction,))[fraction] - capture(s, b, (fraction,))[fraction])
+    lo, hi = np.nanpercentile(diffs, [5, 95])
+    return float(point), float(lo), float(hi)
