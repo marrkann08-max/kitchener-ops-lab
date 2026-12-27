@@ -70,6 +70,8 @@ Each pipe's breaks over the next 3 years, predicted from breaks before a cutoff 
 
 Across five test windows from 2012 to 2026, the model beats ranking by past breaks every time, by 2 to 8 points; in four of the five, a paired bootstrap's 90% range stays at or above zero.
 
+**A simpler model nearly matches it** ([benchmark](reports/model-benchmark.md)). On the same five windows, a Poisson GLM with pipe length as exposure catches 49.1% on average against 49.9% for gradient boosting, and logistic regression 49.4%; they trade places window to window. What helps is using the break history well, not the choice of learner, so a City team could use the GLM and read its coefficients. All the learned models expect too many cast-iron breaks and too few on ductile iron and PVC, so break counts from them should be rescaled to recent totals.
+
 **What did not help.** Hydrant static pressure, traffic counts, truck and bus routes, road class and service connections per km were each added to the model and tested on the same five windows. None raised capture: the history features already carry what these layers know. Each snapshot only sees service connections and hydrants installed before it, and traffic counts from earlier years; pressure, truck and bus routes and road class exist only as today's values.
 
 **Pipes that are gone now.** The inventory lists only active mains, so breaks on replaced pipes drop out of older test windows. Counting those breaks as all missed or all caught bounds capture at 41–60% for 2012 but 50–53% for 2024. Rebuilding 230 removed mains from break records and adding them to training moved capture by −5 to +3 points, in both directions. Soil was checked too, but the provincial soil survey marks 82% of Kitchener's pipe length as "urban" with no soil class, and the surficial geology map is not openly licensed.
@@ -146,19 +148,28 @@ python -m venv .venv
 # Windows: .venv\Scripts\activate    macOS/Linux: source .venv/bin/activate
 pip install -e . pytest ruff
 
-kops sources   # what is available and what is downloaded
-kops fetch     # download everything into data/ (a few minutes)
-kops check     # rewrite reports/data-quality.md
-kops forecast  # backtest the demand models (about 7 minutes), rewrite reports/demand-forecast.md
-kops risk      # backtest the break risk model (about 1 minute), rewrite reports/water-main-risk.md
-kops energy    # benchmark facility energy (seconds), rewrite reports/facility-energy.md
-kops network   # valve segments and the 20-year renewal simulation (about 2 minutes), rewrite reports/water-network.md
-kops select    # re-pick the demand model settings on validation years (slow: about 3 hours)
-kops site      # rebuild docs/data.js for the results page from reports/data
-pytest         # tests use fakes and synthetic data, never the live servers
+kops sources    # what is available and what is downloaded
+kops fetch      # download everything into data/raw (a few minutes)
+kops verify     # check the downloads against data/manifest.json, the data the published results used
+kops check      # rewrite reports/data-quality.md
+kops forecast   # backtest the demand models (about 10 minutes), rewrite reports/demand-forecast.md
+kops select     # re-pick the demand model settings on validation years (slow: about 3 hours)
+kops simulate   # call-by-call queue simulation and its bias checks (about 45 minutes)
+kops risk       # backtest the break risk model (about 1 minute), rewrite reports/water-main-risk.md
+kops benchmark  # compare it with a Poisson GLM, logistic regression and a random forest (seconds)
+kops network    # valve segments and the 20-year renewal simulation (about 2 minutes), rewrite reports/water-network.md
+kops energy     # benchmark facility energy (seconds), rewrite reports/facility-energy.md
+kops brief      # render reports/brief.md as docs/brief.html
+kops site       # rebuild docs/data.js for the results page from reports/data
+kops headlines  # the figures the README and brief quote, computed from reports/data
+pytest          # tests use fakes and synthetic data, never the live servers
+
+kops reproduce --fetch   # all of the above in order; stops if the data differs from the manifest
 ```
 
-Downloads are cached in `data/` with a manifest recording each file's source URL, licence, download time, row count and SHA-256 checksum. `kops fetch --force` refreshes them.
+`requirements.lock` pins the exact package versions the published results were built with (`pip install -r requirements.lock`); CI runs the tests on it as well as on Python 3.11 to 3.14.
+
+Downloads are cached in `data/raw/`. `data/manifest.json` is committed: it records each source's URL, licence, download time, row count, file checksum and a checksum of the table's contents, which does not depend on the parquet writer. City sources change, so `kops verify` says whether your copy matches the one the reports were built from. `kops fetch --force` refreshes them. `tests/test_headlines.py` fails if a figure quoted in the README or brief no longer matches the result tables.
 
 ## How the pipeline is built
 
