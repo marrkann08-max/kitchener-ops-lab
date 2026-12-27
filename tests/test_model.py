@@ -56,3 +56,28 @@ def test_conformalize_restores_coverage_of_a_too_narrow_interval():
     assert raw < 0.3 and 0.72 < cal < 0.88
     first_week = out.origin == out.origin.iloc[0]
     assert (out.loc[first_week, "lo"] == out.loc[first_week, "q10"]).all()  # no history yet
+
+
+def _forecast_week(y, origin, horizon):
+    bt = backtest(y, "2024-01-01", horizon=horizon, end=origin + pd.Timedelta(days=6), max_iter=20)
+    return bt.loc[bt["origin"] == origin, ["mean", "q10", "q90", "lo", "hi"]]
+
+
+def test_week_ahead_backtest_cannot_see_the_week_it_forecasts():
+    """Change every value from a refit day on: that refit's 7-day forecasts must not move."""
+    y = synthetic(days=1800)  # to May 2024
+    origin = pd.Timestamp("2024-03-04")  # a Monday refit
+    future = y.copy()
+    future[future.index >= origin] *= 5
+    before, after = _forecast_week(y, origin, 7), _forecast_week(future, origin, 7)
+    pd.testing.assert_frame_equal(before, after)
+
+
+def test_next_day_backtest_does_see_the_day_before():
+    """The same change does move next-day forecasts inside the week, so the check above has teeth."""
+    y = synthetic(days=1800)  # to May 2024
+    origin = pd.Timestamp("2024-03-04")
+    future = y.copy()
+    future[future.index >= origin] *= 5
+    before, after = _forecast_week(y, origin, 1), _forecast_week(future, origin, 1)
+    assert not before["mean"].iloc[1:].equals(after["mean"].iloc[1:])
