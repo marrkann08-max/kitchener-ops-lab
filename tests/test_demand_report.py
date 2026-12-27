@@ -33,3 +33,29 @@ def test_build_report_has_every_section(monkeypatch):
         assert heading in text
     assert "nan" not in text.lower()
     assert text.count("## Limitations") == 1
+
+
+def synthetic_phone(seed=1):
+    rng = np.random.default_rng(seed)
+    days = pd.date_range("2022-06-01", "2024-02-29")
+    calls = rng.poisson([400, 380, 360, 350, 300, 20, 15], (len(days), 7))[np.arange(len(days)), days.day_of_week]
+    handled = (calls * 0.92).round()
+    return pd.DataFrame({
+        "date": days, "queue": "MainCSQ", "calls_presented": calls.astype(float), "calls_handled": handled,
+        "calls_abandoned": calls - handled, "handled_within_sl": (handled * 0.8).round(), "avg_handle_s": 130.0,
+        "avg_answer_s": rng.uniform(20, 60, len(days)), "pct_sl_met_handled": 80.0,
+    }).drop(index=[30, 31])  # a couple of missing days, as in the real file
+
+
+def test_build_report_with_phone_data(monkeypatch):
+    monkeypatch.setattr(report, "backtest", lambda *a, **kw: model.backtest(*a, max_iter=20, **kw))
+    monkeypatch.setattr(report, "CALLS_WARMUP_START", "2023-01-02")
+    monkeypatch.setattr(report, "CALLS_TEST_START", "2023-07-03")
+    requests = synthetic_requests().assign(CHANNEL="Voice In")
+    text, results = report.build_report(requests, synthetic_weather(), synthetic_phone(), log=lambda _: None)
+    assert set(results) == set(report.RUNS) | set(report.CALL_RUNS)
+    for heading in ("## Phone calls", "### Calls next day (1-day horizon)", "## What the queue statistics show",
+                    "### Agents on the phones", "## From forecast to staff"):
+        assert heading in text
+    assert "forecast calls" in text
+    assert "nan" not in text.lower()
