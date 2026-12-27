@@ -31,7 +31,7 @@ Changelog = "https://github.com/marrkann08-max/kitchener-ops-lab/blob/main/CHANG
 kops = "kitchener_ops.cli:main"
 
 [dependency-groups]
-dev = ["pytest>=8", "ruff>=0.6"]
+dev = ["pytest>=8", "pytest-cov>=6.1", "ruff>=0.6"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -49,3 +49,10 @@ ignore = ["B905"]
 # Code, tests and the result tables the tests check; the site (docs/) and data are not packaged.
 include = ["src", "tests", "reports", "data/manifest.json", "README.md", "MODEL_CARDS.md", "LICENSE", "CHANGELOG.md", "CITATION.cff",
            "requirements.lock"]
+
+[tool.coverage.run]
+source = ["kitchener_ops"]
+
+[tool.coverage.report]
+# Raise this when coverage rises; never lower it to make a change pass.
+fail_under = 75
