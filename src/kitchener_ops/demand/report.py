@@ -124,7 +124,10 @@ def calls_section(phone: pd.DataFrame, requests: pd.DataFrame, results: dict, lo
     base = score_table(nd)
     gain = 1 - base.loc["Gradient boosting", "WAPE"] / base["WAPE"].drop("Gradient boosting").min()
 
-    years = yearly(phone, daily_counts(requests, by="CHANNEL"))
+    channels = daily_counts(requests, by="CHANNEL")
+    years = yearly(phone, channels)
+    by_ch = channels.groupby(channels.index.year).sum()
+    email = (by_ch["e-mail In"] / by_ch.sum(axis=1)) if "e-mail In" in by_ch else None
     first, last = years.index[0], years.index[-1]
     ratio = years["phone_requests_per_call"].dropna()
     year_lines = [
@@ -212,8 +215,9 @@ def calls_section(phone: pd.DataFrame, requests: pd.DataFrame, results: dict, lo
         "estimate; the direction is what holds up. What the data cannot separate:",
         "",
         "- **Fewer staff, or the same staff doing other work.** Implied agents measure agent-hours on the phones. "
-        "Email requests rose over the same years (see below), and time spent on them, on training or on leave "
-        "looks the same in this data as fewer people.",
+        + (f"Email's share of logged requests went from {email[jump - 1]:.1%} in {jump - 1} to {email[jump]:.1%} in "
+           f"{jump} and {email.iloc[-1]:.1%} by {email.index[-1]}. " if email is not None and jump - 1 in email else "")
+        + "Time spent on email, training or leave looks the same in this data as fewer people.",
         "- **Callers who hang up.** Erlang C assumes nobody abandons. With abandonment, the same wait needs fewer "
         "agents, so implied agents are if anything too high, more so in years with more abandonment "
         f"({years['abandoned'].min():.1%} to {years['abandoned'].max():.1%} of calls here).",
