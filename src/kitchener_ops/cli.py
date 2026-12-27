@@ -39,6 +39,7 @@ def cmd_reproduce(args) -> int:
         print("kops reproduce: stopping; the data differs from the manifest (use --allow-changed to go on)")
         return 1
     steps = [("check", cmd_check), ("select", cmd_select), ("forecast", cmd_forecast), ("risk", cmd_risk),
+             ("benchmark", cmd_benchmark),
              ("simulate", lambda a: cmd_simulate(argparse.Namespace(checks_only=False))),
              ("network", cmd_network), ("energy", cmd_energy), ("brief", cmd_brief), ("site", cmd_site),
              ("headlines", cmd_headlines)]
@@ -46,6 +47,14 @@ def cmd_reproduce(args) -> int:
         print(f"== kops {name}")
         if step(args):
             return 1
+    return 0
+
+
+def cmd_benchmark(args) -> int:
+    from .risk.benchmark import write_report
+
+    path = write_report()
+    print(f"Wrote {path}")
     return 0
 
 
@@ -174,6 +183,8 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("forecast", help="backtest the demand models and write the forecast report").set_defaults(func=cmd_forecast)
     sub.add_parser("select", help="check the demand model settings on validation years (slow)").set_defaults(func=cmd_select)
     sub.add_parser("risk", help="backtest the water main break model and write the risk report").set_defaults(func=cmd_risk)
+    sub.add_parser("benchmark", help="compare the break model with a Poisson GLM, logistic regression and a random forest"
+                   ).set_defaults(func=cmd_benchmark)
     sim = sub.add_parser("simulate", help="simulate the phone queue call by call and save its staffing reading "
                          "(about 45 minutes)")
     sim.add_argument("--checks-only", action="store_true",
