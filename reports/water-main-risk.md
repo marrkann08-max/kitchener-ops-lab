@@ -19,15 +19,15 @@ Pipes are ranked by expected breaks per km. *Top 10% km* is the share of the win
 
 ### Every test window
 
-Share of breaks on the riskiest 10% of network length. The last column is the model's lead over ranking by past breaks, with a 90% paired bootstrap range (the same resampled pipes for both rankings).
+Share of breaks on the riskiest 10% of network length. The last column is the model's lead over ranking by past breaks, with a 90% paired bootstrap range. The bootstrap resamples whole 1 km squares of the network, not single pipes, because breaks cluster in space; both rankings are scored on the same squares.
 
 | | breaks | Gradient boosting | Past breaks on the pipe | Pipe age | City condition score (today) | model − past breaks |
 |---|---:|---:|---:|---:|---:|---:|
-| 2012–2014 | 231 | 50.2% | 44.2% | 30.3% | 79.2% | +6.1% (+0.4% to +12.6%) |
-| 2015–2017 | 217 | 50.2% | 44.2% | 27.6% | 73.7% | +6.0% (+1.5% to +12.8%) |
-| 2018–2020 | 213 | 46.5% | 39.0% | 29.6% | 74.2% | +7.5% (+3.5% to +12.4%) |
-| 2021–2023 | 208 | 51.0% | 48.6% | 29.3% | 76.4% | +2.4% (-4.1% to +8.8%) |
-| 2024–2026 | 215 | 51.6% | 45.6% | 24.2% | 53.5% | +6.0% (+1.0% to +11.0%) |
+| 2012–2014 | 231 | 50.2% | 44.2% | 30.3% | 79.2% | +6.1% (+0.5% to +12.2%) |
+| 2015–2017 | 217 | 50.2% | 44.2% | 27.6% | 73.7% | +6.0% (-1.3% to +17.1%) |
+| 2018–2020 | 213 | 46.5% | 39.0% | 29.6% | 74.2% | +7.5% (+3.5% to +14.2%) |
+| 2021–2023 | 208 | 51.0% | 48.6% | 29.3% | 76.4% | +2.4% (-4.5% to +8.6%) |
+| 2024–2026 | 215 | 51.6% | 45.6% | 24.2% | 53.5% | +6.0% (-2.8% to +9.8%) |
 
 The model beats ranking by past breaks in 5 of 5 windows. The City's condition score catches 74%–79% in the older windows but 53% in the latest one. That is the pattern of a score built after the breaks it is being tested on: it has absorbed older breaks and had less time to absorb recent ones.
 
@@ -84,10 +84,10 @@ The range is 19 points wide for 2012 and 2 for 2024: recent windows are barely a
 
 | | AUC | avg precision | top 1% km | top 5% km | top 10% km | top 20% km | top 10% km, 90% range |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Gradient boosting | 0.925 | 0.192 | 7.7% | 24.0% | 51.0% | 80.3% | 45%–56% |
-| Past breaks on the pipe | 0.879 | 0.144 | 3.8% | 25.0% | 48.6% | 65.9% | 42%–56% |
-| Pipe age | 0.899 | 0.096 | 0.0% | 12.5% | 29.3% | 66.3% | 24%–37% |
-| City condition score (today) | 0.954 | 0.247 | 14.4% | 52.4% | 76.4% | 95.7% | 72%–83% |
+| Gradient boosting | 0.925 | 0.192 | 7.7% | 24.0% | 51.0% | 80.3% | 43%–58% |
+| Past breaks on the pipe | 0.879 | 0.144 | 3.8% | 25.0% | 48.6% | 65.9% | 40%–56% |
+| Pipe age | 0.899 | 0.096 | 0.0% | 12.5% | 29.3% | 66.3% | 20%–42% |
+| City condition score (today) | 0.954 | 0.247 | 14.4% | 52.4% | 76.4% | 95.7% | 71%–85% |
 
 ### Pipes in service on 2024-01-01, breaks to 2026-12-08
 
@@ -95,10 +95,10 @@ The range is 19 points wide for 2012 and 2 for 2024: recent windows are barely a
 
 | | AUC | avg precision | top 1% km | top 5% km | top 10% km | top 20% km | top 10% km, 90% range |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Gradient boosting | 0.917 | 0.165 | 10.2% | 24.7% | 51.6% | 69.8% | 45%–58% |
-| Past breaks on the pipe | 0.882 | 0.141 | 7.9% | 29.3% | 45.6% | 64.7% | 39%–53% |
-| Pipe age | 0.896 | 0.080 | 1.9% | 9.8% | 24.2% | 57.2% | 19%–30% |
-| City condition score (today) | 0.909 | 0.158 | 10.2% | 31.6% | 53.5% | 68.4% | 44%–58% |
+| Gradient boosting | 0.917 | 0.165 | 10.2% | 24.7% | 51.6% | 69.8% | 40%–58% |
+| Past breaks on the pipe | 0.882 | 0.141 | 7.9% | 29.3% | 45.6% | 64.7% | 38%–54% |
+| Pipe age | 0.896 | 0.080 | 1.9% | 9.8% | 24.2% | 57.2% | 16%–31% |
+| City condition score (today) | 0.909 | 0.158 | 10.2% | 31.6% | 53.5% | 68.4% | 42%–59% |
 
 On the latest window the model finds 52% of breaks in 10% of the network, against 46% for ranking by past breaks and 24% for age. The City's condition score (53%) is today's value, so it has already seen the breaks inside the test windows and is an optimistic comparison; the model, using only the public break history before each cutoff, is close to it.
 

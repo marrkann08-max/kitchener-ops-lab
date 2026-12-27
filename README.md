@@ -70,7 +70,7 @@ Each pipe's breaks over the next 3 years, predicted from breaks before a cutoff 
 | **Gradient boosting (public data only)** | **51%** | **52%** |
 | City condition score (today's value) | 76%* | 53%* |
 
-Across five test windows from 2012 to 2026, the model beats ranking by past breaks every time, by 2 to 8 points; in four of the five, a paired bootstrap's 90% range stays at or above zero.
+Across five test windows from 2012 to 2026, the model beats ranking by past breaks every time, by 2 to 8 points. Window by window that lead is uncertain: resampling whole 1 km squares of the network (breaks cluster in space, so single pipes are not independent), its 90% range clears zero in two of the five windows. The consistent sign across all five is the stronger evidence.
 
 **A simpler model nearly matches it** ([benchmark](reports/model-benchmark.md)). On the same five windows, a Poisson GLM with pipe length as exposure catches 49.1% on average against 49.9% for gradient boosting, and logistic regression 49.4%; they trade places window to window. What helps is using the break history well, not the choice of learner, so a City team could use the GLM and read its coefficients. Gradient boosting and the GLM both expect too many cast-iron breaks and too few on ductile iron and PVC, so break counts from them should be rescaled to recent totals.
 
