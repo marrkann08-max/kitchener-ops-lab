@@ -45,3 +45,20 @@ def test_load_before_fetch_explains_what_to_run(tmp_path):
 def test_every_source_names_a_licence():
     for s in SOURCES.values():
         assert s.licence["name"] and s.licence["url"].startswith("https://")
+
+
+def test_content_hash_ignores_the_writer_but_not_the_values():
+    a = pd.DataFrame({"x": [1, 2], "y": ["p", "q"]})
+    assert store.content_hash(a) == store.content_hash(a.copy())
+    assert store.content_hash(a) != store.content_hash(a.assign(x=[1, 3]))
+    assert store.content_hash(a) != store.content_hash(a.rename(columns={"x": "z"}))
+
+
+def test_verify_flags_changed_and_missing_sources(tmp_path, monkeypatch):
+    monkeypatch.setattr(store, "SOURCES", {"fake": fake_source([])})
+    store.fetch(["fake"], data_dir=tmp_path, log=lambda *_: None)
+    assert store.verify(tmp_path).set_index("source").at["fake", "status"] == "ok"
+    pd.DataFrame({"a": [1, 2, 4]}).to_parquet(store.raw_path("fake", tmp_path), index=False)
+    assert store.verify(tmp_path).set_index("source").at["fake", "status"] == "changed"
+    store.raw_path("fake", tmp_path).unlink()
+    assert store.verify(tmp_path).set_index("source").at["fake", "status"] == "missing"

@@ -34,6 +34,18 @@ def sha256(path: Path) -> str:
     return h.hexdigest()
 
 
+def content_hash(df: pd.DataFrame) -> str:
+    """SHA-256 of the table's values, column names and types, independent of the parquet writer.
+
+    The file hash changes whenever pyarrow writes the same table differently; this one changes
+    only when the data does.
+    """
+    h = hashlib.sha256()
+    h.update(repr([(str(c), str(t)) for c, t in df.dtypes.items()]).encode())
+    h.update(pd.util.hash_pandas_object(df.astype(str), index=False).to_numpy().tobytes())
+    return h.hexdigest()
+
+
 def save(source: Source, df: pd.DataFrame, data_dir: Path = DATA_DIR) -> dict:
     path = raw_path(source.name, data_dir)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -48,6 +60,7 @@ def save(source: Source, df: pd.DataFrame, data_dir: Path = DATA_DIR) -> dict:
         "rows": len(df),
         "columns": len(df.columns),
         "sha256": sha256(path),
+        "content_sha256": content_hash(df),
     }
     manifest = read_manifest(data_dir)
     manifest[source.name] = entry
@@ -72,3 +85,33 @@ def fetch(names: list[str] | None = None, force: bool = False, data_dir: Path = 
         log(f"{name}: downloading from {SOURCES[name].publisher}...")
         entry = save(SOURCES[name], SOURCES[name].loader(), data_dir)
         log(f"{name}: {entry['rows']:,} rows")
+
+
+def verify(data_dir: Path = DATA_DIR, record: bool = False) -> pd.DataFrame:
+    """Check each downloaded table against the manifest the published reports were built from.
+
+    ``ok`` means the values match the recorded content hash; ``changed`` means the source has
+    been refreshed since, so results may differ from the published ones. With ``record``, a
+    missing content hash is filled in from the file on disk (for manifests written before it
+    was recorded) and the table counts as ``recorded``.
+    """
+    manifest = read_manifest(data_dir)
+    rows = []
+    for name in sorted(set(manifest) | set(SOURCES)):
+        entry, path = manifest.get(name), raw_path(name, data_dir)
+        if entry is None or not path.exists():
+            rows.append({"source": name, "status": "missing" if entry else "not in manifest", "rows": None})
+            continue
+        df = pd.read_parquet(path)
+        h = content_hash(df)
+        if "content_sha256" not in entry and record and sha256(path) == entry["sha256"]:
+            entry["content_sha256"] = h
+            status = "recorded"
+        elif "content_sha256" in entry:
+            status = "ok" if h == entry["content_sha256"] else "changed"
+        else:
+            status = "ok" if sha256(path) == entry["sha256"] else "changed"
+        rows.append({"source": name, "status": status, "rows": len(df), "retrieved_at": entry.get("retrieved_at")})
+    if record:
+        manifest_path(data_dir).write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    return pd.DataFrame(rows)
