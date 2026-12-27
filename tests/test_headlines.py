@@ -29,3 +29,13 @@ def test_every_headline_is_checked():
 @pytest.mark.parametrize("key,doc", [(k, d) for k, docs in QUOTED_IN.items() for d in docs])
 def test_documents_quote_the_current_figure(key, doc):
     assert FIGURES[key] in (ROOT / doc).read_text(encoding="utf-8"), f"{doc} should say {FIGURES[key]!r} ({key})"
+
+
+def test_readme_lists_every_source():
+    from kitchener_ops.data.sources import SOURCES
+
+    text = (ROOT / "README.md").read_text(encoding="utf-8")
+    words = {15: "Fifteen", 16: "Sixteen", 17: "Seventeen", 18: "Eighteen", 19: "Nineteen", 20: "Twenty"}
+    assert f"{words[len(SOURCES)]} public sources" in text
+    table = text.split(f"{words[len(SOURCES)]} public sources", 1)[1].split("\n\n", 2)[1]
+    assert len([r for r in table.splitlines() if r.startswith("|")]) - 2 == len(SOURCES)

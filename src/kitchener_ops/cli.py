@@ -198,7 +198,7 @@ def main(argv: list[str] | None = None) -> int:
     v.add_argument("--lock", action="store_true",
                    help="adopt the downloaded data as the new reference (then rerun everything)")
     v.set_defaults(func=cmd_verify)
-    r = sub.add_parser("reproduce", help="verify the data, then rebuild every report and the site (about 2 hours)")
+    r = sub.add_parser("reproduce", help="verify the data, then rebuild every report and the site (about 4 to 5 hours)")
     r.add_argument("--fetch", action="store_true", help="download any missing sources first")
     r.add_argument("--allow-changed", action="store_true", help="go on even if the data differs from the manifest")
     r.set_defaults(func=cmd_reproduce)

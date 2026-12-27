@@ -13,6 +13,8 @@ Kitchener's [Digital Kitchener 2.0](https://www.kitchener.ca/digitalkitchener) s
 - *"Use AI-enabled solutions to streamline customer-facing service delivery."* When will residents contact the City, about what, and how many staff does that need?
 - *Facilities that run efficiently.* Which City buildings use more energy than they should, once weather and building type are accounted for?
 
+**A historical analysis, not a live system.** Every result is a backtest on data as published: the phone queue data ends in July 2023 and the logged requests in April 2025, so nothing here describes today's workload. The models are prototypes for the City to test against its own records, not tools that make staffing or renewal decisions.
+
 ## Status
 
 | Stage | Status |
@@ -106,7 +108,7 @@ Yearly energy for about 85 City facilities, 2021–2025, restated at normal weat
 
 ## Data
 
-Fifteen public sources, downloaded with one command and checked by [an automated report](reports/data-quality.md).
+Seventeen public sources, downloaded with one command and checked by [an automated report](reports/data-quality.md).
 
 | Source | Publisher | Rows | Covers |
 | --- | --- | ---: | --- |
@@ -125,6 +127,8 @@ Fifteen public sources, downloaded with one command and checked by [an automated
 | Facility energy intensity, 2011–2020 | Government of Ontario | 659 | 64–70 facilities a year |
 | Daily weather, Kitchener-Waterloo airport | Environment and Climate Change Canada | 20,755 | Mar 1970 – today |
 | Hourly weather, Kitchener-Waterloo airport | Environment and Climate Change Canada | 146,192 | Apr 2010 – today |
+| Monthly climate, every Ontario station (heating degree days for the provincial energy panel) | Environment and Climate Change Canada | 12,640 | 2020 onward |
+| Canadian Geographical Names (locating the cities in the energy file) | Natural Resources Canada | 1,085 | current |
 
 ### What the data already shows
 
@@ -164,7 +168,7 @@ kops site       # rebuild docs/data.js for the results page from reports/data
 kops headlines  # the figures the README and brief quote, computed from reports/data
 pytest          # tests use fakes and synthetic data, never the live servers
 
-kops reproduce --fetch   # all of the above in order; stops if the data differs from the manifest
+kops reproduce --fetch   # all of the above in order (about 4 to 5 hours); stops if the data differs from the manifest
 ```
 
 City sources change, so to rebuild from exactly the data a release used, take its snapshot instead of the live sources:
