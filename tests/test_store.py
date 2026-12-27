@@ -62,3 +62,11 @@ def test_verify_flags_changed_and_missing_sources(tmp_path, monkeypatch):
     assert store.verify(tmp_path).set_index("source").at["fake", "status"] == "changed"
     store.raw_path("fake", tmp_path).unlink()
     assert store.verify(tmp_path).set_index("source").at["fake", "status"] == "missing"
+
+
+def test_staff_columns_are_never_stored(tmp_path, monkeypatch):
+    source = Source("fake", "Fake data", "Nobody", "https://example", KITCHENER_LICENCE,
+                    lambda: pd.DataFrame({"a": [1], "CREATE_BY": ["JDOE"], "KU_NOTES": ["added as per J Doe"]}))
+    monkeypatch.setitem(SOURCES, "fake", source)
+    store.fetch(["fake"], data_dir=tmp_path, log=lambda *_: None)
+    assert list(store.load("fake", tmp_path).columns) == ["a"]

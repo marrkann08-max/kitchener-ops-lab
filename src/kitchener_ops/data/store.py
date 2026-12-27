@@ -11,6 +11,9 @@ import pandas as pd
 from .sources import SOURCES, Source
 
 DATA_DIR = Path("data")
+# Columns some City layers carry that name or identify staff (editor usernames, free-text notes such as
+# "added as per <name>"). Nothing here uses them, so they are dropped before anything is stored or shared.
+STAFF_COLUMNS = ("CREATE_BY", "UPDATE_BY", "KU_NOTES", "ENGINEERING_NOTES")
 
 
 def raw_path(name: str, data_dir: Path = DATA_DIR) -> Path:
@@ -46,7 +49,12 @@ def content_hash(df: pd.DataFrame) -> str:
     return h.hexdigest()
 
 
+def drop_staff_columns(df: pd.DataFrame) -> pd.DataFrame:
+    return df.drop(columns=[c for c in STAFF_COLUMNS if c in df.columns])
+
+
 def save(source: Source, df: pd.DataFrame, data_dir: Path = DATA_DIR) -> dict:
+    df = drop_staff_columns(df)
     path = raw_path(source.name, data_dir)
     path.parent.mkdir(parents=True, exist_ok=True)
     df.to_parquet(path, index=False)
