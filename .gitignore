@@ -10,3 +10,4 @@ build/
 /data/raw/
 # Asset-level weak points (which valves matter most) stay local.
 /data/restricted/
+.coverage

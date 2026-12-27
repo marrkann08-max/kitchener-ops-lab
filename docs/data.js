@@ -1585,9 +1585,9 @@ window.KOPS_DATA = {
     "facility": "Kitchener City Hall",
     "group": "Offices",
     "eui": 1.197,
-    "peer_median_eui": 0.9777,
-    "ratio_to_peers": 1.2243,
-    "excess_gj": 4415.24
+    "peer_median_eui": 0.7838,
+    "ratio_to_peers": 1.5272,
+    "excess_gj": 8318.38
    },
    {
     "facility": "Forest Heights Pool And Library",
@@ -1633,37 +1633,37 @@ window.KOPS_DATA = {
     "facility": "Doon Valley Golf Club House",
     "group": "Community centres and halls",
     "eui": 1.5892,
-    "peer_median_eui": 0.7602,
-    "ratio_to_peers": 2.0904,
-    "excess_gj": 899.414
+    "peer_median_eui": 0.7643,
+    "ratio_to_peers": 2.0793,
+    "excess_gj": 895.02
    },
    {
     "facility": "Rockway Golf Club House",
     "group": "Community centres and halls",
     "eui": 1.1152,
-    "peer_median_eui": 0.7602,
-    "ratio_to_peers": 1.4669,
-    "excess_gj": 498.77
+    "peer_median_eui": 0.7643,
+    "ratio_to_peers": 1.4592,
+    "excess_gj": 493.08
+   },
+   {
+    "facility": "2 King St W",
+    "group": "Offices",
+    "eui": 1.1716,
+    "peer_median_eui": 0.7838,
+    "ratio_to_peers": 1.4948,
+    "excess_gj": 385.466
    },
    {
     "facility": "Williamsburg Cemetery: Office & Maint. And Dedication Centre & Crematorium",
     "group": "Community centres and halls",
     "eui": 1.2756,
-    "peer_median_eui": 0.7602,
-    "ratio_to_peers": 1.6779,
-    "excess_gj": 310.777
-   },
-   {
-    "facility": "Victoria Hills Community Centre",
-    "group": "Community centres and halls",
-    "eui": 0.9334,
-    "peer_median_eui": 0.7602,
-    "ratio_to_peers": 1.2278,
-    "excess_gj": 263.405
+    "peer_median_eui": 0.7643,
+    "ratio_to_peers": 1.669,
+    "excess_gj": 308.336
    }
   ],
-  "excess_total": 21666.358070000002,
-  "excess_share": 0.13192023039835135,
+  "excess_total": 25724.79402,
+  "excess_share": 0.1566308810693689,
   "by_year": [
    {
     "year": 2021,
