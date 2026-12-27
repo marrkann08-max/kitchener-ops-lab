@@ -25,31 +25,31 @@ For the 53 buildings that reported every year, weather-normalized energy changed
 
 | group | facilities | median GJ/m² | lowest | highest | energy above peers, GJ/yr |
 |---|---:|---:|---:|---:|---:|
-| Community centres and halls | 18 | 0.76 | 0.50 | 1.59 | 2,336 |
+| Community centres and halls | 18 | 0.76 | 0.50 | 1.59 | 2,299 |
 | Arenas and rinks | 7 | 1.13 | 0.90 | 1.51 | 4,936 |
 | Fire stations | 7 | 1.42 | 1.16 | 1.61 | 265 |
 | Culture (arts, museums, libraries) | 6 | 0.67 | 0.50 | 0.91 | 3,294 |
 | Pools | 6 | 1.92 | 0.79 | 3.35 | 6,228 |
-| Offices | 5 | 0.78 | 0.50 | 1.20 | 4,608 |
+| Offices | 5 | 0.78 | 0.50 | 1.20 | 8,704 |
 
-The ranked facilities above their peer median use about 21,666 GJ a year more than it, 13% of their energy. That is a gap to a benchmark, not an estimate of savings.
+The ranked facilities above their peer median use about 25,725 GJ a year more than it, 16% of their energy. That is a gap to a benchmark, not an estimate of savings.
 
 ## Largest energy above peers
 
 | facility | group | m² | GJ/m² | × peer median | GJ/yr above peers | trend per year |
 |---|---|---:|---:|---:|---:|---:|
-| Kitchener City Hall | Offices | 20,130 | 1.20 | 1.22 | 4,415 | +1.2% |
+| Kitchener City Hall | Offices | 20,130 | 1.20 | 1.53 | 8,318 | +1.2% |
 | Forest Heights Pool And Library | Pools | 2,686 | 3.35 | 1.75 | 3,839 | -7.9% |
 | Centre In The Square | Culture (arts, museums, libraries) | 13,239 | 0.91 | 1.36 | 3,231 | -0.9% |
 | Sportsworld Arena | Arenas and rinks | 7,417 | 1.51 | 1.34 | 2,821 | -4.3% |
 | Grand River Recreation Complex | Pools | 2,271 | 2.96 | 1.54 | 2,367 | +0.5% |
 | Activa Sportsplex | Arenas and rinks | 10,283 | 1.32 | 1.17 | 2,010 | +1.0% |
-| Doon Valley Golf Club House | Community centres and halls | 1,085 | 1.59 | 2.09 | 899 | -1.5% |
-| Rockway Golf Club House | Community centres and halls | 1,405 | 1.12 | 1.47 | 499 | -0.6% |
-| Williamsburg Cemetery: Office & Maint. And Dedication Centre & Crematorium | Community centres and halls | 603 | 1.28 | 1.68 | 311 | -3.3% |
-| Victoria Hills Community Centre | Community centres and halls | 1,521 | 0.93 | 1.23 | 263 | -0.3% |
-| Mill Courtland Community Centre | Community centres and halls | 929 | 1.01 | 1.32 | 229 | +0.9% |
-| 2 King St W | Offices | 994 | 1.17 | 1.20 | 193 | +7.1% |
+| Doon Valley Golf Club House | Community centres and halls | 1,085 | 1.59 | 2.08 | 895 | -1.5% |
+| Rockway Golf Club House | Community centres and halls | 1,405 | 1.12 | 1.46 | 493 | -0.6% |
+| 2 King St W | Offices | 994 | 1.17 | 1.49 | 385 | +7.1% |
+| Williamsburg Cemetery: Office & Maint. And Dedication Centre & Crematorium | Community centres and halls | 603 | 1.28 | 1.67 | 308 | -3.3% |
+| Victoria Hills Community Centre | Community centres and halls | 1,521 | 0.93 | 1.22 | 257 | -0.3% |
+| Mill Courtland Community Centre | Community centres and halls | 929 | 1.01 | 1.32 | 225 | +0.9% |
 
 ## Against southwestern Ontario municipalities
 
@@ -63,7 +63,7 @@ The same provincial reports cover every municipality, so each Kitchener facility
 | Community centres and halls | 228 | 68 | 0.71 | 0.80 | 19 | 0.74 | 2,607 |
 | Fire stations | 241 | 73 | 0.77 | 0.90 | 7 | 1.39 | 4,711 |
 
-58% of the compared Kitchener facilities use more energy per m² than the regional median for their type. The widest gap is fire stations. Together, the facilities above the regional median use about 24,511 GJ a year more than it, 17% of their energy, against 21,666 GJ measured against the City's own peer medians above. That is a gap to a benchmark, not a saving: some of it may be longer hours or heavier use, which the data cannot show, and only an audit can say what is avoidable.
+58% of the compared Kitchener facilities use more energy per m² than the regional median for their type. The widest gap is fire stations. Together, the facilities above the regional median use about 24,511 GJ a year more than it, 17% of their energy, against 25,725 GJ measured against the City's own peer medians above. That is a gap to a benchmark, not a saving: some of it may be longer hours or heavier use, which the data cannot show, and only an audit can say what is avoidable.
 
 ### Furthest above the regional median
 
@@ -96,12 +96,12 @@ The main results, recomputed with other gas slopes (0 means no weather adjustmen
 
 | gas slope | buildings' energy, 2022–2025 | energy above peers, GJ/yr | same top 10 as fitted |
 |---|---:|---:|---:|
-| 0.75 (fitted) | +0.7% | 21,666 | 10 |
-| 0.00 | +1.1% | 21,440 | 10 |
-| 0.40 | +0.9% | 21,557 | 10 |
-| 1.00 | +0.6% | 21,752 | 10 |
+| 0.75 (fitted) | +0.7% | 25,725 | 10 |
+| 0.00 | +1.1% | 25,418 | 10 |
+| 0.40 | +0.9% | 25,578 | 10 |
+| 1.00 | +0.6% | 25,839 | 10 |
 
-Across slopes from 0 to 1 the buildings' energy changes by +0.6% to +1.1% over 2022–2025, energy above peers stays within 21,440–21,752 GJ a year, and the top 10 facilities are the same. Every facility is restated with the same yearly factor, so the peer ranking barely moves. The southwestern Ontario comparison uses reported energy in the same years and does not depend on the slope at all.
+Across slopes from 0 to 1 the buildings' energy changes by +0.6% to +1.1% over 2022–2025, energy above peers stays within 25,418–25,839 GJ a year, and the top 10 facilities are the same. Every facility is restated with the same yearly factor, so the peer ranking barely moves. The southwestern Ontario comparison uses reported energy in the same years and does not depend on the slope at all.
 
 ## Rising fastest (weather-normalized)
 
@@ -139,7 +139,7 @@ Not ranked above, because the floor area moves between years by more than 10% or
 
 | facility | group | m² (median) | floor area range | GJ/m² | × peer median |
 |---|---|---:|---:|---:|---:|
-| Woodland Cemetery Office | Offices | 91 | 0% | 3.32 | 3.39 |
+| Woodland Cemetery Office | Offices | 91 | 0% | 3.32 | 4.23 |
 | Williamsburg Community Centre | Community centres and halls | 1,579 | 0% | 0.25 | 0.32 |
 
 ## Limitations
