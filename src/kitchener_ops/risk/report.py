@@ -99,11 +99,12 @@ def context_section(abl: pd.DataFrame) -> list[str]:
     base = abl.loc["current features", "mean"]
     diff = (abl["mean"] - base).drop("current features")
     best, spread = diff.idxmax(), abl.drop(columns="mean").loc["current features"]
-    verdict = (f"None of them raises mean capture: the best, {best.lstrip('+ ')}, changes it by {diff.max():+.1%}, and "
-               f"all six together by {diff['+ all six']:+.1%}. Window-to-window movement for the current model alone is "
-               f"{spread.max() - spread.min():.1%}, so these differences are noise." if diff.max() <= 0.005 else
-               f"{best.lstrip('+ ')} raises mean capture by {diff.max():+.1%}; all six together change it by "
-               f"{diff['+ all six']:+.1%}.")
+    verdict = (f"None of them raises mean capture: the best, {best.lstrip('+ ')}, "
+               f"changes it by {diff.max() * 100:+.1f} points, and "
+               f"all six together by {diff['+ all six'] * 100:+.1f}. Window-to-window movement for the current model alone is "
+               f"{(spread.max() - spread.min()) * 100:.1f} points, so these differences are noise." if diff.max() <= 0.005 else
+               f"{best.lstrip('+ ')} raises mean capture by {diff.max() * 100:+.1f} points; all six together "
+               f"change it by {diff['+ all six'] * 100:+.1f}.")
     return [
         "### Pressure, traffic and service connections",
         "",
