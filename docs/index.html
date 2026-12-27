@@ -85,6 +85,20 @@
   .fine { font-size: 13px; color: var(--text-secondary); margin-top: 8px; }
   footer { margin-top: 48px; font-size: 13px; color: var(--text-secondary); border-top: 1px solid var(--grid); padding-top: 16px; }
   .bar:hover, .bar:focus { opacity: .8; outline: none; }
+  .planner-controls { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; margin: 4px 0 12px; }
+  .planner-budget { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--text-secondary); min-width: 260px; }
+  .planner-budget b { color: var(--text-primary); font-size: 15px; }
+  .planner-budget input { width: 100%; accent-color: var(--text-secondary); }
+  .planner-rules { display: flex; flex-wrap: wrap; gap: 6px; }
+  .planner-rules button { font: inherit; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+    color: var(--text-primary); background: var(--surface-1); border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; }
+  .planner-rules button[aria-checked="true"] { border-color: var(--text-primary); font-weight: 600; }
+  .planner-rules i { width: 12px; height: 3px; border-radius: 2px; display: inline-block; }
+  .planner-map canvas { display: block; touch-action: none; }
+  .planner-stat { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--grid); font-size: 14px; }
+  .planner-stat span { color: var(--text-secondary); }
+  .planner-stat b { font-variant-numeric: tabular-nums; font-size: 18px; }
+  .planner-side tr.on td { font-weight: 600; }
 </style>
 </head>
 <body>
@@ -143,6 +157,12 @@
       <p class="fine">Break rates start at the break model's, grow with age at rates fitted within install cohorts, and swing year to year as much as the last 21 years did. Renewal costs $1,515 a metre, the AMP's mains replacement value per metre. Expected values from a model, not a forecast of any one year.</p></div>
   </section>
 
+  <section id="planner-section">
+    <h2>Renewal planner</h2>
+    <p class="lede">Pick a yearly budget for City-owned mains and the rule that decides what gets renewed. The map shows the road segments the first five years would renew; the numbers are the 20-year outcomes from the same simulation.</p>
+    <div id="planner"></div>
+  </section>
+
   <section id="energy">
     <h2>Facility energy</h2>
     <p class="lede">Yearly energy for City facilities, 2022–2025, restated at normal weather and compared with the median of similar buildings. Energy above peers is a screen for audits, not a guaranteed saving.</p>
@@ -161,5 +181,7 @@
 </div>
 <script src="data.js"></script>
 <script src="charts.js"></script>
+<script src="map-data.js"></script>
+<script src="planner.js"></script>
 </body>
 </html>
