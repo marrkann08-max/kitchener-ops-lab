@@ -49,5 +49,9 @@ def compute(folder: Path = TABLE_DIR) -> dict[str, str]:
 
 
 def main() -> None:
+    import sys
+
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(errors="replace")  # Windows consoles may lack the minus sign
     for k, v in compute().items():
         print(f"{k:<38} {v}")
