@@ -45,3 +45,13 @@ def test_energy_report_adds_the_ontario_comparison():
     assert "### Furthest above the regional median" in text
     assert {"energy_ontario_groups", "energy_ontario_facilities"} <= set(tables)
     assert "nan" not in text.lower()
+
+
+def test_sensitivity_keeps_the_fitted_row_first():
+    from kitchener_ops.energy.benchmark import WATER, peer_group
+    from kitchener_ops.energy.report import sensitivity
+
+    energy, weather = inputs()
+    sens = sensitivity(energy, weather, peer_group(energy["property_type"], energy["facility"]) != WATER, 0.8)
+    assert sens.index[0].endswith("(fitted)") and len(sens) == 4
+    assert (sens["same top 10 as fitted"].iloc[0]) >= 1

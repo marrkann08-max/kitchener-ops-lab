@@ -12,6 +12,7 @@ from ..outputs import save_tables
 from .benchmark import WATER, YEARS, benchmark, facility_summary, peer_group, trends
 from .normalize import EXCLUDE_FROM_FIT, NORMAL_YEARS, weather_normalize
 from .ontario import MIN_REGION_PEERS, compare, facilities
+from .panel import fe_fit, panel
 
 
 def _rows(df: pd.DataFrame, cols: list[tuple[str, str, str]]) -> list[str]:
@@ -82,8 +83,45 @@ def ontario_section(ontario: pd.DataFrame, s: pd.DataFrame) -> tuple[list[str], 
         "check_data"]]}
 
 
-def build_report(energy: pd.DataFrame, daily_weather: pd.DataFrame,
-                 ontario: pd.DataFrame | None = None) -> tuple[str, dict[str, pd.DataFrame]]:
+def headline(energy: pd.DataFrame, daily_weather: pd.DataFrame, is_building: pd.Series, slope: float | None = None) -> dict:
+    """The numbers the conclusions rest on, for one gas slope."""
+    e, _ = weather_normalize(energy, daily_weather, fit_on=is_building, gas_elasticity=slope)
+    s = benchmark(facility_summary(e))
+    ranked = s[s["ranked"] & ~s["check_data"]]
+    b = e[peer_group(e["property_type"], e["facility"]) != WATER]
+    every = b.groupby("pm_property_id")["year"].nunique()
+    steady = b[b["pm_property_id"].isin(every[every == b["year"].nunique()].index)].groupby("year")["site_norm_gj"].sum()
+    first, last = min(YEARS), max(YEARS)
+    return {"steady_change": steady.get(last, np.nan) / steady.get(first, np.nan) - 1,
+            "excess_gj": ranked["excess_gj"].sum(), "top10": set(ranked["excess_gj"].nlargest(10).index)}
+
+
+def sensitivity(energy: pd.DataFrame, daily_weather: pd.DataFrame, is_building: pd.Series, fitted: float,
+                slopes=(0.0, 0.4, 1.0)) -> pd.DataFrame:
+    base = headline(energy, daily_weather, is_building)
+    rows = {}
+    for label, slope in [(f"{fitted:.2f} (fitted)", None)] + [(f"{x:.2f}", x) for x in slopes]:
+        h = base if slope is None else headline(energy, daily_weather, is_building, slope)
+        rows[label] = {"change in buildings' energy": h["steady_change"], "energy above peers, GJ/yr": h["excess_gj"],
+                       "same top 10 as fitted": len(h["top10"] & base["top10"])}
+    return pd.DataFrame(rows).T
+
+
+def weather_check(p: pd.DataFrame, n_boot: int = 999) -> pd.DataFrame:
+    """The gas slope three ways: Kitchener by year, Ontario without and with year effects."""
+    kit = p[p["organization"].astype(str).str.strip().str.lower() == "city of kitchener"]
+    fits = {
+        "Kitchener buildings, errors clustered by year": fe_fit(kit, "natural_gas_gj", "hdd", "year", False, n_boot=n_boot),
+        "Ontario municipal buildings, facility effects only": fe_fit(p, "natural_gas_gj", "hdd", "station", False,
+                                                                     n_boot=n_boot),
+        "Ontario, facility and year effects": fe_fit(p, "natural_gas_gj", "hdd", "station", True, n_boot=n_boot),
+    }
+    return pd.DataFrame(fits).T
+
+
+def build_report(energy: pd.DataFrame, daily_weather: pd.DataFrame, ontario: pd.DataFrame | None = None,
+                 places: pd.DataFrame | None = None, monthly: pd.DataFrame | None = None,
+                 n_boot: int = 999) -> tuple[str, dict[str, pd.DataFrame]]:
     is_building = peer_group(energy["property_type"], energy["facility"]) != WATER
     e, info = weather_normalize(energy, daily_weather, fit_on=is_building)
     s = benchmark(facility_summary(e)).join(trends(e))
@@ -112,6 +150,53 @@ def build_report(energy: pd.DataFrame, daily_weather: pd.DataFrame,
     water = s[s["group"] == WATER].sort_values("site_norm_gj", ascending=False)
     checks = s[s["check_data"]].sort_values("ratio_to_peers", ascending=False)
     ontario_lines, ontario_tables = ontario_section(ontario, s) if ontario is not None else ([], {})
+    sens = sensitivity(energy, daily_weather, is_building, gas.value)
+    check_lines, check_tables = [], {"energy_weather_sensitivity": sens}
+    if ontario is not None and places is not None and monthly is not None:
+        wc = weather_check(panel(ontario, places, monthly), n_boot=n_boot)
+        check_tables["energy_weather_check"] = wc
+        fe = wc.iloc[2]
+        check_lines = [
+            "Ontario's file has the same kind of facilities in hundreds of cities, which saw different winters in the "
+            "same year. With year effects absorbing anything province-wide, the slope comes only from how each city's "
+            "winter differed from the province's. Each city takes its degree days from one station within "
+            "30 km that is complete in every year, and errors are clustered by station, with a wild cluster "
+            "bootstrap 95% interval:",
+            "",
+            *_rows(wc.reset_index(names="fit"), [("fit", "fit", "s"), ("slope", "slope", ".2f"),
+                                                 ("se_clustered", "clustered error", ".2f"), ("low", "95% low", ".2f"),
+                                                 ("high", "95% high", ".2f"), ("facilities", "facilities", "d"),
+                                                 ("clusters", "clusters", "d")]),
+            "",
+            f"Without year effects Ontario agrees with Kitchener, but both rest on the same few years. With them the "
+            f"slope is {fe['slope']:.2f} ({fe['low']:.2f} to {fe['high']:.2f}): the differences between cities' "
+            "winters are too small for the open data to measure the effect. Four clusters are also too few for the "
+            "first row's interval to be trusted. So the open data cannot pin the slope down, and the table below shows "
+            "how much that matters.",
+            "",
+        ]
+    span = f"buildings' energy, {min(YEARS)}–{max(YEARS)}"
+    chg, exc = sens["change in buildings' energy"].astype(float), sens["energy above peers, GJ/yr"].astype(float)
+    weather_lines = [
+        "## How sure is the weather adjustment?",
+        "",
+        *check_lines,
+        "The main results, recomputed with other gas slopes (0 means no weather adjustment):",
+        "",
+        *_rows(sens.reset_index(names="slope"), [("slope", "gas slope", "s"),
+                                                 ("change in buildings' energy", span, "+.1%"),
+                                                 ("energy above peers, GJ/yr", "energy above peers, GJ/yr", ",.0f"),
+                                                 ("same top 10 as fitted", "same top 10 as fitted", "d")]),
+        "",
+        f"Across slopes from 0 to 1 the buildings' energy changes by {chg.min():+.1%} to {chg.max():+.1%} over "
+        f"{min(YEARS)}–{max(YEARS)}, energy above peers stays within {exc.min():,.0f}–{exc.max():,.0f} GJ a year, and "
+        + ("the top 10 facilities are the same. " if sens["same top 10 as fitted"].min() == 10 else
+           f"at least {int(sens['same top 10 as fitted'].min())} of the top 10 facilities stay the same. ")
+        + "Every facility "
+        "is restated with the same yearly factor, so the peer ranking barely moves. The southwestern Ontario "
+        "comparison uses reported energy in the same years and does not depend on the slope at all.",
+        "",
+    ]
 
     out = [
         "# Facility energy benchmarking",
@@ -124,12 +209,13 @@ def build_report(energy: pd.DataFrame, daily_weather: pd.DataFrame,
         "",
         f"- **Weather.** Each year's gas is restated at the {NORMAL_YEARS.start}–{NORMAL_YEARS.stop - 1} normal of "
         f"{norm['hdd']:,.0f} heating degree days, and electricity at {norm['cdd']:,.0f} cooling degree days. "
-        f"Within facilities, gas rises {gas.value:.2f}% for each 1% more heating degree days (± {gas.se:.2f}, "
-        f"{gas.n} building-years) and electricity {elec.value:.2f}% for each 1% more cooling degree days "
-        f"(± {elec.se:.2f}). {', '.join(map(str, EXCLUDE_FROM_FIT))} is left out of the fit and the benchmarks "
-        "because COVID closures were still lowering use.",
-        "- **Weather is yearly.** Degree days are the same for every facility in a year, so these sensitivities "
-        "come from a few years and any city-wide change in those years. Monthly meter data would pin them down.",
+        f"Within facilities, gas rises {gas.value:.2f}% for each 1% more heating degree days and electricity "
+        f"{elec.value:.2f}% for each 1% more cooling degree days. {', '.join(map(str, EXCLUDE_FROM_FIT))} is left "
+        "out of the fit and the benchmarks because COVID closures were still lowering use.",
+        f"- **That slope is uncertain.** Every facility shares one weather record, so the {gas.n} building-years "
+        f"carry only {gas.years} distinct degree-day values. Any city-wide change in those years looks like weather, "
+        f"and the conventional error (± {gas.se:.2f}) is not meaningful. See *How sure is the weather adjustment?* "
+        "below: the conclusions here barely depend on it.",
         f"- **Peers.** Each facility's normalized energy per m², averaged over {first}–{last}, is compared with the "
         "median of its peer group. Groups with fewer than four facilities, and water and wastewater sites (whose "
         "energy follows flow, not floor area), are not ranked.",
@@ -161,6 +247,7 @@ def build_report(energy: pd.DataFrame, daily_weather: pd.DataFrame,
                      ("excess_gj", "GJ/yr above peers", ",.0f"), ("trend_per_year", "trend per year", "+.1%")]),
         "",
         *ontario_lines,
+        *weather_lines,
         "## Rising fastest (weather-normalized)",
         "",
         f"Change per year over {first}–{last}, buildings with at least three years.",
@@ -194,12 +281,13 @@ def build_report(energy: pd.DataFrame, daily_weather: pd.DataFrame,
     ]
     cols = ["facility", "group", "floor_area_m2", "site_norm_gj", "eui", "peer_median_eui", "ratio_to_peers", "excess_gj",
             "trend_per_year", "ranked", "check_data"]
-    return "\n".join(out), {"energy_benchmark": s[cols], "energy_by_year": by_year, **ontario_tables}
+    return "\n".join(out), {"energy_benchmark": s[cols], "energy_by_year": by_year, **ontario_tables, **check_tables}
 
 
 def write_report(path: Path = Path("reports/facility-energy.md")) -> Path:
     text, tables = build_report(store.load("facility_energy"), store.load("weather_daily"),
-                                store.load("ontario_municipal_energy"))
+                                store.load("ontario_municipal_energy"), store.load("ontario_places"),
+                                store.load("ontario_climate_monthly"))
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8")
     save_tables(tables, path.parent / "data")
