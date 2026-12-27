@@ -63,3 +63,34 @@ def fetch_daily(session: requests.Session | None = None) -> pd.DataFrame:
 
 def fetch_hourly(session: requests.Session | None = None) -> pd.DataFrame:
     return fetch_collection("climate-hourly", HOURLY_STATION, session)
+
+
+MONTHLY_FIELDS = ("CLIMATE_IDENTIFIER,STATION_NAME,LATITUDE,LONGITUDE,LOCAL_YEAR,LOCAL_MONTH,"
+                  "HEATING_DEGREE_DAYS,COOLING_DEGREE_DAYS,DAYS_WITH_VALID_MEAN_TEMP")
+
+
+def fetch_monthly_ontario(session: requests.Session | None = None, first_year: int = 2020,
+                          last_year: int | None = None, page: int = 2000) -> pd.DataFrame:
+    """Monthly degree days at every Ontario station, for comparing weather between cities."""
+    import datetime as dt
+
+    session = session or make_session()
+    url = f"{API}/climate-monthly/items"
+    last_year = last_year or dt.date.today().year
+    rows: list[dict] = []
+    for year in range(first_year, last_year + 1):
+        base = {"f": "json", "PROVINCE_CODE": "ON", "LOCAL_YEAR": year, "properties": MONTHLY_FIELDS}
+        total = get_json(session, url, {**base, "resulttype": "hits"})["numberMatched"]
+        got: list[dict] = []
+        while len(got) < total:
+            feats = get_json(session, url, {**base, "limit": page, "offset": len(got)}).get("features", [])
+            if not feats:
+                break
+            got += [f["properties"] for f in feats]
+        if len(got) != total:
+            raise RuntimeError(f"climate-monthly {year}: expected {total} rows, got {len(got)}")
+        rows += got
+    df = pd.DataFrame(rows)
+    for c in ("LATITUDE", "LONGITUDE", "HEATING_DEGREE_DAYS", "COOLING_DEGREE_DAYS", "DAYS_WITH_VALID_MEAN_TEMP"):
+        df[c] = pd.to_numeric(df[c], errors="coerce")
+    return df

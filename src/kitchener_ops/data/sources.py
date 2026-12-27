@@ -7,7 +7,7 @@ from functools import partial
 
 import pandas as pd
 
-from . import energy, phone, weather
+from . import energy, phone, places, weather
 from .arcgis import fetch_layer
 
 KITCHENER_ARCGIS = "https://services1.arcgis.com/qAo1OsXi67t7XgmS/arcgis/rest/services"
@@ -21,6 +21,11 @@ ONTARIO_LICENCE = {
     "name": "Open Government Licence - Ontario",
     "url": "https://www.ontario.ca/page/open-government-licence-ontario",
     "attribution": "Contains information licensed under the Open Government Licence - Ontario",
+}
+CANADA_LICENCE = {
+    "name": "Open Government Licence - Canada",
+    "url": "https://open.canada.ca/en/open-government-licence-canada",
+    "attribution": "Contains information licensed under the Open Government Licence - Canada",
 }
 ECCC_LICENCE = {
     "name": "Environment and Climate Change Canada Data Licence Agreement",
@@ -76,6 +81,11 @@ SOURCES: dict[str, Source] = {s.name: s for s in [
     Source("ontario_municipal_energy", "Energy use and GHG emissions for the Broader Public Sector, all municipalities",
            "Government of Ontario", f"https://data.ontario.ca/dataset/{energy.DATASET_ID}", ONTARIO_LICENCE,
            energy.fetch_ontario_municipal, "peer benchmarks for facility energy"),
+    Source("ontario_places", "Canadian Geographical Names Database (Ontario city names in the energy file)",
+           "Natural Resources Canada", places.API, CANADA_LICENCE, places.fetch, "weather for each city's facilities"),
+    Source("ontario_climate_monthly", "Monthly climate summaries, every Ontario station (2020 onward)",
+           "Environment and Climate Change Canada", "https://api.weather.gc.ca/collections/climate-monthly",
+           ECCC_LICENCE, weather.fetch_monthly_ontario, "testing the weather adjustment across cities"),
     Source("facility_energy_2011_2020", "Energy use and GHG emissions for the Broader Public Sector (normalized 2011-2020)",
            "Government of Ontario", f"https://data.ontario.ca/dataset/{energy.DATASET_ID}", ONTARIO_LICENCE,
            energy.fetch_normalized, "facility energy trends"),
