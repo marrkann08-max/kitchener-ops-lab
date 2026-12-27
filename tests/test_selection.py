@@ -18,7 +18,7 @@ def test_section_says_when_validation_agrees():
 
 def test_section_reports_the_cost_when_validation_disagrees():
     text = "\n".join(S.section(table(used_val=0.40)))
-    assert "in 0 of 2 runs" in text and "+1.0 to +1.0 points" in text and "less than 1.1 points" in text
+    assert "in 0 of 2 runs" in text and "+1.0 to +1.0 points" in text and "at most 1.0 points" in text
 
 
 def test_backtest_accepts_other_lags():

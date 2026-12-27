@@ -41,7 +41,7 @@ class DemandModel:
     max_iter: int = 300
     learning_rate: float = 0.05
     # Shallow, regularised trees. These were tuned on the test years; demand/selection.py checks the choice
-    # against validation years that end before testing (it moves test error by under a point).
+    # against validation years that end before testing (it moves test error by at most 0.7 points).
     min_samples_leaf: int = 40
     max_depth: int | None = 4
     l2_regularization: float = 1.0
