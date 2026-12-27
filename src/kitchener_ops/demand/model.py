@@ -71,12 +71,12 @@ class DemandModel:
         return out
 
 
-def feature_columns(weather: bool) -> list[str]:
-    return F.CALENDAR + LAGS + (F.WEATHER if weather else [])
+def feature_columns(weather: bool, lags: list[str] | None = None) -> list[str]:
+    return F.CALENDAR + (LAGS if lags is None else list(lags)) + (F.WEATHER if weather else [])
 
 
 def backtest(y: pd.Series, start: str | pd.Timestamp, horizon: int = 7, daily_weather: pd.DataFrame | None = None,
-             end: str | pd.Timestamp | None = None, **model_kw) -> pd.DataFrame:
+             end: str | pd.Timestamp | None = None, lags: list[str] | None = None, **model_kw) -> pd.DataFrame:
     """Refit every Monday on all earlier days, then forecast the next seven days.
 
     Each forecast for day ``d`` uses features that are at least ``horizon`` days old, so the
@@ -86,7 +86,7 @@ def backtest(y: pd.Series, start: str | pd.Timestamp, horizon: int = 7, daily_we
     """
     y = y.astype(float)
     X = F.build(y, daily_weather, horizon)
-    cols = feature_columns(daily_weather is not None)
+    cols = feature_columns(daily_weather is not None, lags)
     start = pd.Timestamp(start)
     end = pd.Timestamp(end) if end is not None else y.index[-1]
     first_monday = start + pd.Timedelta(days=(7 - start.day_of_week) % 7)
