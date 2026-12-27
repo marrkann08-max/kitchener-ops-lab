@@ -26,6 +26,7 @@ from .model import (
     snapshots,
 )
 from .network import main_breaks, pipes, street_names
+from .survivorship import ghost_pipes, with_ghosts
 
 TEST_CUTOFFS = (2012, 2015, 2018, 2021, 2024)
 DETAILED = 2  # full tables for the latest windows; the rest are summarised
@@ -130,6 +131,42 @@ def context_section(abl: pd.DataFrame) -> list[str]:
     ]
 
 
+def survivorship_section(sv: pd.DataFrame, n_ghosts: int) -> list[str]:
+    """Words for the survivors-only inventory check, from its numbers."""
+    width = (sv["high"] - sv["low"]) * 100
+    first, last = sv.index[0], sv.index[-1]
+    change = (sv["trained with ghost pipes"] - sv["capture"]) * 100
+    show = sv.assign(**{"capture range": [f"{lo:.0%}–{hi:.0%}" for lo, hi in zip(sv["low"], sv["high"])]})
+    show = show[["breaks on today's pipes", "breaks not on today's pipes", "capture", "capture range",
+                 "trained with ghost pipes"]]
+    mixed = change.min() < 0 < change.max()
+    return [
+        "### Pipes that are no longer in the inventory",
+        "",
+        "The open inventory lists only mains in service today. Its schema has an ABANDONED status, but no abandoned "
+        "mains are published. A main that broke often and was replaced is missing from every past snapshot, so the "
+        "older test windows lose breaks, and training sees a safer network than existed. Two checks:",
+        "",
+        "- **Bounds.** Breaks that cannot be matched to a pipe in today's inventory could not be scored. Counting "
+        "every one as missed gives the low end of the capture range; counting every one as caught gives the high end.",
+        f"- **Ghost pipes.** Break records keep the asset ID, and often the material, size and install year, of "
+        f"{n_ghosts} mains that are gone now. They were rebuilt (length set to the median for their material) and "
+        "added to training only, kept in service until the end of the year of their last break. The real removal "
+        "date is later, so this still under-counts them.",
+        "",
+        _table(show.rename(columns=str), pct=["capture", "trained with ghost pipes"]),
+        "",
+        f"The range is {width[first]:.0f} points wide for {first} and {width[last]:.0f} for {last}: recent windows are "
+        "barely affected, because few of today's missing mains were removed recently, while numbers for the oldest "
+        "windows carry real doubt. "
+        + (f"Adding ghost pipes to training moves capture by {change.min():+.1f} to {change.max():+.1f} points, in both "
+           "directions, so the survivors-only training set is not what limits the model. " if mixed else
+           f"Adding ghost pipes to training moves capture by {change.min():+.1f} to {change.max():+.1f} points. ")
+        + "Publishing abandoned mains with their removal dates would remove this doubt.",
+        "",
+    ]
+
+
 def build_report(mains: pd.DataFrame, raw_breaks: pd.DataFrame, log: Callable[[str], None] = print,
                  layers: dict[str, pd.DataFrame] | None = None) -> tuple[str, dict[str, pd.DataFrame]]:
     P = pipes(mains)
@@ -223,6 +260,11 @@ def build_report(mains: pd.DataFrame, raw_breaks: pd.DataFrame, log: Callable[[s
         abl = ablation(P, B, layers["water_service_pipes"], layers["water_hydrants"], layers["roads"], TEST_CUTOFFS)
         out += context_section(abl)
         tables_extra["risk_context_ablation"] = abl
+    if len(ghost_pipes(raw_breaks, P)):
+        log("survivorship check")
+        sv = with_ghosts(P, raw_breaks, TEST_CUTOFFS)
+        out += survivorship_section(sv, len(ghost_pipes(raw_breaks, P)))
+        tables_extra["risk_survivorship"] = sv
     for t, test in list(folds.items())[-DETAILED:]:
         end = min(pd.Timestamp(f"{t + WINDOW_YEARS}-01-01"), data_end + pd.Timedelta(days=1))
         table = score_table(test)
