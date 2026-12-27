@@ -17,6 +17,20 @@ Which pipes are most likely to break in the next 3 years, ranked so a fixed rene
 
 Pipes are ranked by expected breaks per km. *Top 10% km* is the share of the window's breaks on the riskiest 10% of network length. Random ranking would score about 10%.
 
+### Every test window
+
+Share of breaks on the riskiest 10% of network length. The last column is the model's lead over ranking by past breaks, with a 90% paired bootstrap range (the same resampled pipes for both rankings).
+
+| | breaks | Gradient boosting | Past breaks on the pipe | Pipe age | City condition score (today) | model − past breaks |
+|---|---:|---:|---:|---:|---:|---:|
+| 2012–2014 | 231 | 50.2% | 44.2% | 30.3% | 79.2% | +6.1% (+0.4% to +12.6%) |
+| 2015–2017 | 217 | 50.2% | 44.2% | 27.6% | 73.7% | +6.0% (+1.5% to +12.8%) |
+| 2018–2020 | 213 | 46.5% | 39.0% | 29.6% | 74.2% | +7.5% (+3.5% to +12.4%) |
+| 2021–2023 | 208 | 51.0% | 48.6% | 29.3% | 76.4% | +2.4% (-4.1% to +8.8%) |
+| 2024–2026 | 215 | 51.6% | 45.6% | 24.2% | 53.5% | +6.0% (+1.0% to +11.0%) |
+
+The model beats ranking by past breaks in 5 of 5 windows. The City's condition score catches 74%–79% in the older windows but 53% in the latest one. That is the pattern of a score built after the breaks it is being tested on: it has absorbed older breaks and had less time to absorb recent ones.
+
 ### Pipes in service on 2021-01-01, breaks to 2023-12-31
 
 15,220 pipes, 208 breaks on them in the window.

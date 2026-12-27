@@ -1,91 +1,91 @@
-pm_property_id,facility,group,floor_area_m2,eui,peer_median_eui,ratio_to_peers,excess_gj,trend_per_year,ranked,check_data
-5091413,Kof - Kitchener Operations Facility,Works yards and repair,28874,0.789205,,,,-0.0617238,False,False
-5219282,Activa Sportsplex,Arenas and rinks,10283,1.32289,1.12742,1.17338,2010,0.00984886,True,False
-5219283,Breithaupt Centre Pool,Fitness,4060,1.82248,,,,-0.0275775,False,False
-5219284,Bridgeport Community Centre,Community centres and halls,545,0.506736,0.76024,0.666548,0,0.131538,True,False
-5219285,Bridgeport Child Care Centre,Community centres and halls,532,0.811457,0.76024,1.06737,27.2475,-0.0130017,True,False
-5219286,Budd Park Sports Facility,Arenas and rinks,2295,0.901903,1.12742,0.799972,0,-0.015327,True,False
-5219287,44-50 Gaukel Street Commercial,Offices,3603,0.75741,0.977703,0.774683,0,0.0130857,True,False
-5219288,Centreville Chicopee Community Centre,Community centres and halls,747,0.857818,0.76024,1.12835,72.8906,0.000568273,True,False
-5219289,Chandler Mowat Community Centre,Community centres and halls,887,0.768339,0.76024,1.01065,7.1837,0.0373222,True,False
-5219290,Charles And Benton Parking Garage,Parking garages,1043,1.25455,,,,0.0164105,False,False
-5219291,Kitchener City Hall,Offices,20130,1.19704,0.977703,1.22434,4415.24,0.0120637,True,False
-5219293,Civic District Parking Garage,Parking garages,1052,0.679815,,,,0.0127638,False,False
-5219294,Country Hills Community Centre,Community centres and halls,1437,0.76024,0.76024,1,0,-0.0113422,True,False
-5219295,Don Mclaren Arena,Arenas and rinks,2592,1.00944,1.12742,0.895353,0,0.0258439,True,False
-5219296,Doon Pioneer Park Community Centre And Library,Community centres and halls,2039,0.50324,0.76024,0.66195,0,0.00925403,True,False
-5219297,Kitchener Market,Other,7123,1.21526,,,,0.0737808,False,False
-5219299,Fire Station 2,Fire stations,648,1.60501,1.42485,1.12644,116.746,-0.0234689,True,False
-5219300,Fire Station 3 And Ambulance Station,Fire stations,746,1.42485,1.42485,1,0,0.00996056,True,False
-5219301,Fire Station 4,Fire stations,648,1.24421,1.42485,0.87322,0,0.0587881,True,False
-5219302,Fire Station #5 & Forest Heights Community Centre,Fire stations,1965,1.15565,1.42485,0.81107,0,-0.00438892,True,False
-5219303,Fire Station 6,Fire stations,646,1.26465,1.42485,0.887571,0,0.0446541,True,False
-5219304,Fire Station 7,Fire stations,648,1.52038,1.42485,1.06705,61.906,0.00162291,True,False
-5219305,Fire Station 1,Fire stations,3084.4,1.4527,1.42485,1.01955,85.9045,-0.0239801,True,False
-5219307,Forest Heights Pool And Library,Pools,2686,3.34704,1.91793,1.74513,3838.6,-0.0786427,True,False
-5219308,Grand River Arena,Arenas and rinks,2688,1.16664,1.12742,1.03479,105.437,0.0295786,True,False
-5219309,Kingsdale Community Centre,Community centres and halls,1536,0.778287,0.76024,1.02374,27.7203,0.0011895,True,False
-5219310,The Aud,Arenas and rinks,28588,0.98518,1.12742,0.873838,0,0.0149682,True,False
-5219312,Lions Arena,Arenas and rinks,2954,1.12742,1.12742,1,0,0.0740309,True,False
-5219313,Grand River Recreation Complex,Pools,2271,2.96,1.91793,1.54333,2366.54,0.00459411,True,False
-5219314,Mill Courtland Community Centre,Community centres and halls,929,1.00624,0.76024,1.32358,228.532,0.00864963,True,False
-5219315,Duke And Ontario Street Parking Garage,Parking garages,571,2.76538,,,,0.0231805,False,False
-5219316,Queensmount Sports Building,Fitness,2568,0.689363,,,,0.0350779,False,False
-5219317,The Registry Theatre,"Culture (arts, museums, libraries)",823,0.681989,0.670356,1.01735,9.57407,-0.0389289,True,False
-5219318,Rockway Centre,Community centres and halls,1537,0.628959,0.76024,0.827316,0,0.0898259,True,False
-5219319,Sportsworld Arena,Arenas and rinks,7417,1.5077,1.12742,1.3373,2820.55,-0.0425843,True,False
-5219320,Stanley Park Community Centre,Community centres and halls,1785,0.64089,0.76024,0.84301,0,0.0241597,True,False
-5219321,Victoria Hills Community Centre,Community centres and halls,1521,0.933419,0.76024,1.2278,263.405,-0.00330354,True,False
-5219322,The Boathouse,Other,287,2.72595,,,,1.51707,False,False
-5219326,Williamsburg Community Centre (Fischer Hallman Location),Community centres and halls,274,0.605988,0.76024,0.7971,0,-0.0300546,True,False
-26582966,91 Moore Ave,Offices,1297,0.496647,0.977703,0.507973,0,-0.00740793,True,False
-26634938,79 Joseph Street Commercial,Offices,283,0.783806,0.977703,0.801682,0,-0.0407417,True,False
-26634939,Centre In The Square,"Culture (arts, museums, libraries)",13239,0.914432,0.670356,1.3641,3231.33,-0.00938566,True,False
-26634940,Conrad Centre For The Performing Arts,"Culture (arts, museums, libraries)",2230,0.602795,0.670356,0.899217,0,-0.0159403,True,False
-26634941,Doon Valley Golf Club House,Community centres and halls,1085,1.58919,0.76024,2.09038,899.414,-0.0150214,True,False
-26634942,2 King St W,Offices,994,1.1716,0.977703,1.19832,192.733,0.0710345,True,False
-26634943,Harry Class Pool,Pools,388,0.786578,1.91793,0.410118,0,0.0489205,True,False
-26634944,Harry Class Pool Pumphouse,Water and wastewater,229,8.45731,,,,0.110283,False,False
-26634945,Idlewood Pool,Pools,219,1.79839,1.91793,0.937672,0,-0.0865877,True,False
-26634946,Kitchener Public Library,"Culture (arts, museums, libraries)",10277,0.658723,0.670356,0.982646,0,-0.00762203,True,False
-26634947,Kiwanis Park Pool Pump House & Change Rooms,Water and wastewater,352,1.30595,,,,0.0381476,False,False
-26634949,Rockway Golf Club House,Community centres and halls,1405,1.11524,0.76024,1.46695,498.77,-0.00617938,True,False
-26634950,Themuseum,"Culture (arts, museums, libraries)",5340,0.497247,0.670356,0.741766,0,0.0337062,True,False
-26634951,Wilson Pool,Pools,189,2.03747,1.91793,1.06233,22.5931,-0.0655413,True,False
-26634952,Woodland Cemetery Office,Offices,91,3.31575,0.977703,3.39137,212.762,0.0649506,True,True
-26638568,Pumping Station 03 Stoke,Water and wastewater,52,2.6289,,,,0.0120431,False,False
-26638569,Pumping Station 04 Patricia,Water and wastewater,1,10.9025,,,,0.00498546,False,False
-26638570,Pumping Station 05 Moore,Water and wastewater,1,35.6628,,,,0.152944,False,False
-26638572,Pumping Station 06 Oxford,Water and wastewater,32,4.4439,,,,0.0275743,False,False
-26638574,Pumping Station 08 Falconridge,Water and wastewater,108,2.33339,,,,0.00705099,False,False
-26638575,Pumping Station 09 Victoria North,Water and wastewater,237,3.42631,,,,-0.0344578,False,False
-26638576,Pumping Station 10 Carson,Water and wastewater,15,16.1199,,,,0.0598075,False,False
-26638577,Pumping Station 11 Manchester,Water and wastewater,68,3.82357,,,,-0.133975,False,False
-26638579,Pumping Station 12 Otterbein,Water and wastewater,99,4.80115,,,,0.0332815,False,False
-26638580,Pumping Station 13 Springmount,Water and wastewater,72,5.50776,,,,0.0328982,False,False
-26638582,Pumping Station 14 Bancroft,Water and wastewater,50,1.28407,,,,0.00123345,False,False
-26638583,Pumping Station 15 Apple Tree,Water and wastewater,39,4.23287,,,,-0.138173,False,False
-26638584,Pumping Station 16 Woolner Trail,Water and wastewater,297,3.24673,,,,0.00352461,False,False
-26638585,Pumping Station 17 Chandos,Water and wastewater,57,1.65039,,,,0.00762572,False,False
-26638587,Pumping Station 18 King,Water and wastewater,760,1.50184,,,,0.0184758,False,False
-26638588,Pumping Station 19 River Birch,Water and wastewater,100,0.862624,,,,-0.0452669,False,False
-26638590,Pumping Station 20 Pioneer Tower,Water and wastewater,71,2.24992,,,,0.00992735,False,False
-26638591,Pumping Station 21 Old Mill,Water and wastewater,51,2.01403,,,,,False,False
-26638592,Pumping Station 22 Homer Watson,Water and wastewater,93,5.35658,,,,0.0177275,False,False
-26638593,Pumping Station 23 Conestoga College,Water and wastewater,25,2.72748,,,,-0.00990278,False,False
-26638594,Pumping Station 24 New Dundee,Water and wastewater,134,2.74291,,,,-0.0622779,False,False
-26639092,Victoria Park Pavilion,Community centres and halls,1202,0.530381,0.76024,0.69765,0,0.0111351,True,False
-27912461,Pumping Station 01 Bleams,Water and wastewater,54,0.0559361,,,,,False,False
-27912494,Victoria Park Machine Shop,Works yards and repair,352,0.44409,,,,0.0832422,False,False
-29005478,Cameron Heights Pool,Pools,1291,1.43686,1.91793,0.749174,0,0.00395671,True,False
-29005549,Downtown Community Centre,Community centres and halls,3389,0.554473,0.76024,0.729339,0,-0.0830762,True,False
-29005556,Gymnastics/Judo Centre,Fitness,2594,0.598927,,,,-0.0149656,False,False
-29005607,Homer Watson House And Gallery,"Culture (arts, museums, libraries)",661,0.750937,0.670356,1.12021,53.2643,-0.0789209,True,False
-29005611,Huron Natural Area Comfort Station,Other,150,0.50815,,,,0.078215,False,False
-29005614,Victoria Park Comfort Station Jubilee,Other,98,1.47129,,,,-0.0370819,False,False
-29732123,Pumping Station 02 Nathalie,Water and wastewater,119,2.1544,,,,0.168929,False,False
-31477875,Williamsburg Cemetery: Office & Maint. And Dedication Centre & Crematorium,Community centres and halls,603,1.27563,0.76024,1.67792,310.777,-0.033063,True,False
-32753742,Pumping Station 21 Old Mill 2,Water and wastewater,100,3.50681,,,,0.256695,False,False
-49797692,Huron Community Centre,Community centres and halls,1340,0.507281,0.76024,0.667265,0,,True,False
-87502524,Southwest Community Branch - Kpl,"Culture (arts, museums, libraries)",1300.6,,0.670356,,,,False,False
-87665825,Williamsburg Community Centre,Community centres and halls,1579.4,0.245536,0.76024,0.322972,0,,True,True
+pm_property_id,facility,group,floor_area_m2,site_norm_gj,eui,peer_median_eui,ratio_to_peers,excess_gj,trend_per_year,ranked,check_data
+5091413,Kof - Kitchener Operations Facility,Works yards and repair,28874,22787.5,0.789205,,,,-0.0617238,False,False
+5219282,Activa Sportsplex,Arenas and rinks,10283,13603.2,1.32289,1.12742,1.17338,2010,0.00984886,True,False
+5219283,Breithaupt Centre Pool,Fitness,4060,7399.25,1.82248,,,,-0.0275775,False,False
+5219284,Bridgeport Community Centre,Community centres and halls,545,276.171,0.506736,0.76024,0.666548,0,0.131538,True,False
+5219285,Bridgeport Child Care Centre,Community centres and halls,532,431.695,0.811457,0.76024,1.06737,27.2475,-0.0130017,True,False
+5219286,Budd Park Sports Facility,Arenas and rinks,2295,2069.87,0.901903,1.12742,0.799972,0,-0.015327,True,False
+5219287,44-50 Gaukel Street Commercial,Offices,3603,2728.95,0.75741,0.977703,0.774683,0,0.0130857,True,False
+5219288,Centreville Chicopee Community Centre,Community centres and halls,747,640.79,0.857818,0.76024,1.12835,72.8906,0.000568273,True,False
+5219289,Chandler Mowat Community Centre,Community centres and halls,887,681.517,0.768339,0.76024,1.01065,7.1837,0.0373222,True,False
+5219290,Charles And Benton Parking Garage,Parking garages,1043,1308.49,1.25455,,,,0.0164105,False,False
+5219291,Kitchener City Hall,Offices,20130,24096.4,1.19704,0.977703,1.22434,4415.24,0.0120637,True,False
+5219293,Civic District Parking Garage,Parking garages,1052,715.166,0.679815,,,,0.0127638,False,False
+5219294,Country Hills Community Centre,Community centres and halls,1437,1092.46,0.76024,0.76024,1,0,-0.0113422,True,False
+5219295,Don Mclaren Arena,Arenas and rinks,2592,2616.46,1.00944,1.12742,0.895353,0,0.0258439,True,False
+5219296,Doon Pioneer Park Community Centre And Library,Community centres and halls,2039,1026.11,0.50324,0.76024,0.66195,0,0.00925403,True,False
+5219297,Kitchener Market,Other,7123,8656.3,1.21526,,,,0.0737808,False,False
+5219299,Fire Station 2,Fire stations,648,1040.05,1.60501,1.42485,1.12644,116.746,-0.0234689,True,False
+5219300,Fire Station 3 And Ambulance Station,Fire stations,746,1062.94,1.42485,1.42485,1,0,0.00996056,True,False
+5219301,Fire Station 4,Fire stations,648,806.245,1.24421,1.42485,0.87322,0,0.0587881,True,False
+5219302,Fire Station #5 & Forest Heights Community Centre,Fire stations,1965,2270.85,1.15565,1.42485,0.81107,0,-0.00438892,True,False
+5219303,Fire Station 6,Fire stations,646,816.965,1.26465,1.42485,0.887571,0,0.0446541,True,False
+5219304,Fire Station 7,Fire stations,648,985.207,1.52038,1.42485,1.06705,61.906,0.00162291,True,False
+5219305,Fire Station 1,Fire stations,3084.4,4480.7,1.4527,1.42485,1.01955,85.9045,-0.0239801,True,False
+5219307,Forest Heights Pool And Library,Pools,2686,8990.16,3.34704,1.91793,1.74513,3838.6,-0.0786427,True,False
+5219308,Grand River Arena,Arenas and rinks,2688,3135.94,1.16664,1.12742,1.03479,105.437,0.0295786,True,False
+5219309,Kingsdale Community Centre,Community centres and halls,1536,1195.45,0.778287,0.76024,1.02374,27.7203,0.0011895,True,False
+5219310,The Aud,Arenas and rinks,28588,28164.3,0.98518,1.12742,0.873838,0,0.0149682,True,False
+5219312,Lions Arena,Arenas and rinks,2954,3330.39,1.12742,1.12742,1,0,0.0740309,True,False
+5219313,Grand River Recreation Complex,Pools,2271,6722.16,2.96,1.91793,1.54333,2366.54,0.00459411,True,False
+5219314,Mill Courtland Community Centre,Community centres and halls,929,934.795,1.00624,0.76024,1.32358,228.532,0.00864963,True,False
+5219315,Duke And Ontario Street Parking Garage,Parking garages,571,1579.03,2.76538,,,,0.0231805,False,False
+5219316,Queensmount Sports Building,Fitness,2568,1770.28,0.689363,,,,0.0350779,False,False
+5219317,The Registry Theatre,"Culture (arts, museums, libraries)",823,561.277,0.681989,0.670356,1.01735,9.57407,-0.0389289,True,False
+5219318,Rockway Centre,Community centres and halls,1537,966.71,0.628959,0.76024,0.827316,0,0.0898259,True,False
+5219319,Sportsworld Arena,Arenas and rinks,7417,11182.6,1.5077,1.12742,1.3373,2820.55,-0.0425843,True,False
+5219320,Stanley Park Community Centre,Community centres and halls,1785,1143.99,0.64089,0.76024,0.84301,0,0.0241597,True,False
+5219321,Victoria Hills Community Centre,Community centres and halls,1521,1419.73,0.933419,0.76024,1.2278,263.405,-0.00330354,True,False
+5219322,The Boathouse,Other,287,782.348,2.72595,,,,1.51707,False,False
+5219326,Williamsburg Community Centre (Fischer Hallman Location),Community centres and halls,274,166.041,0.605988,0.76024,0.7971,0,-0.0300546,True,False
+26582966,91 Moore Ave,Offices,1297,644.151,0.496647,0.977703,0.507973,0,-0.00740793,True,False
+26634938,79 Joseph Street Commercial,Offices,283,221.817,0.783806,0.977703,0.801682,0,-0.0407417,True,False
+26634939,Centre In The Square,"Culture (arts, museums, libraries)",13239,12106.2,0.914432,0.670356,1.3641,3231.33,-0.00938566,True,False
+26634940,Conrad Centre For The Performing Arts,"Culture (arts, museums, libraries)",2230,1344.23,0.602795,0.670356,0.899217,0,-0.0159403,True,False
+26634941,Doon Valley Golf Club House,Community centres and halls,1085,1724.27,1.58919,0.76024,2.09038,899.414,-0.0150214,True,False
+26634942,2 King St W,Offices,994,1164.57,1.1716,0.977703,1.19832,192.733,0.0710345,True,False
+26634943,Harry Class Pool,Pools,388,305.192,0.786578,1.91793,0.410118,0,0.0489205,True,False
+26634944,Harry Class Pool Pumphouse,Water and wastewater,229,1936.72,8.45731,,,,0.110283,False,False
+26634945,Idlewood Pool,Pools,219,393.847,1.79839,1.91793,0.937672,0,-0.0865877,True,False
+26634946,Kitchener Public Library,"Culture (arts, museums, libraries)",10277,6769.69,0.658723,0.670356,0.982646,0,-0.00762203,True,False
+26634947,Kiwanis Park Pool Pump House & Change Rooms,Water and wastewater,352,459.696,1.30595,,,,0.0381476,False,False
+26634949,Rockway Golf Club House,Community centres and halls,1405,1566.91,1.11524,0.76024,1.46695,498.77,-0.00617938,True,False
+26634950,Themuseum,"Culture (arts, museums, libraries)",5340,2655.3,0.497247,0.670356,0.741766,0,0.0337062,True,False
+26634951,Wilson Pool,Pools,189,385.082,2.03747,1.91793,1.06233,22.5931,-0.0655413,True,False
+26634952,Woodland Cemetery Office,Offices,91,301.733,3.31575,0.977703,3.39137,212.762,0.0649506,True,True
+26638568,Pumping Station 03 Stoke,Water and wastewater,52,136.703,2.6289,,,,0.0120431,False,False
+26638569,Pumping Station 04 Patricia,Water and wastewater,1,10.9025,10.9025,,,,0.00498546,False,False
+26638570,Pumping Station 05 Moore,Water and wastewater,1,35.6628,35.6628,,,,0.152944,False,False
+26638572,Pumping Station 06 Oxford,Water and wastewater,32,142.205,4.4439,,,,0.0275743,False,False
+26638574,Pumping Station 08 Falconridge,Water and wastewater,108,252.006,2.33339,,,,0.00705099,False,False
+26638575,Pumping Station 09 Victoria North,Water and wastewater,237,812.036,3.42631,,,,-0.0344578,False,False
+26638576,Pumping Station 10 Carson,Water and wastewater,15,241.798,16.1199,,,,0.0598075,False,False
+26638577,Pumping Station 11 Manchester,Water and wastewater,68,260.002,3.82357,,,,-0.133975,False,False
+26638579,Pumping Station 12 Otterbein,Water and wastewater,99,475.314,4.80115,,,,0.0332815,False,False
+26638580,Pumping Station 13 Springmount,Water and wastewater,72,396.559,5.50776,,,,0.0328982,False,False
+26638582,Pumping Station 14 Bancroft,Water and wastewater,50,64.2034,1.28407,,,,0.00123345,False,False
+26638583,Pumping Station 15 Apple Tree,Water and wastewater,39,165.082,4.23287,,,,-0.138173,False,False
+26638584,Pumping Station 16 Woolner Trail,Water and wastewater,297,964.28,3.24673,,,,0.00352461,False,False
+26638585,Pumping Station 17 Chandos,Water and wastewater,57,94.0724,1.65039,,,,0.00762572,False,False
+26638587,Pumping Station 18 King,Water and wastewater,760,1141.4,1.50184,,,,0.0184758,False,False
+26638588,Pumping Station 19 River Birch,Water and wastewater,100,86.2624,0.862624,,,,-0.0452669,False,False
+26638590,Pumping Station 20 Pioneer Tower,Water and wastewater,71,159.744,2.24992,,,,0.00992735,False,False
+26638591,Pumping Station 21 Old Mill,Water and wastewater,51,102.715,2.01403,,,,,False,False
+26638592,Pumping Station 22 Homer Watson,Water and wastewater,93,498.162,5.35658,,,,0.0177275,False,False
+26638593,Pumping Station 23 Conestoga College,Water and wastewater,25,68.1871,2.72748,,,,-0.00990278,False,False
+26638594,Pumping Station 24 New Dundee,Water and wastewater,134,367.55,2.74291,,,,-0.0622779,False,False
+26639092,Victoria Park Pavilion,Community centres and halls,1202,637.518,0.530381,0.76024,0.69765,0,0.0111351,True,False
+27912461,Pumping Station 01 Bleams,Water and wastewater,54,3.02055,0.0559361,,,,,False,False
+27912494,Victoria Park Machine Shop,Works yards and repair,352,156.32,0.44409,,,,0.0832422,False,False
+29005478,Cameron Heights Pool,Pools,1291,1854.99,1.43686,1.91793,0.749174,0,0.00395671,True,False
+29005549,Downtown Community Centre,Community centres and halls,3389,1879.11,0.554473,0.76024,0.729339,0,-0.0830762,True,False
+29005556,Gymnastics/Judo Centre,Fitness,2594,1553.62,0.598927,,,,-0.0149656,False,False
+29005607,Homer Watson House And Gallery,"Culture (arts, museums, libraries)",661,496.369,0.750937,0.670356,1.12021,53.2643,-0.0789209,True,False
+29005611,Huron Natural Area Comfort Station,Other,150,76.2224,0.50815,,,,0.078215,False,False
+29005614,Victoria Park Comfort Station Jubilee,Other,98,144.186,1.47129,,,,-0.0370819,False,False
+29732123,Pumping Station 02 Nathalie,Water and wastewater,119,256.374,2.1544,,,,0.168929,False,False
+31477875,Williamsburg Cemetery: Office & Maint. And Dedication Centre & Crematorium,Community centres and halls,603,769.202,1.27563,0.76024,1.67792,310.777,-0.033063,True,False
+32753742,Pumping Station 21 Old Mill 2,Water and wastewater,100,350.681,3.50681,,,,0.256695,False,False
+49797692,Huron Community Centre,Community centres and halls,1340,679.757,0.507281,0.76024,0.667265,0,,True,False
+87502524,Southwest Community Branch - Kpl,"Culture (arts, museums, libraries)",1300.6,,,0.670356,,,,False,False
+87665825,Williamsburg Community Centre,Community centres and halls,1579.4,387.8,0.245536,0.76024,0.322972,0,,True,True
