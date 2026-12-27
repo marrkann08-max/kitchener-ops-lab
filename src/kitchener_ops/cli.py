@@ -62,15 +62,30 @@ def cmd_risk(args) -> int:
 
 
 def cmd_simulate(args) -> int:
-    from .data import store
-    from .demand.service import phone_request_shares
-    from .demand.simulation import run_all, yearly
-    from .outputs import TABLE_DIR, save_tables
 
-    cal, fit = run_all(store.load("phone_queue_metrics"), phone_request_shares(store.load("contact_centre_requests")),
-                       log=print)
-    save_tables({"calls_simulation_calibration": cal, "calls_simulation_daily": fit,
-                 "calls_simulation_yearly": yearly(fit)}, TABLE_DIR)
+    from .data import store
+    from .demand import simulation as S
+    from .demand.service import phone_request_shares
+    from .outputs import TABLE_DIR, load_table, save_tables
+
+    shares = phone_request_shares(store.load("contact_centre_requests"))
+    if args.checks_only:
+        cal = load_table("calls_simulation_calibration", index_col=0)
+        fit = load_table("calls_simulation_daily", parse_dates=["date"]).set_index("date")
+    else:
+        cal, fit = S.run_all(store.load("phone_queue_metrics"), shares, log=print)
+        save_tables({"calls_simulation_calibration": cal, "calls_simulation_daily": fit}, TABLE_DIR)
+    q, cv = float(cal.iloc[0]["q"]), float(cal.iloc[0]["cv"])
+    bias = S.bias_check(fit, shares, q, cv, log=print)
+    years = S.yearly(fit).join(bias[["implied_bias", "gap_bias", "gap_bias_se"]])
+    years["gap_corrected"] = years["gap_agents"] - years["gap_bias"]
+    years["gap_corrected_lo"] = years["gap_lo"] - years["gap_bias"]
+    years["gap_corrected_hi"] = years["gap_hi"] - years["gap_bias"]
+    reps = S.replication_check(S.observed(store.load("phone_queue_metrics")), shares, q, cv, log=print)
+    ident = S.identifiability(shares, q, cv, calls=int(fit["calls"].median()), handle_s=float(fit["handle_s"].median()),
+                              seeds=tuple(range(1, 16)))
+    save_tables({"calls_simulation_yearly": years, "calls_simulation_replication": reps,
+                 "calls_simulation_identifiability": ident}, TABLE_DIR)
     print(f"Wrote calls_simulation_* to {TABLE_DIR}")
     return 0
 
@@ -119,8 +134,11 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("forecast", help="backtest the demand models and write the forecast report").set_defaults(func=cmd_forecast)
     sub.add_parser("select", help="check the demand model settings on validation years (slow)").set_defaults(func=cmd_select)
     sub.add_parser("risk", help="backtest the water main break model and write the risk report").set_defaults(func=cmd_risk)
-    sub.add_parser("simulate", help="simulate the phone queue call by call and save its staffing reading (about 7 minutes)"
-                   ).set_defaults(func=cmd_simulate)
+    sim = sub.add_parser("simulate", help="simulate the phone queue call by call and save its staffing reading "
+                         "(about 45 minutes)")
+    sim.add_argument("--checks-only", action="store_true",
+                     help="reuse the saved daily fit and rerun only the bias, replication and identifiability checks")
+    sim.set_defaults(func=cmd_simulate)
     sub.add_parser("brief", help="render reports/brief.md as docs/brief.html for printing").set_defaults(func=cmd_brief)
     sub.add_parser("network", help="valve segments, consequence of failure and renewal simulation").set_defaults(
         func=cmd_network)
