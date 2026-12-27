@@ -167,6 +167,15 @@ pytest          # tests use fakes and synthetic data, never the live servers
 kops reproduce --fetch   # all of the above in order; stops if the data differs from the manifest
 ```
 
+City sources change, so to rebuild from exactly the data a release used, take its snapshot instead of the live sources:
+
+```sh
+kops fetch --snapshot v0.1.0   # downloads the release's data zip and checks every table against its manifest
+kops reproduce
+```
+
+Each [release](https://github.com/marrkann08-max/kitchener-ops-lab/releases) carries the package, that data snapshot (with an attribution file for each source's licence) and the brief as a PDF.
+
 `requirements.lock` pins the exact package versions the published results were built with (`pip install -r requirements.lock`); CI runs the tests on it as well as on Python 3.11 to 3.14.
 
 Downloads are cached in `data/raw/`. `data/manifest.json` is committed: it records each source's URL, licence, download time, row count, file checksum and a checksum of the table's contents, which does not depend on the parquet writer. City sources change, so `kops verify` says whether your copy matches the one the reports were built from. `kops fetch --force` refreshes them. `tests/test_headlines.py` fails if a figure quoted in the README or brief no longer matches the result tables.
@@ -190,3 +199,8 @@ Code: [MIT](LICENSE). Data stays under each source's licence:
 - Contains information licensed under the [Open Government Licence – The Corporation of the City of Kitchener](https://www.kitchener.ca/council-and-city-administration/data-and-maps/open-data-licence/).
 - Contains information licensed under the [Open Government Licence – Ontario](https://www.ontario.ca/page/open-government-licence-ontario).
 - Data provided by Environment and Climate Change Canada, under its [data licence agreement](https://climate.weather.gc.ca/prods_servs/attachment1_e.html).
+- Contains information licensed under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada) (Natural Resources Canada place names).
+
+Columns that name City staff (editor usernames and free-text notes) are dropped on download and are not in the snapshots.
+
+To cite this project, see [CITATION.cff](CITATION.cff).
