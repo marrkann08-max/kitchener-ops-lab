@@ -8,6 +8,8 @@
 
   const css = (name) => getComputedStyle(document.querySelector(".viz-root")).getPropertyValue(name).trim();
   const pct = (v) => (v * 100).toFixed(0) + "%";
+  // Text from the data (street names, rule names) is escaped before it goes into any HTML.
+  const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const num = (v, d = 0) => Number(v).toLocaleString("en-CA", { maximumFractionDigits: d, minimumFractionDigits: d });
   const colorVars = ["--series-1", "--series-2", "--series-3", "--series-4"];
   const S = M.segments, L = M.lines, n = L.length / 5;
@@ -26,7 +28,7 @@
   const ruleButtons = M.rules.map((r, i) => {
     const b = document.createElement("button");
     b.type = "button"; b.setAttribute("role", "radio");
-    b.innerHTML = `<i style="background:var(${colorVars[i]})"></i>${r.name}`;
+    b.innerHTML = `<i style="background:var(${colorVars[i]})"></i>${esc(r.name)}`;
     b.addEventListener("click", () => { state.rule = i; update(); });
     ruleBox.appendChild(b);
     return b;
@@ -109,8 +111,8 @@
     const rows = [["Renewed in year", year.get(seg) + 1], ["Length", num(S.km[seg] * 1000) + " m"],
       ["Expected breaks a year", num(S.rate[seg], 2)], ["Customers out per break", num(S.customers[seg])],
       ["Installed", S.installed[seg] || "–"], ["Cost", "$" + num(S.cost[seg] / 1e6, 2) + "M"]];
-    tip.innerHTML = `<div class="t">${S.street[seg] || "Unnamed street"}</div>` +
-      rows.map(([k, v]) => `<div class="row"><b>${v}</b><span>${k}</span></div>`).join("");
+    tip.innerHTML = `<div class="t">${esc(S.street[seg] || "Unnamed street")}</div>` +
+      rows.map(([k, v]) => `<div class="row"><b>${esc(v)}</b><span>${esc(k)}</span></div>`).join("");
     const x = e.clientX - cb.left, y = e.clientY - cb.top;
     tip.style.left = Math.min(x + 14, cb.width - 200) + "px"; tip.style.top = y + 14 + "px"; tip.style.opacity = 1;
   });
@@ -125,14 +127,14 @@
     const O = M.outcomes;
     const km = [...year.keys()].reduce((a, j) => a + S.km[j], 0);
     const others = M.rules.map((r) => ({ name: r.name, v: O.chance_over_target[r.key][b], b: O.breaks[r.key][b] }));
-    side.innerHTML = `<h3>${M.rules[state.rule].name} at $${M.budgets[b]}M a year</h3>
+    side.innerHTML = `<h3>${esc(M.rules[state.rule].name)} at $${M.budgets[b]}M a year</h3>
       <div class="sub">Over 20 simulated years</div>
       <div class="planner-stat"><span>Chance a year misses 9.0 breaks per 100 km</span><b>${pct(O.chance_over_target[rule][b])}</b></div>
       <div class="planner-stat"><span>Expected breaks over 20 years</span><b>${num(O.breaks[rule][b])}</b></div>
       <div class="planner-stat"><span>Customer outages over 20 years</span><b>${num(O.customer_outages[rule][b])}</b></div>
       <div class="planner-stat"><span>Main renewed in the first ${M.plan_years} years</span><b>${num(km, 1)} km</b></div>
       <table><thead><tr><th>Same budget, other rules</th><th>Misses target</th><th>Breaks</th></tr></thead><tbody>
-      ${others.map((o, i) => `<tr${i === state.rule ? ' class="on"' : ""}><td>${o.name}</td><td>${pct(o.v)}</td><td>${num(o.b)}</td></tr>`).join("")}
+      ${others.map((o, i) => `<tr${i === state.rule ? ' class="on"' : ""}><td>${esc(o.name)}</td><td>${pct(o.v)}</td><td>${num(o.b)}</td></tr>`).join("")}
       </tbody></table>
       <p class="fine">With no renewal at all: ${pct(O.chance_over_target[rule][0])} chance a year misses the target. Expected values from the network report's simulation; renewal at $1,515 a metre.</p>`;
     draw();
