@@ -206,9 +206,9 @@ def simulation_section(cal: pd.DataFrame, sim: pd.DataFrame, erlang_c: pd.DataFr
         out += [
             f"**Can staffing and patience be told apart?** On {len(ident)} synthetic days with known staffing (2.2 to "
             f"3.1 agents) and patience (2.5 to 20 minutes), one day's fit lands within {err.abs().quantile(0.9):.2f} "
-            f"agents of the truth nine times in ten, and half of its patience estimates are within "
-            f"{(ratio.quantile(0.75) / ratio.quantile(0.25)) ** 0.5 - 1:.0%} of the truth. Single days are noisy; "
-            "yearly means of about 250 days are what the table above reports.",
+            f"agents of the truth nine times in ten. Patience is harder to pin down: the middle half of its estimates "
+            f"run from {ratio.quantile(0.25):.0%} to {ratio.quantile(0.75):.0%} of the truth, so the table reports "
+            "staffing, not patience. Single days are noisy; yearly means of about 250 days are what it reports.",
             "",
         ]
     out += [
