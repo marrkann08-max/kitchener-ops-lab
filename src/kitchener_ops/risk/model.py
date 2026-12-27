@@ -28,18 +28,19 @@ class BreakRateModel:
     max_depth: int = 4
     l2_regularization: float = 1.0
     random_state: int = 0
+    features: tuple[str, ...] = tuple(FEATURES)
 
     def fit(self, train: pd.DataFrame) -> BreakRateModel:
         self.model_ = HistGradientBoostingRegressor(
             loss="poisson", max_iter=self.max_iter, learning_rate=self.learning_rate,
             min_samples_leaf=self.min_samples_leaf, max_depth=self.max_depth,
             l2_regularization=self.l2_regularization, categorical_features="from_dtype", random_state=self.random_state,
-        ).fit(train[FEATURES], train["future_breaks"] / km(train), sample_weight=km(train))
+        ).fit(train[list(self.features)], train["future_breaks"] / km(train), sample_weight=km(train))
         return self
 
     def rate(self, df: pd.DataFrame) -> np.ndarray:
         """Expected breaks per km over the window."""
-        return self.model_.predict(df[FEATURES])
+        return self.model_.predict(df[list(self.features)])
 
     def expected_breaks(self, df: pd.DataFrame) -> np.ndarray:
         return self.rate(df) * km(df).to_numpy()
