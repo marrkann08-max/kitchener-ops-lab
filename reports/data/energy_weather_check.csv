@@ -1,0 +1,4 @@
+,slope,se_conventional,se_clustered,low,high,rows,facilities,clusters
+"Kitchener buildings, errors clustered by year",0.762623,0.206838,0.0952375,0.624083,0.903049,224,56,4
+"Ontario municipal buildings, facility effects only",0.78905,0.0432619,0.0789546,0.639182,0.938895,11162,2913,44
+"Ontario, facility and year effects",0.171577,0.248527,0.332897,-0.441085,0.804487,11162,2913,44

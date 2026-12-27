@@ -4,8 +4,8 @@ Generated 2026-12-26 by `kops energy`. Source: Ontario's Broader Public Sector e
 
 ## Method
 
-- **Weather.** Each year's gas is restated at the 1996–2025 normal of 4,081 heating degree days, and electricity at 216 cooling degree days. Within facilities, gas rises 0.75% for each 1% more heating degree days (± 0.20, 224 building-years) and electricity 0.14% for each 1% more cooling degree days (± 0.09). 2021 is left out of the fit and the benchmarks because COVID closures were still lowering use.
-- **Weather is yearly.** Degree days are the same for every facility in a year, so these sensitivities come from a few years and any city-wide change in those years. Monthly meter data would pin them down.
+- **Weather.** Each year's gas is restated at the 1996–2025 normal of 4,081 heating degree days, and electricity at 216 cooling degree days. Within facilities, gas rises 0.75% for each 1% more heating degree days and electricity 0.14% for each 1% more cooling degree days. 2021 is left out of the fit and the benchmarks because COVID closures were still lowering use.
+- **That slope is uncertain.** Every facility shares one weather record, so the 224 building-years carry only 4 distinct degree-day values. Any city-wide change in those years looks like weather, and the conventional error (± 0.20) is not meaningful. See *How sure is the weather adjustment?* below: the conclusions here barely depend on it.
 - **Peers.** Each facility's normalized energy per m², averaged over 2022–2025, is compared with the median of its peer group. Groups with fewer than four facilities, and water and wastewater sites (whose energy follows flow, not floor area), are not ranked.
 - **Energy above peers** is (intensity − peer median) × floor area. It is a first screen for audits, not a saving: a facility can be above its peers for good reasons (a pool, longer hours, more users).
 
@@ -79,6 +79,29 @@ The same provincial reports cover every municipality, so each Kitchener facility
 | Rockway Golf Club House | Community centres and halls | 1,405 | 1.09 | 0.71 | 79% | 526 |
 | Fire Station 2 | Fire stations | 648 | 1.56 | 0.77 | 93% | 514 |
 | Grand River Arena | Arenas and rinks | 2,688 | 1.14 | 0.96 | 66% | 487 |
+
+## How sure is the weather adjustment?
+
+Ontario's file has the same kind of facilities in hundreds of cities, which saw different winters in the same year. With year effects absorbing anything province-wide, the slope comes only from how each city's winter differed from the province's. Each city takes its degree days from one station within 30 km that is complete in every year, and errors are clustered by station, with a wild cluster bootstrap 95% interval:
+
+| fit | slope | clustered error | 95% low | 95% high | facilities | clusters |
+|---|---:|---:|---:|---:|---:|---:|
+| Kitchener buildings, errors clustered by year | 0.76 | 0.10 | 0.62 | 0.90 | 56 | 4 |
+| Ontario municipal buildings, facility effects only | 0.79 | 0.08 | 0.64 | 0.94 | 2913 | 44 |
+| Ontario, facility and year effects | 0.17 | 0.33 | -0.44 | 0.80 | 2913 | 44 |
+
+Without year effects Ontario agrees with Kitchener, but both rest on the same few years. With them the slope is 0.17 (-0.44 to 0.80): the differences between cities' winters are too small for the open data to measure the effect. Four clusters are also too few for the first row's interval to be trusted. So the open data cannot pin the slope down, and the table below shows how much that matters.
+
+The main results, recomputed with other gas slopes (0 means no weather adjustment):
+
+| gas slope | buildings' energy, 2022–2025 | energy above peers, GJ/yr | same top 10 as fitted |
+|---|---:|---:|---:|
+| 0.75 (fitted) | +0.7% | 21,666 | 10 |
+| 0.00 | +1.1% | 21,440 | 10 |
+| 0.40 | +0.9% | 21,557 | 10 |
+| 1.00 | +0.6% | 21,752 | 10 |
+
+Across slopes from 0 to 1 the buildings' energy changes by +0.6% to +1.1% over 2022–2025, energy above peers stays within 21,440–21,752 GJ a year, and at least 10 of the top 10 facilities stay the same. Every facility is restated with the same yearly factor, so the peer ranking barely moves. The southwestern Ontario comparison uses reported energy in the same years and does not depend on the slope at all.
 
 ## Rising fastest (weather-normalized)
 
