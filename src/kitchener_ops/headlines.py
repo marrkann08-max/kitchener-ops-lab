@@ -1,0 +1,53 @@
+"""Headline figures, computed from the saved result tables rather than typed by hand.
+
+The README, the brief and the site quote these numbers in prose. ``kops headlines`` prints
+them, and ``tests/test_headlines.py`` fails if a quoted figure no longer matches the tables,
+so a rerun that moves a result cannot leave a stale claim behind.
+"""
+from __future__ import annotations
+
+from pathlib import Path
+
+import pandas as pd
+
+from .outputs import TABLE_DIR
+
+REFERENCE_BUDGET_M = 8.3
+JUMP = 2022
+
+
+def _pct(x: float) -> str:
+    return f"{x:.0%}"
+
+
+def compute(folder: Path = TABLE_DIR) -> dict[str, str]:
+    """Each headline as the exact text the documents quote."""
+    h = {}
+
+    curve = pd.read_csv(folder / "renewal_budget_curve.csv", index_col=0)
+    ref = curve[curve["budget_m"] == REFERENCE_BUDGET_M].set_index("strategy")
+    old, lik, risk = ref.loc["oldest"], ref.loc["likelihood"], ref.loc["risk"]
+    h["breaks fewer than oldest-first"] = f"{_pct(1 - lik['breaks'] / old['breaks'])} fewer breaks"
+    h["breaks, model against oldest-first"] = f"{lik['breaks']:,.0f} against {old['breaks']:,.0f}"
+    h["chance a year misses the target"] = (f"from {_pct(old['chance_over_target'])} to "
+                                            f"{_pct(lik['chance_over_target'])}")
+    h["risk rule trade-off"] = (f"{_pct(1 - risk['customer_outages'] / lik['customer_outages'])} fewer customer outages "
+                                f"for {_pct(risk['breaks'] / lik['breaks'] - 1)} more breaks")
+
+    sim = pd.read_csv(folder / "calls_simulation_yearly.csv", index_col=0)
+    gap = sim["gap_corrected"] if "gap_corrected" in sim else sim["gap_agents"]
+    ec = pd.read_csv(folder / "calls_staffing.csv", index_col=0)
+    drop = sim.at[JUMP, "implied_agents"] - sim.at[JUMP - 1, "implied_agents"]
+    h["simulated drop in agents"] = f"about {abs(drop):.1f} agents"
+    h["simulated shortfall since 2022"] = f"about {gap[gap.index >= JUMP].mean():.2f} agents"
+    h["simulated margin before 2022"] = f"about {-gap[gap.index < JUMP].mean():.2f}"
+    ec_after = ec.loc[ec.index >= JUMP, "gap"].mean()
+    h["Erlang C shortfall since 2022"] = f"{ec_after:.2f}"
+    h["Erlang C against the simulation"] = f"about {ec_after / gap[gap.index >= JUMP].mean():.1f} times higher"
+    h["simulated drop, exact"] = f"\u2212{abs(drop):.2f} agents"
+    return h
+
+
+def main() -> None:
+    for k, v in compute().items():
+        print(f"{k:<38} {v}")

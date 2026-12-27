@@ -40,11 +40,19 @@ def cmd_reproduce(args) -> int:
         return 1
     steps = [("check", cmd_check), ("select", cmd_select), ("forecast", cmd_forecast), ("risk", cmd_risk),
              ("simulate", lambda a: cmd_simulate(argparse.Namespace(checks_only=False))),
-             ("network", cmd_network), ("energy", cmd_energy), ("brief", cmd_brief), ("site", cmd_site)]
+             ("network", cmd_network), ("energy", cmd_energy), ("brief", cmd_brief), ("site", cmd_site),
+             ("headlines", cmd_headlines)]
     for name, step in steps:
         print(f"== kops {name}")
         if step(args):
             return 1
+    return 0
+
+
+def cmd_headlines(args) -> int:
+    from .headlines import main as show
+
+    show()
     return 0
 
 
@@ -161,6 +169,8 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--allow-changed", action="store_true", help="go on even if the data differs from the manifest")
     r.set_defaults(func=cmd_reproduce)
     sub.add_parser("check", help="write the data quality report").set_defaults(func=cmd_check)
+    sub.add_parser("headlines", help="print the headline figures the README and brief quote, from reports/data"
+                   ).set_defaults(func=cmd_headlines)
     sub.add_parser("forecast", help="backtest the demand models and write the forecast report").set_defaults(func=cmd_forecast)
     sub.add_parser("select", help="check the demand model settings on validation years (slow)").set_defaults(func=cmd_select)
     sub.add_parser("risk", help="backtest the water main break model and write the risk report").set_defaults(func=cmd_risk)
