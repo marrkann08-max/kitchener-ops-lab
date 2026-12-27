@@ -14,6 +14,7 @@ from .model import backtest
 from .selection import section as selection_section
 from .series import daily_counts, hourly_counts
 from .service import OPEN_HOURS, TARGET, daily_calls, daily_staffing, phone_request_shares, sensitivity, yearly
+from .simulation import CALIBRATION_END
 from .staffing import ServiceTarget, hourly_profile, week_plan
 
 TEST_START = "2024-01-01"
@@ -112,7 +113,57 @@ def sensitivity_lines(sens: pd.DataFrame, year: int) -> list[str]:
             "|---|---:|---:|---:|---:|", *rows]
 
 
-def calls_section(phone: pd.DataFrame, requests: pd.DataFrame, results: dict, log: Callable[[str], None]) -> list[str]:
+def simulation_section(cal: pd.DataFrame, sim: pd.DataFrame, erlang_c: pd.DataFrame, jump: int) -> list[str]:
+    """Words for the call-by-call simulation (``kops simulate``), set against the Erlang C reading."""
+    best = cal.iloc[0]
+    exp = cal[(cal["q"] == 0) & (cal["cv"] == 1.0)]
+    sim = sim.set_index("year") if "year" in sim.columns else sim
+    ec = erlang_c.assign(gap=erlang_c["needed_agents"] - erlang_c["implied_agents"])
+    years = [y for y in sim.index if y in ec.index]
+    rows = [f"| {y} | {sim.at[y, 'implied_agents']:.2f} | {sim.at[y, 'needed_agents']:.2f} | {sim.at[y, 'gap_agents']:+.2f} "
+            f"| {ec.at[y, 'gap']:+.2f} | {sim.at[y, 'service_level']:.0%} | {sim.at[y, 'sim_service_level']:.0%} |"
+            for y in years]
+    drop_sim = sim.at[jump, "implied_agents"] - sim.at[jump - 1, "implied_agents"]
+    drop_ec = ec.at[jump, "implied_agents"] - ec.at[jump - 1, "implied_agents"]
+    before, after = sim.loc[sim.index < jump, "gap_agents"].mean(), sim.loc[sim.index >= jump, "gap_agents"].mean()
+    ec_after = ec.loc[[y for y in years if y >= jump], "gap"].mean()
+    need_ratio = (ec.loc[years, "needed_agents"] / sim.loc[years, "needed_agents"]).mean() - 1
+    test = sim[sim.index > CALIBRATION_END]
+    return [
+        "### A call-by-call simulation of the queue",
+        "",
+        "Erlang C is a formula with three assumptions the published data contradicts: nobody hangs up, calls arrive "
+        "evenly, and handle times are exponential. A simulation of every call drops all three (`kops simulate`). "
+        "Calls arrive through the day the way phone requests do; handle times keep each day's published mean but can "
+        "vary more; a share of callers is very impatient and the rest have a patience solved each day to match the "
+        "published abandonment rate; and staffing is counted in agent-hours, with extra agents in the busiest hours. "
+        "The agent-hours whose simulated speed of answer matches the published one are the day's implied staffing.",
+        "",
+        f"Two settings were chosen on {CALIBRATION_END - 1}–{CALIBRATION_END} days only, by how well the simulation "
+        f"reproduced what it was not fitted to: service level and the share of hang-ups within 30 seconds. The "
+        f"best has {best['q']:.0%} of callers very impatient and handle times with a coefficient of variation of "
+        f"{best['cv']:g}; the textbook queue (nobody very impatient, exponential handle times) misses service level by "
+        f"{exp['service_level_mae'].iat[0] * 100:.1f} points a day against {best['service_level_mae'] * 100:.1f}. On "
+        f"{int(test['days'].sum()):,} later weekdays, which played no part in choosing them, it misses the published "
+        f"service level by {(test['sim_service_level'] - test['service_level']).abs().mean() * 100:.1f} points a year "
+        "on average:",
+        "",
+        "| year | implied agents | needed for 80/30 | gap | gap by Erlang C | published service level | simulated |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+        f"The {jump} drop in agent time holds: {drop_sim:+.2f} agents in the simulation against {drop_ec:+.2f} by "
+        f"Erlang C. The size of the shortfall does not. With callers who hang up and uneven calls, fewer agents meet "
+        f"the target than Erlang C says (it asks for {need_ratio:.0%} more), so the simulation finds a margin of "
+        f"{-before:.2f} agents before {jump} and a shortfall of {after:.2f} from {jump} on, against {ec_after:.2f} by "
+        "Erlang C. A shortfall that small fits the published service level slipping just below 80%; the Erlang C "
+        f"figures above overstate it, and the gap the staffing plan below works from is Erlang C's.",
+        "",
+    ]
+
+
+def calls_section(phone: pd.DataFrame, requests: pd.DataFrame, results: dict, log: Callable[[str], None],
+                  simulation: tuple[pd.DataFrame, pd.DataFrame] | None = None) -> list[str]:
     """Forecast the City's own call counts and read the staffing gap out of the queue statistics."""
     calls = daily_calls(phone)
     for label, h in CALL_RUNS.items():
@@ -225,14 +276,17 @@ def calls_section(phone: pd.DataFrame, requests: pd.DataFrame, results: dict, lo
         "15-minute interval, and the staffing roster for the same days, would settle all three.",
         "",
     ]
+    if simulation is not None:
+        out += simulation_section(*simulation, by_year, jump)
     return out
 
 
 def build_report(requests: pd.DataFrame, weather: pd.DataFrame, phone: pd.DataFrame | None = None,
-                 log: Callable[[str], None] = print, selection: pd.DataFrame | None = None) -> tuple[str, dict]:
+                 log: Callable[[str], None] = print, selection: pd.DataFrame | None = None,
+                 simulation: tuple[pd.DataFrame, pd.DataFrame] | None = None) -> tuple[str, dict]:
     y = daily_counts(requests)["requests"]
     results = {}
-    calls_out = calls_section(phone, requests, results, log) if phone is not None else []
+    calls_out = calls_section(phone, requests, results, log, simulation) if phone is not None else []
     for label, (h, wx) in RUNS.items():
         log(f"backtest: {label}")
         bt = backtest(y, WARMUP_START, horizon=h, daily_weather=weather if wx else None)
@@ -398,8 +452,10 @@ SELECTION = Path("reports/data/demand_config_selection.csv")
 def write_report(path: Path = Path("reports/demand-forecast.md"), log: Callable[[str], None] = print) -> Path:
     """Write the report; the settings check is included once ``kops select`` has saved its table."""
     selection = pd.read_csv(SELECTION) if SELECTION.exists() else None
+    sim_files = [SELECTION.parent / f"calls_simulation_{k}.csv" for k in ("calibration", "yearly")]
+    simulation = tuple(pd.read_csv(f) for f in sim_files) if all(f.exists() for f in sim_files) else None
     text, results = build_report(store.load("contact_centre_requests"), store.load("weather_daily"),
-                                 store.load("phone_queue_metrics"), log=log, selection=selection)
+                                 store.load("phone_queue_metrics"), log=log, selection=selection, simulation=simulation)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8")
     save_tables({

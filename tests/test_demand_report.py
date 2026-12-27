@@ -75,3 +75,15 @@ def test_sensitivity_lines_show_each_side_of_the_change():
     lines = report.sensitivity_lines(sens, 2022)
     assert lines[2] == "| base | 0.30 | 0.70 | +0.00 | -0.40 |"
     assert lines[3] == "| peaked | 0.40 | 0.60 | -0.10 | -0.30 |"
+
+
+def test_simulation_section_compares_with_erlang_c():
+    cal = pd.DataFrame({"q": [0.15, 0.0], "cv": [2.5, 1.0], "service_level_mae": [0.038, 0.071]})
+    sim = pd.DataFrame({"year": [2021, 2022, 2023], "days": [250, 250, 150], "implied_agents": [2.7, 2.25, 2.35],
+                        "needed_agents": [2.35, 2.32, 2.41], "gap_agents": [-0.35, 0.07, 0.06],
+                        "service_level": [0.84, 0.76, 0.75], "sim_service_level": [0.83, 0.77, 0.76]})
+    ec = pd.DataFrame({"implied_agents": [2.81, 2.45, 2.55], "needed_agents": [3.15, 3.11, 3.25]}, index=[2021, 2022, 2023])
+    text = "\n".join(report.simulation_section(cal, sim, ec, 2022))
+    assert "-0.45 agents in the simulation against -0.36 by Erlang C" in text
+    assert "margin of 0.35 agents before 2022 and a shortfall of 0.07" in text
+    assert "15% of callers very impatient" in text and "7.1 points a day against 3.8" in text
