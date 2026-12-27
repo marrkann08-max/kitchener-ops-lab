@@ -30,8 +30,8 @@ TEST_CUTOFFS = (2012, 2015, 2018, 2021, 2024)
 DETAILED = 2  # full tables for the latest windows; the rest are summarised
 # Boloukasli Ahmadgourabi & Dziedzic (2024), Eng. Proc. 69(1), 13: train to 2017, test 2018-2023, per pipe.
 PAPER = {"cutoff": 2018, "window": 6, "ap": {"LightGBM": 0.40, "XGBoost": 0.34}}
-PAPER_CITATION = ("Boloukasli Ahmadgourabi & Dziedzic, \"Machine learning for water main break prediction\", "
-                  "Engineering Proceedings 69(1), 13, 2024, doi:10.3390/engproc2024069013")
+PAPER_CITATION = ("Boloukasli Ahmadgourabi and Dziedzic (Engineering Proceedings 69(1), 13, 2024, "
+                  "doi:10.3390/engproc2024069013)")
 
 
 def paper_comparison(P: pd.DataFrame, B: pd.DataFrame) -> pd.DataFrame:
