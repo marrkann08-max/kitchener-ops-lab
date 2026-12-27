@@ -74,6 +74,22 @@ Under 6 of 6 assumptions, the 2022 change is mostly on the agent side. The size 
 - **Callers who hang up.** Erlang C assumes nobody abandons. With abandonment, the same wait needs fewer agents, so implied agents are if anything too high, more so in years with more abandonment (5.9% to 8.9% of calls here).
 - **The hourly pattern.** The profile above is borrowed from logged requests. Real call arrivals by 15-minute interval, and the staffing roster for the same days, would settle all three.
 
+### A call-by-call simulation of the queue
+
+Erlang C is a formula with three assumptions the published data contradicts: nobody hangs up, calls arrive evenly, and handle times are exponential. A simulation of every call drops all three (`kops simulate`). Calls arrive through the day the way phone requests do; handle times keep each day's published mean but can vary more; a share of callers is very impatient and the rest have a patience solved each day to match the published abandonment rate; and staffing is counted in agent-hours, with extra agents in the busiest hours. The agent-hours whose simulated speed of answer matches the published one are the day's implied staffing.
+
+Two settings were chosen on 2019–2020 days only, by how well the simulation reproduced what it was not fitted to: service level and the share of hang-ups within 30 seconds. The best has 15% of callers very impatient and handle times with a coefficient of variation of 2.5; the textbook queue (nobody very impatient, exponential handle times) misses service level by 7.1 points a day against 3.8. On 662 later weekdays, which played no part in choosing them, it misses the published service level by 1.3 points a year on average:
+
+| year | implied agents | needed for 80/30 | gap | gap by Erlang C | published service level | simulated |
+|---|---:|---:|---:|---:|---:|---:|
+| 2019 | 2.34 | 2.00 | -0.34 | +0.31 | 87% | 86% |
+| 2020 | 2.34 | 2.00 | -0.34 | +0.28 | 86% | 86% |
+| 2021 | 2.68 | 2.34 | -0.34 | +0.34 | 85% | 86% |
+| 2022 | 2.25 | 2.32 | +0.07 | +0.66 | 76% | 78% |
+| 2023 | 2.34 | 2.41 | +0.07 | +0.69 | 77% | 78% |
+
+The 2022 drop in agent time holds: -0.43 agents in the simulation against -0.36 by Erlang C. The size of the shortfall does not. With callers who hang up and uneven calls, fewer agents meet the target than Erlang C says (it asks for 39% more), so the simulation finds a margin of 0.34 agents before 2022 and a shortfall of 0.07 from 2022 on, against 0.68 by Erlang C. A shortfall that small fits the published service level slipping just below 80%; the Erlang C figures above overstate it, and the gap the staffing plan below works from is Erlang C's.
+
 ## Logged service requests
 
 Service requests logged by the City of Kitchener contact centre per day. These are requests staff recorded, not calls offered, so they measure the workload that reached the system.
