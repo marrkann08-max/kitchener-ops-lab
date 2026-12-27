@@ -208,9 +208,48 @@
   const redraws = [];
   function render() {
     redraws.length = 0;
-    document.querySelectorAll("#demand-tiles, #risk-tiles, #energy-tiles, #demand-line, #demand-bars, #risk-curve, #risk-bars, #energy-bars")
+    document.querySelectorAll("#calls-tiles, #calls-line, #calls-bars, #demand-tiles, #risk-tiles, #energy-tiles, #demand-line, " +
+      "#demand-bars, #risk-curve, #risk-bars, #risk-paper, #energy-bars, #energy-ontario")
       .forEach((n) => (n.textContent = ""));
     document.querySelectorAll(".card .tip").forEach((n) => n.remove());
+
+    // ---------- calls ----------
+    const cl = D.calls;
+    const cModel = cl.methods.find((m) => m.method === "Gradient boosting");
+    const cBest = cl.methods.filter((m) => m.method !== "Gradient boosting").reduce((a, b) => (a.wape < b.wape ? a : b));
+    const cy = cl.yearly, cFirst = cy[0], cLast = cy[cy.length - 1];
+    const ratio = cy.filter((r) => r.phone_requests_per_call != null);
+    tile(document.getElementById("calls-tiles"), "Daily error, next day", pct(cModel.wape, 1), `vs ${pct(cBest.wape, 1)} for the best simple baseline`);
+    tile(document.getElementById("calls-tiles"), "Weekly error", pct(cl.weekly_wape, 1), `80% range covers ${pct(cl.coverage, 0)} of days`);
+    tile(document.getElementById("calls-tiles"), "Answered within 30 s", `${pct(cFirst.service_level, 0)} → ${pct(cLast.service_level, 0)}`, `${cFirst.year} to ${cLast.year}; target 80%`);
+    if (ratio.length > 1) tile(document.getElementById("calls-tiles"), "Requests logged per call", `${num(ratio[0].phone_requests_per_call, 2)} → ${num(ratio[ratio.length - 1].phone_requests_per_call, 2)}`, "Logged requests undercount the phone workload");
+
+    const cLine = document.getElementById("calls-line");
+    legend(cLine, [{ name: "Actual", color: css("--series-1") }, { name: "Forecast", color: css("--series-2") }]);
+    redraws.push(lineChart(cLine, {
+      label: "Calls per week, actual and forecast",
+      x: cl.weekly.map((w) => w.week), series: [
+        { name: "Actual", colorVar: "--series-1", values: cl.weekly.map((w) => w.actual) },
+        { name: "Forecast", colorVar: "--series-2", values: cl.weekly.map((w) => w.forecast) },
+      ],
+      yFmt: compact, tipFmt: (v) => num(v), tipTitle: (x) => "Week of " + x,
+      xFmt: monthLabel, xTicks: (n, W) => { const k = W < 480 ? 3 : 5; return [...Array(k).keys()].map((j) => Math.round((j * (n - 1)) / (k - 1))); },
+    }));
+    tableView(cLine, "Table view", [{ key: "week", label: "Week of" }, { key: "actual", label: "Actual", fmt: (v) => num(v) },
+      { key: "forecast", label: "Forecast", fmt: (v) => num(v) }], cl.weekly);
+
+    const cBars = document.getElementById("calls-bars");
+    const staffed = cy.filter((r) => r.gap != null);
+    redraws.push(barChart(cBars, staffed.map((r) => ({
+      label: String(r.year), value: r.gap,
+      tip: [{ name: "agents needed", value: num(r.needed, 1) }, { name: "agents implied", value: num(r.implied, 1) },
+            { name: "answered within 30 s", value: pct(r.service_level, 1) }, { name: "avg speed of answer", value: num(r.answer_s) + " s" }],
+    })), { label: "Agents short of the 80/30 target by year", fmt: (v) => num(v, 2), valueName: "agents short", labelWidth: 60 }));
+    tableView(cBars, "Table view", [{ key: "year", label: "Year" }, { key: "calls", label: "Calls", fmt: (v) => num(v) },
+      { key: "handle_s", label: "Handle (s)", fmt: (v) => num(v) }, { key: "answer_s", label: "Answer (s)", fmt: (v) => num(v) },
+      { key: "service_level", label: "Within 30 s", fmt: (v) => pct(v, 1) }, { key: "abandoned", label: "Abandoned", fmt: (v) => pct(v, 1) },
+      { key: "implied", label: "Implied agents", fmt: (v) => (v == null ? "" : num(v, 1)) },
+      { key: "needed", label: "Needed", fmt: (v) => (v == null ? "" : num(v, 1)) }], cy);
 
     // ---------- demand ----------
     const dm = D.demand;
@@ -280,12 +319,30 @@
       { key: "breaks_all", label: "Past breaks", fmt: (v) => num(v) }, { key: "expected", label: "Expected, 3 y", fmt: (v) => num(v, 2) },
       { key: "per_km", label: "Per km", fmt: (v) => num(v, 1) }], rk.segments);
 
+    const paperHost = document.getElementById("risk-paper");
+    redraws.push(barChart(paperHost, rk.paper.map((r) => ({
+      label: r.method, value: r.auc_pr, colorVar: r.method === "Gradient boosting" ? "--series-1" : "--axis",
+      tip: [{ name: "ROC AUC", value: num(r.roc_auc, 3) }, { name: "× random", value: num(r.lift, 1) }],
+    })), { label: "Per-pipe AUC-PR on the published split", fmt: (v) => num(v, 2), valueName: "AUC-PR", labelWidth: 190 }));
+    tableView(paperHost, "Table view", [{ key: "method", label: "Ranking" }, { key: "auc_pr", label: "AUC-PR", fmt: (v) => num(v, 3) },
+      { key: "roc_auc", label: "ROC AUC", fmt: (v) => num(v, 3) }, { key: "lift", label: "× random", fmt: (v) => num(v, 1) }], rk.paper);
+
     // ---------- energy ----------
     const en = D.energy;
     tile(document.getElementById("energy-tiles"), "Energy above peer medians", num(en.excess_total) + " GJ/yr", `${pct(en.excess_share, 0)} of the ranked buildings' energy`);
     const yrs = en.by_year;
     const y0 = yrs.find((r) => r.year === 2022), y1 = yrs[yrs.length - 1];
     if (y0 && y1) tile(document.getElementById("energy-tiles"), "City buildings, weather-normalized", num(y1.normalized) + " GJ", `${y1.year}, vs ${num(y0.normalized)} GJ in 2022`);
+    tile(document.getElementById("energy-tiles"), "Above the regional median", pct(en.ontario_share_above, 0) + " of facilities", `${num(en.ontario_excess)} GJ/yr above southwestern Ontario peers`);
+    const onHost = document.getElementById("energy-ontario");
+    redraws.push(barChart(onHost, en.ontario_top.map((f) => ({
+      label: f.facility, value: f.excess_gj,
+      tip: [{ name: "group", value: f.group }, { name: "GJ/m²", value: num(f.eui, 2) }, { name: "regional median", value: num(f.regional_median, 2) },
+            { name: "percentile in region", value: pct(f.regional_percentile, 0) }],
+    })), { label: "Facilities furthest above the southwestern Ontario median", fmt: (v) => num(v), valueName: "GJ/yr above regional median", labelWidth: 260 }));
+    tableView(onHost, "Table view", [{ key: "facility", label: "Facility" }, { key: "group", label: "Group" }, { key: "eui", label: "GJ/m²", fmt: (v) => num(v, 2) },
+      { key: "regional_median", label: "Regional median", fmt: (v) => num(v, 2) }, { key: "regional_percentile", label: "Percentile", fmt: (v) => pct(v, 0) },
+      { key: "excess_gj", label: "GJ/yr above", fmt: (v) => num(v) }], en.ontario_top);
     const enHost = document.getElementById("energy-bars");
     redraws.push(barChart(enHost, en.top.map((f) => ({
       label: f.facility, value: f.excess_gj,

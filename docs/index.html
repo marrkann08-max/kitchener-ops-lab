@@ -92,7 +92,7 @@
 <div class="wrap">
   <header>
     <h1>Kitchener Operations Lab</h1>
-    <p>Three models for City of Kitchener operations, built only on public open data and tested on years they never saw: contact-centre demand, water main break risk, and facility energy.</p>
+    <p>Models for City of Kitchener operations, built only on public open data and tested on periods they never saw: contact-centre calls and staffing, water main break risk, and facility energy.</p>
     <div class="links">
       <a href="https://github.com/marrkann08-max/kitchener-ops-lab">Code on GitHub</a>
       <a href="https://github.com/marrkann08-max/kitchener-ops-lab/tree/main/reports">Full reports</a>
@@ -100,8 +100,19 @@
     </div>
   </header>
 
+  <section id="calls">
+    <h2>Contact-centre calls and staffing</h2>
+    <p class="lede">Calls presented to the City's main phone queue, forecast one day ahead and scored on every day from July 2022 the model had not seen. The same queue statistics, run back through Erlang C, show how far staffing fell behind the City's target of 80% of calls answered within 30 seconds.</p>
+    <div class="tiles" id="calls-tiles"></div>
+    <div class="grid2">
+      <div class="card"><h3>Calls per week</h3><div class="sub">Actual against the sum of next-day forecasts</div><div id="calls-line"></div></div>
+      <div class="card"><h3>Agents short of the 80/30 target</h3><div class="sub">Weekday average: agents needed minus agents implied by the observed wait</div><div id="calls-bars"></div>
+        <p class="fine">Inferred, not observed: the City publishes no staffing data. Daily averages over 9 open hours; peaks need more.</p></div>
+    </div>
+  </section>
+
   <section id="demand">
-    <h2>Contact-centre demand</h2>
+    <h2>Logged service requests</h2>
     <p class="lede">Requests logged per day, forecast one day ahead by gradient boosting retrained every Monday, and scored on every day the model had not seen.</p>
     <div class="tiles" id="demand-tiles"></div>
     <div class="grid2">
@@ -119,13 +130,18 @@
         <p class="fine">*The City's condition score is today's value, so it has already seen the breaks it is scored on: an optimistic comparison, not a fair one.</p></div>
       <div class="card"><h3>Riskiest road segments now</h3><div class="sub">Expected breaks per km over the next three years</div><div id="risk-bars"></div></div>
     </div>
+    <div class="card"><h3>On the split used in published work</h3><div class="sub">Train to 2017, test 2018–2023, per pipe: area under the precision-recall curve</div><div id="risk-paper"></div>
+      <p class="fine">Boloukasli Ahmadgourabi and Dziedzic (Engineering Proceedings 69(1), 13, 2024) report 0.40 and 0.34 on Kitchener data with this split, without giving the share of pipes that break, so the figures are not directly comparable. *Today's condition score has seen the test breaks.</p></div>
   </section>
 
   <section id="energy">
     <h2>Facility energy</h2>
     <p class="lede">Yearly energy for City facilities, 2022–2025, restated at normal weather and compared with the median of similar buildings. Energy above peers is a screen for audits, not a guaranteed saving.</p>
     <div class="tiles" id="energy-tiles"></div>
-    <div class="card"><h3>Energy above the peer median</h3><div class="sub">GJ a year, weather-normalized, 2022–2025 average</div><div id="energy-bars"></div></div>
+    <div class="grid2">
+      <div class="card"><h3>Energy above the City's own peer median</h3><div class="sub">GJ a year, weather-normalized, 2022–2025 average</div><div id="energy-bars"></div></div>
+      <div class="card"><h3>Energy above southwestern Ontario municipalities</h3><div class="sub">GJ a year above the regional median for the same type, 2022–2025</div><div id="energy-ontario"></div></div>
+    </div>
   </section>
 
   <footer>
