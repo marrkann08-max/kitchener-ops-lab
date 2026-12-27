@@ -6,5 +6,5 @@ __pycache__/
 .ruff_cache/
 dist/
 build/
-# Downloaded and derived data are rebuilt with `kops fetch`; never committed.
-/data/
+# Downloaded data are rebuilt with `kops fetch`; the manifest (sources, dates, hashes) is committed.
+/data/raw/
