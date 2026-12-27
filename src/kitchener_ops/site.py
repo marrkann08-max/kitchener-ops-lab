@@ -21,7 +21,7 @@ RISK_METHODS = {"model": "Gradient boosting", "past_breaks": "Past breaks", "age
 def _clean(v):
     if isinstance(v, float) and (math.isnan(v) or math.isinf(v)):
         return None
-    return v
+    return round(v, 4) if isinstance(v, float) else v
 
 
 def _records(df: pd.DataFrame) -> list[dict]:
@@ -38,7 +38,9 @@ def demand_data(folder: Path = TABLE_DIR) -> dict:
         s = point_scores(bt["actual"], bt[col])
         methods.append({"method": label, "wape": s["wape"], "mae": s["mae"], "bias": s["bias"]})
     iv = interval_scores(bt["actual"], bt["lo"], bt["hi"])
-    wk = point_scores(weekly["actual"], weekly["mean"])
+    # Same definition as the report's weekly WAPE: calendar weeks ending Sunday, partial weeks included.
+    report_weeks = bt[["actual", "mean"]].resample("W-SUN").sum()
+    wk = point_scores(report_weeks["actual"], report_weeks["mean"])
     return {
         "start": bt.index[0].date().isoformat(), "end": bt.index[-1].date().isoformat(), "days": len(bt),
         "weekly": _records(weekly.reset_index().rename(columns={"date": "week", "mean": "forecast"}).assign(

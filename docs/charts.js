@@ -269,7 +269,9 @@
 
     const segHost = document.getElementById("risk-bars");
     redraws.push(barChart(segHost, rk.segments.map((s) => ({
-      label: s.street || "Segment " + s.segment, value: s.per_km,
+      label: !s.street ? "Segment " + s.segment
+        : rk.segments.filter((o) => o.street === s.street).length > 1 ? `${s.street} (${s.segment})` : s.street,
+      value: s.per_km,
       tip: [{ name: "segment", value: s.segment }, { name: "metres", value: num(s.length_m) }, { name: "material", value: s.material },
             { name: "past breaks", value: num(s.breaks_all) }, { name: "expected next 3 years", value: num(s.expected, 2) }],
     })), { label: "Riskiest road segments by expected breaks per km", fmt: (v) => num(v, 1), valueName: "breaks per km, 3 years", labelWidth: 150 }));
