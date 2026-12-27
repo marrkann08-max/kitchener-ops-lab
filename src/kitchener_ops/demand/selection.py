@@ -62,8 +62,9 @@ def section(sel: pd.DataFrame) -> list[str]:
         g = g.set_index("config")
         gap.append((g.loc[g["validation_wape"].idxmin(), "test_wape"] - g.loc[USED, "test_wape"]) * 100)
     verdict = (f"Validation picks the settings the report uses in {agree} of {n} runs. Where it picks something else, "
-               f"the test error would change by {min(gap):+.1f} to {max(gap):+.1f} points, so choosing the settings "
-               "while looking at the test period moved the headline scores by at most that much."
+               f"its test error is {min(gap):+.1f} to {max(gap):+.1f} points from the reported one (negative means "
+               "the validation pick does better), so tuning on the test period moved the headline scores by less "
+               f"than {max(abs(min(gap)), abs(max(gap))) + 0.05:.1f} points either way."
                if agree < n else
                f"Validation picks the settings the report uses in all {n} runs, so the test scores are not flattered "
                "by how the settings were chosen.")

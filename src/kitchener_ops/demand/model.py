@@ -40,7 +40,8 @@ class DemandModel:
     quantiles: tuple[float, ...] = (0.1, 0.9)
     max_iter: int = 300
     learning_rate: float = 0.05
-    # Shallow, regularised trees: on 2024-2025 these cut error and removed most of the low bias.
+    # Shallow, regularised trees. These were tuned on the test years; demand/selection.py checks the choice
+    # against validation years that end before testing (it moves test error by under a point).
     min_samples_leaf: int = 40
     max_depth: int | None = 4
     l2_regularization: float = 1.0
