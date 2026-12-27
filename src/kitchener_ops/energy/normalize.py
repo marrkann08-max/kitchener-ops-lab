@@ -41,8 +41,9 @@ def normal(dd: pd.DataFrame, years=NORMAL_YEARS) -> dict[str, float]:
 @dataclass
 class Elasticity:
     value: float
-    se: float
+    se: float  # conventional; too small, because every facility shares each year's weather
     n: int
+    years: int = 0  # distinct weather values behind the slope
 
 
 def fit_elasticity(df: pd.DataFrame, energy: str, driver: str, group: str = "pm_property_id",
@@ -51,23 +52,24 @@ def fit_elasticity(df: pd.DataFrame, energy: str, driver: str, group: str = "pm_
     g = df[(df[energy] > 0) & (df[driver] > 0) & ~df["year"].isin(exclude_years)].copy()
     g = g[g.groupby(group)["year"].transform("nunique") >= min_years]
     if g.empty:
-        return Elasticity(float("nan"), float("nan"), 0)
+        return Elasticity(float("nan"), float("nan"), 0, 0)
     g["ly"], g["lx"] = np.log(g[energy]), np.log(g[driver])
     dm = g[["ly", "lx"]] - g.groupby(group)[["ly", "lx"]].transform("mean")
     sxx = float((dm["lx"] ** 2).sum())
     beta = float((dm["lx"] * dm["ly"]).sum() / sxx)
     dof = max(len(g) - g[group].nunique() - 1, 1)
     se = float(np.sqrt(((dm["ly"] - beta * dm["lx"]) ** 2).sum() / dof / sxx))
-    return Elasticity(beta, se, len(g))
+    return Elasticity(beta, se, len(g), int(g["year"].nunique()))
 
 
-def weather_normalize(energy: pd.DataFrame, daily_weather: pd.DataFrame,
-                      fit_on: pd.Series | None = None) -> tuple[pd.DataFrame, dict]:
+def weather_normalize(energy: pd.DataFrame, daily_weather: pd.DataFrame, fit_on: pd.Series | None = None,
+                      gas_elasticity: float | None = None) -> tuple[pd.DataFrame, dict]:
     """Add weather-normalized gas, electricity and site energy (GJ) to each facility-year.
 
     ``fit_on`` marks the rows used to estimate the weather sensitivities (for example
-    buildings only, since pumping energy does not follow the weather). Fuel other than grid
-    electricity and gas (site energy minus both) is kept as reported.
+    buildings only, since pumping energy does not follow the weather). ``gas_elasticity``
+    replaces the fitted gas slope, for sensitivity checks. Fuel other than grid electricity
+    and gas (site energy minus both) is kept as reported.
     """
     dd = degree_days(daily_weather)
     norm = normal(dd)
@@ -78,7 +80,8 @@ def weather_normalize(energy: pd.DataFrame, daily_weather: pd.DataFrame,
     e["elec_gj"] = e["electricity_kwh"].fillna(0) * KWH_TO_GJ
     e["gas_gj"] = e["natural_gas_gj"].fillna(0)
     e["other_gj"] = (e["site_energy_gj"] - e["elec_gj"] - e["gas_gj"]).clip(lower=0)
-    e["gas_norm_gj"] = e["gas_gj"] * (norm["hdd"] / e["hdd"]) ** gas.value
+    gas_slope = gas.value if gas_elasticity is None else gas_elasticity
+    e["gas_norm_gj"] = e["gas_gj"] * (norm["hdd"] / e["hdd"]) ** gas_slope
     e["elec_norm_gj"] = e["elec_gj"] * (norm["cdd"] / e["cdd"]) ** elec.value
     e["site_norm_gj"] = e["gas_norm_gj"] + e["elec_norm_gj"] + e["other_gj"]
     info = {"normal": norm, "gas": gas, "electricity": elec, "degree_days": dd}
