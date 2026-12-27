@@ -36,26 +36,33 @@ def cmd_snapshot(args) -> int:
 
 
 def cmd_verify(args) -> int:
-    report = store.verify(record=args.record)
+    report = store.verify(lock=args.lock)
     print(report.to_string(index=False))
-    bad = report[~report["status"].isin(["ok", "recorded"])]
+    bad = report[report["status"] != "ok"]
     if len(bad):
         print(f"{len(bad)} source(s) differ from data/manifest.json: results may differ from the published ones")
     return 1 if len(bad) else 0
+
+
+# Each step runs after everything it reads: the demand report reads the settings check (select) and the
+# simulation tables, the site reads every report's tables, and the headlines read the final tables.
+REPRODUCE_ORDER = ("check", "select", "simulate", "forecast", "risk", "benchmark", "network", "energy", "brief", "site",
+                   "headlines")
+READS = {"forecast": ("select", "simulate"), "site": ("forecast", "risk", "network", "energy", "simulate"),
+         "headlines": ("network", "simulate", "forecast")}
 
 
 def cmd_reproduce(args) -> int:
     """Rebuild every published report and the site from the data in data/raw."""
     if args.fetch:
         cmd_fetch(argparse.Namespace(names=[], force=False, snapshot=None))
-    if cmd_verify(argparse.Namespace(record=False)) and not args.allow_changed:
+    if cmd_verify(argparse.Namespace(lock=False)) and not args.allow_changed:
         print("kops reproduce: stopping; the data differs from the manifest (use --allow-changed to go on)")
         return 1
-    steps = [("check", cmd_check), ("select", cmd_select), ("forecast", cmd_forecast), ("risk", cmd_risk),
-             ("benchmark", cmd_benchmark),
-             ("simulate", lambda a: cmd_simulate(argparse.Namespace(checks_only=False))),
-             ("network", cmd_network), ("energy", cmd_energy), ("brief", cmd_brief), ("site", cmd_site),
-             ("headlines", cmd_headlines)]
+    steps = {"check": cmd_check, "select": cmd_select, "simulate": lambda a: cmd_simulate(argparse.Namespace(
+        checks_only=False)), "forecast": cmd_forecast, "risk": cmd_risk, "benchmark": cmd_benchmark,
+        "network": cmd_network, "energy": cmd_energy, "brief": cmd_brief, "site": cmd_site, "headlines": cmd_headlines}
+    steps = [(name, steps[name]) for name in REPRODUCE_ORDER]
     for name, step in steps:
         print(f"== kops {name}")
         if step(args):
@@ -188,7 +195,8 @@ def main(argv: list[str] | None = None) -> int:
     sn.add_argument("tag", help="release tag, e.g. v0.1.0")
     sn.set_defaults(func=cmd_snapshot)
     v = sub.add_parser("verify", help="check downloaded data against data/manifest.json")
-    v.add_argument("--record", action="store_true", help="fill in content hashes missing from the manifest")
+    v.add_argument("--lock", action="store_true",
+                   help="adopt the downloaded data as the new reference (then rerun everything)")
     v.set_defaults(func=cmd_verify)
     r = sub.add_parser("reproduce", help="verify the data, then rebuild every report and the site (about 2 hours)")
     r.add_argument("--fetch", action="store_true", help="download any missing sources first")
