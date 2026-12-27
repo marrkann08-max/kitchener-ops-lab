@@ -38,6 +38,21 @@ def cmd_forecast(args) -> int:
     return 0
 
 
+def cmd_select(args) -> int:
+    from .data import store
+    from .demand.report import SELECTION
+    from .demand.selection import compare
+    from .demand.series import daily_counts
+    from .demand.service import daily_calls
+
+    sel = compare({"requests": daily_counts(store.load("contact_centre_requests"))["requests"],
+                   "calls": daily_calls(store.load("phone_queue_metrics"))})
+    SELECTION.parent.mkdir(parents=True, exist_ok=True)
+    sel.to_csv(SELECTION, index=False)
+    print(f"Wrote {SELECTION}")
+    return 0
+
+
 def cmd_risk(args) -> int:
     from .risk.report import write_report
 
@@ -72,6 +87,7 @@ def main(argv: list[str] | None = None) -> int:
     f.set_defaults(func=cmd_fetch)
     sub.add_parser("check", help="write the data quality report").set_defaults(func=cmd_check)
     sub.add_parser("forecast", help="backtest the demand models and write the forecast report").set_defaults(func=cmd_forecast)
+    sub.add_parser("select", help="check the demand model settings on validation years (slow)").set_defaults(func=cmd_select)
     sub.add_parser("risk", help="backtest the water main break model and write the risk report").set_defaults(func=cmd_risk)
     sub.add_parser("energy", help="benchmark facility energy and write the energy report").set_defaults(func=cmd_energy)
     sub.add_parser("site", help="build docs/data.js for the results site from reports/data").set_defaults(func=cmd_site)

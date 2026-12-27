@@ -11,6 +11,7 @@ from ..data import store
 from ..outputs import save_tables
 from .metrics import interval_scores, pinball, point_scores
 from .model import backtest
+from .selection import section as selection_section
 from .series import daily_counts, hourly_counts
 from .service import OPEN_HOURS, TARGET, daily_calls, daily_staffing, phone_request_shares, sensitivity, yearly
 from .staffing import ServiceTarget, hourly_profile, week_plan
@@ -224,7 +225,7 @@ def calls_section(phone: pd.DataFrame, requests: pd.DataFrame, results: dict, lo
 
 
 def build_report(requests: pd.DataFrame, weather: pd.DataFrame, phone: pd.DataFrame | None = None,
-                 log: Callable[[str], None] = print) -> tuple[str, dict]:
+                 log: Callable[[str], None] = print, selection: pd.DataFrame | None = None) -> tuple[str, dict]:
     y = daily_counts(requests)["requests"]
     results = {}
     calls_out = calls_section(phone, requests, results, log) if phone is not None else []
@@ -382,12 +383,19 @@ def build_report(requests: pd.DataFrame, weather: pd.DataFrame, phone: pd.DataFr
            "patient callers and steady arrivals, while real callers abandon and arrivals peak."] if phone is not None else []),
         "",
     ]
+    if selection is not None:
+        out += selection_section(selection)
     return "\n".join(out), results
 
 
+SELECTION = Path("reports/data/demand_config_selection.csv")
+
+
 def write_report(path: Path = Path("reports/demand-forecast.md"), log: Callable[[str], None] = print) -> Path:
+    """Write the report; the settings check is included once ``kops select`` has saved its table."""
+    selection = pd.read_csv(SELECTION) if SELECTION.exists() else None
     text, results = build_report(store.load("contact_centre_requests"), store.load("weather_daily"),
-                                 store.load("phone_queue_metrics"), log=log)
+                                 store.load("phone_queue_metrics"), log=log, selection=selection)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8")
     save_tables({
