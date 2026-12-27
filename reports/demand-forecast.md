@@ -1,13 +1,64 @@
-# Contact centre demand forecast
+# Contact centre demand forecast and staffing
 
 Generated 2026-12-26 by `kops forecast`. Backtest period 2024-01-01 to 2025-04-28 (484 days), model refit every Monday on all earlier data.
 
-## What is being forecast
+## Phone calls
+
+The City also publishes daily statistics for its main phone queue (2019-02-21 to 2023-07-30, 25 days missing). Calls presented are the demand that staffing has to meet, so they are the better target. Same model and backtest as for requests below, tested from 2022-07-01 with every Monday a new origin; missing days are left out of training and scoring.
+
+### Calls next day (1-day horizon)
+
+| | WAPE | WAPE normal days | MAE | bias | weekly WAPE |
+|---|---:|---:|---:|---:|---:|
+| Same weekday last week | 19.9% | 19.8% | 53.5 | +0.2% | 12.4% |
+| Mean of last 4 same weekdays | 18.1% | 17.8% | 48.5 | +0.4% | 11.8% |
+| Gradient boosting | 12.1% | 11.7% | 32.4 | +1.0% | 7.4% |
+
+### Calls week ahead (7-day horizon)
+
+| | WAPE | WAPE normal days | MAE | bias | weekly WAPE |
+|---|---:|---:|---:|---:|---:|
+| Same weekday last week | 19.9% | 19.8% | 53.5 | +0.2% | 12.4% |
+| Mean of last 4 same weekdays | 18.1% | 17.8% | 48.5 | +0.4% | 11.8% |
+| Gradient boosting | 13.4% | 13.0% | 35.9 | +1.6% | 10.0% |
+
+Next-day gradient boosting cuts 33% off daily error against the best baseline. The calibrated 80% interval contains 80.9% of days (mean width 103 calls).
+
+## What the queue statistics show
+
+Handle time and speed of answer are call-weighted means; service level is the share of handled calls answered within 30 seconds, the City's own threshold.
+
+| year | days | calls | handle (s) | speed of answer (s) | service level | abandoned | phone requests logged per call |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 2019 | 313 | 80,662 | 118 | 24 | 85.4% | 7.7% | 0.68 |
+| 2020 | 362 | 86,798 | 127 | 27 | 84.7% | 7.4% | 0.63 |
+| 2021 | 361 | 94,532 | 135 | 35 | 83.8% | 5.9% | 0.47 |
+| 2022 | 361 | 96,952 | 127 | 62 | 75.9% | 8.9% | 0.43 |
+| 2023 | 204 | 57,727 | 132 | 61 | 75.0% | 8.9% | 0.31 |
+
+- Service level fell from 85% in 2019 to 75% in 2023 while average speed of answer went from 24 to 61 seconds.
+- Phone requests logged per call presented went from 0.68 in 2019 to 0.31 in 2023. Calls rose over the same years, so most of the drop in logged requests is a change in what gets recorded, not in demand. Request counts are a weak proxy for workload.
+
+### Agents on the phones
+
+The data has no staffing figures, but Erlang C links calls, handle time and wait. For each weekday, "implied agents" is the whole number of agents whose predicted average wait is closest to the observed one, and "needed" is the fewest that would answer 80% of calls within 30 seconds. Both assume calls spread evenly over 9 open hours, so they are daily averages; peak hours need more. The last column is the mean of the City's published daily percentage, which counts calls slightly differently from the call-weighted figure above.
+
+| | weekdays | calls/day | implied agents | needed for 80/30 | gap | days short | published service level |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 2019 | 223 | 323.5 | 2.6 | 2.9 | 0.3 | 32.3% | 87.4% |
+| 2020 | 259 | 298.9 | 2.6 | 2.9 | 0.3 | 29.7% | 86.5% |
+| 2021 | 260 | 324.8 | 2.8 | 3.1 | 0.3 | 33.5% | 85.1% |
+| 2022 | 256 | 334.4 | 2.5 | 3.1 | 0.7 | 62.9% | 76.1% |
+| 2023 | 146 | 344.6 | 2.6 | 3.2 | 0.7 | 65.8% | 76.5% |
+
+Over 1,144 weekdays the gap between needed and implied agents correlates -0.62 with service level (offered load alone: -0.50). Since implied agents come from the observed wait, this is a consistency check rather than an independent result. What it adds is the split: the gap widened most in 2022, when agents needed went from 3.15 to 3.11 and agents implied by the wait from 2.81 to 2.45. The workload barely changed; fewer agents on the phones explains the gap.
+
+## Logged service requests
 
 Service requests logged by the City of Kitchener contact centre per day. These are requests staff recorded, not calls offered, so they measure the workload that reached the system.
 
 - `CREATE_DATE` is published with a UTC label but holds Kitchener wall-clock time: raw values peak 9am to 4pm and the peak does not move when daylight saving time changes. The label is dropped, not converted.
-- Weekdays averaged 273 requests in 2019 and 78 in 2024, the first test year.
+- Weekdays averaged 273 requests in 2019 and 78 in 2024, the first test year. Part of that drop is recording, not demand (see requests logged per call above).
 - 20 of the 484 test days are ordinary weekdays where logging fell below 40% of the previous four same weekdays (median 22 requests). They look like closures or reduced service, which a real schedule would know about in advance, so results are also shown without them.
 
 ## Accuracy
@@ -71,23 +122,26 @@ An 80% interval should contain 80% of days. The raw 10% and 90% quantile models 
 
 ## From forecast to staff
 
-The last backtest week turned into a staffing plan. Each day's forecast is spread over the hours using the weekday's hourly pattern from the 12 weeks before, Erlang C gives the agents needed on the phones each hour, shrinkage turns that into staff to schedule, and an integer program picks the fewest 8-hour shifts that cover every hour.
+The last backtest week of calls turned into a staffing plan. Each day's forecast is spread over the hours using the weekday's hourly pattern from the 12 weeks before, Erlang C gives the agents needed on the phones each hour, shrinkage turns that into staff to schedule, and an integer program picks the shifts that cover every hour with the fewest paid hours, mixing 8-hour and 4-hour shifts.
 
-Assumptions, since the open data has no call or staffing figures: open 8:00 to 17:00, 6 minutes handle time, 80% of contacts answered within 60 seconds, 30% shrinkage, 1 contact per logged request.
+Inputs from the City's phone queue: 138 seconds handle time (call-weighted mean of the 12 weeks before), 80% of calls answered within 30 seconds. Calls are spread over the hours using the timing of phone requests, since the queue data is daily only. Still assumed: open 8:00 to 17:00 and 30% shrinkage.
 
-| day | forecast requests | peak contacts/hour | peak agents on phones | staff | shift starts |
-|---|---:|---:|---:|---:|---|
-| 2025-04-22 Tue | 70 | 6.7 | 2 | 6 | 3×08:00, 3×09:00 |
-| 2025-04-23 Wed | 71 | 8.0 | 2 | 6 | 3×08:00, 3×09:00 |
-| 2025-04-24 Thu | 60 | 6.6 | 2 | 6 | 3×08:00, 3×09:00 |
-| 2025-04-25 Fri | 46 | 5.6 | 2 | 6 | 3×08:00, 3×09:00 |
-| 2025-04-26 Sat | 32 | 3.8 | 2 | 5 | 3×08:00, 2×09:00 |
-| 2025-04-27 Sun | 42 | 4.1 | 2 | 5 | 2×08:00, 3×09:00 |
-| 2025-04-28 Mon | 79 | 10.8 | 3 | 6 | 3×08:00, 3×09:00 |
+| day | forecast calls | peak contacts/hour | peak agents on phones | staff | staff-hours needed | paid hours | shift starts |
+|---|---:|---:|---:|---:|---:|---:|---|
+| 2023-07-24 Mon | 414 | 55.9 | 4 | 6 | 43 | 48 | 3×08:00 (8h), 3×09:00 (8h) |
+| 2023-07-25 Tue | 354 | 40.9 | 3 | 10 | 45 | 60 | 5×08:00 (8h), 5×13:00 (4h) |
+| 2023-07-26 Wed | 342 | 47.4 | 4 | 8 | 44 | 52 | 4×08:00 (8h), 1×09:00 (8h), 1×08:00 (4h), 2×13:00 (4h) |
+| 2023-07-27 Thu | 344 | 39.4 | 3 | 8 | 43 | 52 | 5×08:00 (8h), 3×13:00 (4h) |
+| 2023-07-28 Fri | 335 | 50.4 | 4 | 9 | 42 | 56 | 5×08:00 (8h), 1×08:00 (4h), 3×13:00 (4h) |
+| 2023-07-29 Sat | 151 | 23.0 | 3 | 5 | 28 | 32 | 1×08:00 (8h), 2×09:00 (8h), 2×08:00 (4h) |
+| 2023-07-30 Sun | 101 | 11.3 | 2 | 6 | 27 | 36 | 3×08:00 (8h), 3×13:00 (4h) |
+
+A 9-hour day cannot be covered by 8-hour shifts without overlap, so full shifts alone pay for 416 hours this week. Allowing 4-hour shifts cuts that by 19%, leaving 19% of paid hours above the hourly requirement.
 
 ## Limitations
 
 - The public extract ends on 2025-04-28, so the model cannot be checked against later demand.
 - Snowstorms and one-off surges drive the biggest misses (see the table above). Daily weather totals do not capture them well; storm warnings or hourly snowfall might.
 - The next-day forecast is close to unbiased (-0.2%) over the test period, but demand moved a lot between years, so the level needs watching after any service change.
-- Staffing numbers depend entirely on the assumptions above and are a method demonstration, not a roster.
+- The staffing plan uses the City's own call volumes and handle time, but shrinkage and opening hours are assumed, and the queue data has no hourly breakdown.
+- Agent figures are inferred, not observed: the City publishes no staffing data, and Erlang C assumes patient callers and steady arrivals, while real callers abandon and arrivals peak.
