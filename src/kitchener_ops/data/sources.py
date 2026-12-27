@@ -7,7 +7,7 @@ from functools import partial
 
 import pandas as pd
 
-from . import energy, weather
+from . import energy, phone, weather
 from .arcgis import fetch_layer
 
 KITCHENER_ARCGIS = "https://services1.arcgis.com/qAo1OsXi67t7XgmS/arcgis/rest/services"
@@ -48,6 +48,8 @@ SOURCES: dict[str, Source] = {s.name: s for s in [
     Source("contact_centre_requests", "Corporate Contact Centre Requests", "City of Kitchener",
            f"{KITCHENER_ARCGIS}/Corporate_Contact_Centre_Requests/FeatureServer", KITCHENER_LICENCE,
            _kitchener("Corporate_Contact_Centre_Requests", geometry=True), "demand forecasting and staffing"),
+    Source("phone_queue_metrics", "Phone Queue Metrics", "City of Kitchener", phone.URL, KITCHENER_LICENCE,
+           phone.fetch, "call volumes, handle times and service levels for staffing"),
     Source("water_main_breaks", "Water Main Breaks", "City of Kitchener",
            f"{KITCHENER_ARCGIS}/Water_Main_Breaks/FeatureServer", KITCHENER_LICENCE,
            _kitchener("Water_Main_Breaks", geometry=True), "break risk model"),
