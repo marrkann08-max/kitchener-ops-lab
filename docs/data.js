@@ -340,7 +340,13 @@ window.KOPS_DATA = {
     "sim_lo": 0.0878,
     "sim_hi": 0.2974
    }
-  ]
+  ],
+  "planner": {
+   "year": 2023,
+   "calls_per_day": 344.568,
+   "handle_s": 131.988,
+   "erlang_over_sim": 1.387022653341844
+  }
  },
  "demand": {
   "start": "2024-01-01",

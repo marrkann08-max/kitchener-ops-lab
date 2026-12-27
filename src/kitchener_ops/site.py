@@ -61,6 +61,15 @@ def calls_data(folder: Path = TABLE_DIR) -> dict:
              "gap_corrected": "sim_gap", "gap_corrected_lo": "sim_lo", "gap_corrected_hi": "sim_hi"}
     out["yearly"] = _records(yearly.merge(staffing[["year", "implied agents", "needed for 80/30", "gap"]], on="year", how="left")
                              .merge(sim, on="year", how="left").rename(columns=names))
+    # Defaults and calibration for the staffing planner: the latest year's weekday load, and how many more
+    # agents Erlang C asks for than the call-by-call simulation needs, over the years both cover.
+    needed = load_table("calls_simulation_yearly", folder).set_index("year")["needed_agents"]
+    both = staffing.set_index("year")["needed for 80/30"].dropna().index.intersection(needed.index)
+    last = staffing.dropna(subset=["calls/day"]).iloc[-1]
+    handle = yearly.set_index("year").loc[int(last["year"]), "handle_s"]
+    out["planner"] = {"year": int(last["year"]), "calls_per_day": float(last["calls/day"]), "handle_s": float(handle),
+                      "erlang_over_sim": float(staffing.set_index("year").loc[both, "needed for 80/30"].mean()
+                                               / needed.loc[both].mean())}
     return out
 
 

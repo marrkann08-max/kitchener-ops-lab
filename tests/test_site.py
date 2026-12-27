@@ -2,6 +2,7 @@ import json
 
 import numpy as np
 import pandas as pd
+import pytest
 
 from kitchener_ops import site
 from kitchener_ops.outputs import save_tables
@@ -33,9 +34,10 @@ def tables():
     calls_yearly = pd.DataFrame({"days": [300, 200], "calls": [8e4, 5e4], "handle_s": [120.0, 130.0],
                                  "answer_s": [24.0, 60.0], "service_level": [0.85, 0.75], "abandoned": [0.07, 0.09],
                                  "phone_requests_per_call": [0.68, np.nan]}, index=pd.Index([2019, 2023], name="year"))
-    calls_staffing = pd.DataFrame({"implied agents": [2.6, 2.6], "needed for 80/30": [2.9, 3.2], "gap": [0.3, 0.6]},
-                                  index=pd.Index([2019, 2023], name="year"))
-    simulation = pd.DataFrame({"gap_corrected": [-0.2, 0.2], "gap_corrected_lo": [-0.3, 0.1], "gap_corrected_hi": [-0.1, 0.3]},
+    calls_staffing = pd.DataFrame({"calls/day": [320.0, 340.0], "implied agents": [2.6, 2.6], "needed for 80/30": [2.9, 3.2],
+                                   "gap": [0.3, 0.6]}, index=pd.Index([2019, 2023], name="year"))
+    simulation = pd.DataFrame({"needed_agents": [2.0, 2.4], "gap_corrected": [-0.2, 0.2], "gap_corrected_lo": [-0.3, 0.1],
+                               "gap_corrected_hi": [-0.1, 0.3]},
                               index=pd.Index([2019, 2023], name="year"))
     groups = pd.DataFrame({"regional peers": [50], "regional median": [0.8], "Kitchener median": [1.0],
                            "excess GJ/yr": [500.0]}, index=["Offices"])
@@ -60,6 +62,8 @@ def test_site_data_is_valid_json_and_summarises_each_stage(tmp_path):
     assert data["risk"]["segments"][1]["street"] == "" and data["risk"]["segments"][1]["condition"] is None
     assert [f["facility"] for f in data["energy"]["top"]] == ["B", "A"]  # C is flagged as data to check
     assert data["energy"]["excess_share"] == 1000 / 5000
+    assert data["calls"]["planner"] == {"year": 2023, "calls_per_day": 340.0, "handle_s": 130.0,
+                                        "erlang_over_sim": pytest.approx((2.9 + 3.2) / (2.0 + 2.4))}
     assert data["calls"]["yearly"][1]["sim_gap"] == 0.2 and data["calls"]["yearly"][0]["sim_lo"] == -0.3
     assert data["calls"]["yearly"][1]["needed"] == 3.2 and data["calls"]["yearly"][1]["phone_requests_per_call"] is None
     assert data["risk"]["paper"][0] == {"method": "Gradient boosting", "auc_pr": 0.29, "roc_auc": 0.91, "lift": 12.0}
