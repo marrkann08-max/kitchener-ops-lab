@@ -46,20 +46,37 @@ The model's AUC-PR is 0.29, below the paper's figures. AUC-PR moves with the sha
 
 ### Pressure, traffic and service connections
 
-Kitchener also publishes static pressure at every hydrant, traffic counts and truck and bus routes for each road segment, and every service pipe with its main and install date. Each is a known break driver in the literature, so each was added to the model, one at a time and all together, on the same test windows (share of breaks in the riskiest 10% of network length):
+Kitchener also publishes static pressure at every hydrant, traffic counts and truck and bus routes for each road segment, and every service pipe with its main and install date. Each is a known break driver in the literature, so each was added to the model, one at a time and all together, on the same test windows (share of breaks in the riskiest 10% of network length). Each snapshot only sees services and hydrants installed before it and traffic counts made in earlier years. Pressure readings are all dated 2025–2026, so they are today's values, as are truck routes, bus routes and road class, which have no history; the latest window (2024) is the fairest test for those:
 
 | | 2012 | 2015 | 2018 | 2021 | 2024 | mean |
 |---|---:|---:|---:|---:|---:|---:|
 | current features | 50.2% | 50.2% | 46.5% | 51.0% | 51.6% | 49.9% |
-| + pressure_psi | 49.8% | 51.2% | 46.9% | 50.5% | 45.6% | 48.8% |
-| + log_aadt | 45.9% | 51.2% | 48.4% | 50.5% | 52.6% | 49.7% |
+| + pressure_psi | 46.8% | 49.8% | 48.4% | 50.5% | 47.9% | 48.7% |
+| + log_aadt | 45.5% | 50.2% | 46.5% | 49.0% | 52.1% | 48.7% |
 | + truck_route | 45.5% | 48.4% | 46.0% | 51.4% | 50.7% | 48.4% |
 | + bus_route | 49.4% | 48.4% | 44.1% | 50.0% | 51.2% | 48.6% |
 | + road_class | 46.3% | 49.3% | 44.6% | 51.0% | 51.2% | 48.5% |
 | + services_per_km | 48.5% | 50.7% | 46.5% | 50.5% | 48.4% | 48.9% |
-| + all six | 44.6% | 47.5% | 48.8% | 50.5% | 49.3% | 48.1% |
+| + all six | 46.8% | 47.0% | 44.6% | 48.6% | 46.0% | 46.6% |
 
-None of them raises mean capture: the best, log_aadt, changes it by -0.2 points, and all six together by -1.8. Window-to-window movement for the current model alone is 5.1 points, so these differences are noise. Past breaks, breaks nearby, material and age already carry what these layers know, so the model keeps its current features. Soil was also checked: the provincial soil survey maps 82% of Kitchener's pipe length as "urban" with no soil class, and the surficial geology map is not under an open licence.
+None of them raises mean capture: the best, services_per_km, changes it by -1.0 points, and all six together by -3.3. Window-to-window movement for the current model alone is 5.1 points, so these differences are noise. In the latest window, today's-value features change capture by -3.7 to -0.5 points. Past breaks, breaks nearby, material and age already carry what these layers know, so the model keeps its current features. Soil was also checked: the provincial soil survey maps 82% of Kitchener's pipe length as "urban" with no soil class, and the surficial geology map is not under an open licence.
+
+### Pipes that are no longer in the inventory
+
+The open inventory lists only mains in service today. Its schema has an ABANDONED status, but no abandoned mains are published. A main that broke often and was replaced is missing from every past snapshot, so the older test windows lose breaks, and training sees a safer network than existed. Two checks:
+
+- **Bounds.** Breaks that cannot be matched to a pipe in today's inventory could not be scored. Counting every one as missed gives the low end of the capture range; counting every one as caught gives the high end.
+- **Ghost pipes.** Break records keep the asset ID, and often the material, size and install year, of 230 mains that are gone now. They were rebuilt (length set to the median for their material) and added to training only, kept in service until the end of the year of their last break. The real removal date is later, so this still under-counts them.
+
+| | breaks on today's pipes | breaks not on today's pipes | capture | capture range | trained with ghost pipes |
+|---|---:|---:|---:|---:|---:|
+| 2012 | 231 | 54 | 50.2% | 41%–60% | 45.5% |
+| 2015 | 217 | 51 | 50.2% | 41%–60% | 49.3% |
+| 2018 | 213 | 40 | 46.5% | 39%–55% | 46.9% |
+| 2021 | 208 | 14 | 51.0% | 48%–54% | 51.0% |
+| 2024 | 215 | 5 | 51.6% | 50%–53% | 54.9% |
+
+The range is 19 points wide for 2012 and 2 for 2024: recent windows are barely affected, because few of their breaks were on mains that are gone now, while numbers for the oldest windows carry real doubt. Adding ghost pipes to training moves capture by -4.8 to +3.3 points, in both directions, so the survivors-only training set is not what limits the model. Publishing abandoned mains with their removal dates would remove this doubt.
 
 ### Pipes in service on 2021-01-01, breaks to 2023-12-31
 
