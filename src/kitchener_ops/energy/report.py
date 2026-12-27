@@ -138,7 +138,7 @@ def build_report(energy: pd.DataFrame, daily_weather: pd.DataFrame) -> tuple[str
         "- No occupancy, opening hours or equipment data, so peers are only roughly comparable.",
         "",
     ]
-    cols = ["facility", "group", "floor_area_m2", "eui", "peer_median_eui", "ratio_to_peers", "excess_gj",
+    cols = ["facility", "group", "floor_area_m2", "site_norm_gj", "eui", "peer_median_eui", "ratio_to_peers", "excess_gj",
             "trend_per_year", "ranked", "check_data"]
     return "\n".join(out), {"energy_benchmark": s[cols], "energy_by_year": by_year}
 

@@ -54,6 +54,14 @@ def cmd_energy(args) -> int:
     return 0
 
 
+def cmd_site(args) -> int:
+    from .site import write
+
+    path = write()
+    print(f"Wrote {path}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="kops", description="Kitchener Operations Lab")
     sub = p.add_subparsers(dest="command", required=True)
@@ -66,6 +74,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("forecast", help="backtest the demand models and write the forecast report").set_defaults(func=cmd_forecast)
     sub.add_parser("risk", help="backtest the water main break model and write the risk report").set_defaults(func=cmd_risk)
     sub.add_parser("energy", help="benchmark facility energy and write the energy report").set_defaults(func=cmd_energy)
+    sub.add_parser("site", help="build docs/data.js for the results site from reports/data").set_defaults(func=cmd_site)
     args = p.parse_args(argv)
     try:
         return args.func(args)
