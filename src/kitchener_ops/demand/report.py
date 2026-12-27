@@ -14,7 +14,7 @@ from .model import backtest
 from .selection import section as selection_section
 from .series import daily_counts, hourly_counts
 from .service import OPEN_HOURS, TARGET, daily_calls, daily_staffing, phone_request_shares, sensitivity, yearly
-from .simulation import CALIBRATION_END
+from .simulation import CALIBRATION_END, drop_interval
 from .staffing import ServiceTarget, hourly_profile, week_plan
 
 TEST_START = "2024-01-01"
@@ -113,23 +113,43 @@ def sensitivity_lines(sens: pd.DataFrame, year: int) -> list[str]:
             "|---|---:|---:|---:|---:|", *rows]
 
 
-def simulation_section(cal: pd.DataFrame, sim: pd.DataFrame, erlang_c: pd.DataFrame, jump: int) -> list[str]:
-    """Words for the call-by-call simulation (``kops simulate``), set against the Erlang C reading."""
+def simulation_section(cal: pd.DataFrame, sim: pd.DataFrame, erlang_c: pd.DataFrame, jump: int,
+                       checks: dict | None = None) -> list[str]:
+    """Words for the call-by-call simulation (``kops simulate``), set against the Erlang C reading.
+
+    ``checks`` holds the optional diagnostics: ``drop`` (change in implied agents into ``jump``
+    with a 90% interval), ``replication`` and ``identifiability`` tables.
+    """
+    checks = checks or {}
     best = cal.iloc[0]
     exp = cal[(cal["q"] == 0) & (cal["cv"] == 1.0)]
     sim = sim.set_index("year") if "year" in sim.columns else sim
     ec = erlang_c.assign(gap=erlang_c["needed_agents"] - erlang_c["implied_agents"])
     years = [y for y in sim.index if y in ec.index]
-    rows = [f"| {y} | {sim.at[y, 'implied_agents']:.2f} | {sim.at[y, 'needed_agents']:.2f} | {sim.at[y, 'gap_agents']:+.2f} "
-            f"| {ec.at[y, 'gap']:+.2f} | {sim.at[y, 'service_level']:.0%} | {sim.at[y, 'sim_service_level']:.0%} |"
-            for y in years]
+    corrected = "gap_corrected" in sim.columns
+    gap = sim["gap_corrected"] if corrected else sim["gap_agents"]
+
+    def cells(y):
+        c = f"| {y} | {sim.at[y, 'implied_agents']:.2f} | {sim.at[y, 'needed_agents']:.2f} | {sim.at[y, 'gap_agents']:+.2f} "
+        if corrected:
+            c += (f"| {sim.at[y, 'gap_corrected']:+.2f} ({sim.at[y, 'gap_corrected_lo']:+.2f} to "
+                  f"{sim.at[y, 'gap_corrected_hi']:+.2f}) ")
+        return c + f"| {ec.at[y, 'gap']:+.2f} | {sim.at[y, 'service_level']:.0%} | {sim.at[y, 'sim_service_level']:.0%} |"
+
+    head = "| year | implied agents | needed for 80/30 | gap as fitted |"
+    rule = "|---|---:|---:|---:|"
+    if corrected:
+        head, rule = head + " gap corrected for bias (90% interval) |", rule + "---:|"
+    head, rule = head + " gap by Erlang C | published service level | simulated |", rule + "---:|---:|---:|"
     drop_sim = sim.at[jump, "implied_agents"] - sim.at[jump - 1, "implied_agents"]
     drop_ec = ec.at[jump, "implied_agents"] - ec.at[jump - 1, "implied_agents"]
-    before, after = sim.loc[sim.index < jump, "gap_agents"].mean(), sim.loc[sim.index >= jump, "gap_agents"].mean()
+    before, after = gap[gap.index < jump].mean(), gap[gap.index >= jump].mean()
     ec_after = ec.loc[[y for y in years if y >= jump], "gap"].mean()
     need_ratio = (ec.loc[years, "needed_agents"] / sim.loc[years, "needed_agents"]).mean() - 1
     test = sim[sim.index > CALIBRATION_END]
-    return [
+    drop = checks.get("drop")
+    drop_text = f" (90% interval {drop[1]:+.2f} to {drop[2]:+.2f}, resampling whole weeks)" if drop else ""
+    out = [
         "### A call-by-call simulation of the queue",
         "",
         "Erlang C is a formula with three assumptions the published data contradicts: nobody hangs up, calls arrive "
@@ -139,6 +159,10 @@ def simulation_section(cal: pd.DataFrame, sim: pd.DataFrame, erlang_c: pd.DataFr
         "published abandonment rate; and staffing is counted in agent-hours, with extra agents in the busiest hours. "
         "The agent-hours whose simulated speed of answer matches the published one are the day's implied staffing.",
         "",
+        "This is an inverse estimate: it reads the staffing that each day's published wait and abandonment imply. "
+        "It does not forecast a day it has not seen, and it has not been checked against real rosters, which are "
+        "not published.",
+        "",
         f"Two settings were chosen on {CALIBRATION_END - 1}–{CALIBRATION_END} days only, by how well the simulation "
         f"reproduced what it was not fitted to: service level and the share of hang-ups within 30 seconds. The "
         f"best has {best['q']:.0%} of callers very impatient and handle times with a coefficient of variation of "
@@ -146,20 +170,58 @@ def simulation_section(cal: pd.DataFrame, sim: pd.DataFrame, erlang_c: pd.DataFr
         f"{exp['service_level_mae'].iat[0] * 100:.1f} points a day against {best['service_level_mae'] * 100:.1f}. On "
         f"{int(test['days'].sum()):,} later weekdays, which played no part in choosing them, it misses the published "
         f"service level by {(test['sim_service_level'] - test['service_level']).abs().mean() * 100:.1f} points a year "
-        "on average:",
+        "on average. Service level is not fitted, but it moves with the wait, which is, so this check tests the shape "
+        "of the wait more than the staffing:",
         "",
-        "| year | implied agents | needed for 80/30 | gap | gap by Erlang C | published service level | simulated |",
-        "|---|---:|---:|---:|---:|---:|---:|",
-        *rows,
-        "",
-        f"The {jump} drop in agent time holds: {drop_sim:+.2f} agents in the simulation against {drop_ec:+.2f} by "
-        f"Erlang C. The size of the shortfall does not. With callers who hang up and uneven calls, fewer agents meet "
-        f"the target than Erlang C says (it asks for {need_ratio:.0%} more), so the simulation finds a margin of "
-        f"{-before:.2f} agents before {jump} and a shortfall of {after:.2f} from {jump} on, against {ec_after:.2f} by "
-        "Erlang C. A shortfall that small fits the published service level slipping just below 80%; the Erlang C "
-        f"figures above overstate it, and the gap the staffing plan below works from is Erlang C's.",
+        head,
+        rule,
+        *[cells(y) for y in years],
         "",
     ]
+    if corrected:
+        out += [
+            "**Bias.** A real day happens once, and one day's wait is skewed: usually a little below its long-run "
+            "average, sometimes far above it. Matching it to a simulated average therefore tends to find too many "
+            "agents. To measure this, the fit was run on synthetic days with the calls, handle time, staffing and "
+            "patience it found for 40 real days a year, each simulated once and fitted with other random callers. "
+            f"It overstates agents by {sim['implied_bias'].mean():.2f} on average and so reads the gap "
+            f"{-sim['gap_bias'].mean():.2f} agents too low (about ±{sim['gap_bias_se'].mean():.2f} per year from the "
+            "sample). The corrected column subtracts each year's bias; its interval resamples whole weeks of the "
+            "real days.",
+            "",
+        ]
+    rep = checks.get("replication")
+    if rep is not None:
+        spread = rep.groupby("year")["gap_agents"].agg(lambda v: v.max() - v.min()).max()
+        many = rep["run"].iloc[-1]
+        out += [
+            f"**Random noise.** Each day is fitted with three runs. Refitting every fifth day with other random "
+            f"callers, and again with {many}, moves no year's mean gap by more than {spread:.2f} agents.",
+            "",
+        ]
+    ident = checks.get("identifiability")
+    if ident is not None:
+        err = ident["fit_agents"] - ident["agents"]
+        ratio = ident["fit_patience_s"] / ident["patience_s"]
+        out += [
+            f"**Can staffing and patience be told apart?** On {len(ident)} synthetic days with known staffing (2.2 to "
+            f"3.1 agents) and patience (2.5 to 20 minutes), one day's fit lands within {err.abs().quantile(0.9):.2f} "
+            f"agents of the truth nine times in ten, and half of its patience estimates are within "
+            f"{(ratio.quantile(0.75) / ratio.quantile(0.25)) ** 0.5 - 1:.0%} of the truth. Single days are noisy; "
+            "yearly means of about 250 days are what the table above reports.",
+            "",
+        ]
+    out += [
+        f"The {jump} drop in agent time holds: {drop_sim:+.2f} agents in the simulation{drop_text}, against "
+        f"{drop_ec:+.2f} by Erlang C. The size of the shortfall does not. With callers who hang up and uneven calls, "
+        f"fewer agents meet the target than Erlang C says (it asks for {need_ratio:.0%} more), so the simulation"
+        f"{', after the bias correction,' if corrected else ''} finds a margin of {-before:.2f} agents before {jump} "
+        f"and a shortfall of {after:.2f} from {jump} on, against {ec_after:.2f} by Erlang C. That fits the published "
+        "service level slipping just below 80%; the Erlang C figures above overstate the shortfall, and the gap the "
+        "staffing plan below works from is Erlang C's.",
+        "",
+    ]
+    return out
 
 
 def calls_section(phone: pd.DataFrame, requests: pd.DataFrame, results: dict, log: Callable[[str], None],
@@ -277,7 +339,7 @@ def calls_section(phone: pd.DataFrame, requests: pd.DataFrame, results: dict, lo
         "",
     ]
     if simulation is not None:
-        out += simulation_section(*simulation, by_year, jump)
+        out += simulation_section(simulation[0], simulation[1], by_year, jump, *simulation[2:])
     return out
 
 
@@ -449,11 +511,27 @@ def build_report(requests: pd.DataFrame, weather: pd.DataFrame, phone: pd.DataFr
 SELECTION = Path("reports/data/demand_config_selection.csv")
 
 
+def load_simulation(folder: Path) -> tuple | None:
+    """The saved ``kops simulate`` tables: calibration, yearly, and a dict of checks if present."""
+    files = {k: folder / f"calls_simulation_{k}.csv" for k in
+             ("calibration", "yearly", "daily", "replication", "identifiability")}
+    if not (files["calibration"].exists() and files["yearly"].exists()):
+        return None
+    checks = {}
+    if files["daily"].exists():
+        daily = pd.read_csv(files["daily"], parse_dates=["date"]).set_index("date")
+        g = daily.groupby(daily.index.year)["implied_agents"].mean().diff()
+        checks["drop"] = drop_interval(daily, int(g.idxmin()))
+    for k in ("replication", "identifiability"):
+        if files[k].exists():
+            checks[k] = pd.read_csv(files[k], index_col=0)
+    return pd.read_csv(files["calibration"]), pd.read_csv(files["yearly"]), checks
+
+
 def write_report(path: Path = Path("reports/demand-forecast.md"), log: Callable[[str], None] = print) -> Path:
     """Write the report; the settings check is included once ``kops select`` has saved its table."""
     selection = pd.read_csv(SELECTION) if SELECTION.exists() else None
-    sim_files = [SELECTION.parent / f"calls_simulation_{k}.csv" for k in ("calibration", "yearly")]
-    simulation = tuple(pd.read_csv(f) for f in sim_files) if all(f.exists() for f in sim_files) else None
+    simulation = load_simulation(SELECTION.parent)
     text, results = build_report(store.load("contact_centre_requests"), store.load("weather_daily"),
                                  store.load("phone_queue_metrics"), log=log, selection=selection, simulation=simulation)
     path.parent.mkdir(parents=True, exist_ok=True)
