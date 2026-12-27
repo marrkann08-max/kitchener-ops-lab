@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kitchener Operations Lab: results</title>
+<link rel="icon" type="image/svg+xml" href="logo.svg">
 <meta name="description" content="Demand forecasting, water main break risk and facility energy benchmarking for City of Kitchener operations, built on public open data.">
 <style>
   .viz-root {
@@ -39,8 +40,15 @@
     font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
   }
   .wrap { max-width: 1040px; margin: 0 auto; padding: 40px 20px 64px; }
-  header h1 { font-size: 28px; line-height: 1.2; margin: 0 0 8px; font-weight: 650; }
+  header h1 { font-size: 28px; line-height: 1.2; margin: 0 0 8px; font-weight: 650; display: flex; align-items: center; gap: 12px; }
+  header h1 img { width: 40px; height: 40px; flex: none; }
   header p { margin: 0; color: var(--text-secondary); max-width: 720px; }
+  nav.sections { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 0; margin: 0 0 8px;
+    background: var(--page); border-bottom: 1px solid var(--grid); }
+  nav.sections a { font-size: 14px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border); color: var(--text-primary);
+    text-decoration: none; background: var(--surface-1); }
+  nav.sections a:hover, nav.sections a:focus-visible { border-color: var(--text-primary); }
+  section { scroll-margin-top: 64px; }
   header .links { margin-top: 12px; display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
   a { color: var(--link); }
   .theme { margin-left: auto; font: inherit; font-size: 13px; color: var(--text-secondary); background: var(--surface-1);
@@ -95,6 +103,9 @@
   .planner-rules button[aria-checked="true"] { border-color: var(--text-primary); font-weight: 600; }
   .planner-rules i { width: 12px; height: 3px; border-radius: 2px; display: inline-block; }
   .planner-map canvas { display: block; touch-action: none; }
+  .staff-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px 24px; margin: 4px 0 14px; }
+  .staff-controls .planner-budget { min-width: 0; }
+  #staffing-planner tr.on td { font-weight: 600; }
   .planner-stat { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--grid); font-size: 14px; }
   .planner-stat span { color: var(--text-secondary); }
   .planner-stat b { font-variant-numeric: tabular-nums; font-size: 18px; }
@@ -105,7 +116,7 @@
 <div class="viz-root">
 <div class="wrap">
   <header>
-    <h1>Kitchener Operations Lab</h1>
+    <h1><img src="logo.svg" alt="">Kitchener Operations Lab</h1>
     <p>Models for City of Kitchener operations, built only on public open data and tested on periods they were not trained on: contact-centre calls and staffing, water main break risk, and facility energy.</p>
     <div class="links">
       <a href="https://github.com/marrkann08-max/kitchener-ops-lab">Code on GitHub</a>
@@ -116,6 +127,11 @@
     </div>
   </header>
 
+  <nav class="sections" aria-label="Sections">
+    <a href="#calls">Calls</a><a href="#staffing">Staffing planner</a><a href="#demand">Service requests</a>
+    <a href="#risk">Water main risk</a><a href="#network">Water network</a><a href="#planner-section">Renewal planner</a><a href="#energy">Energy</a>
+  </nav>
+
   <section id="calls">
     <h2>Contact-centre calls and staffing</h2>
     <p class="lede">Calls presented to the City's main phone queue, forecast one day ahead and scored on every day from July 2022 the model had not seen. The same queue statistics, run back through a call-by-call simulation, estimate how far agent time on the phones fell behind the City's target of 80% of calls answered within 30 seconds.</p>
@@ -125,6 +141,12 @@
       <div class="card"><h3>Agents short of the 80/30 target</h3><div class="sub">Weekday average: agents needed for 80% of calls within 30 s, minus agents the published waits imply. Below zero is a margin.</div><div id="calls-bars"></div>
         <p class="fine">Inferred, not observed: the City publishes no staffing data. The simulation follows every call, including callers who hang up; it reproduces service level on years it was not tuned on and is corrected for its own bias. Erlang C assumes nobody hangs up, so it overstates the gap. Both show the 2022 drop. Fewer staff can't be told apart from staff doing other work.</p></div>
     </div>
+  </section>
+
+  <section id="staffing">
+    <h2>Staffing planner</h2>
+    <p class="lede">How many agents a day's calls need, for a service target. Move the sliders; the defaults are the main phone queue's latest year.</p>
+    <div id="staffing-planner"></div>
   </section>
 
   <section id="demand">
@@ -184,5 +206,6 @@
 <script src="charts.js"></script>
 <script src="map-data.js"></script>
 <script src="planner.js"></script>
+<script src="staffing.js"></script>
 </body>
 </html>
