@@ -8,7 +8,7 @@
 
 **Forecasting, risk and benchmarking models for City of Kitchener operations, built only on public open data.**
 
-**[Results page](https://marrkann08-max.github.io/kitchener-ops-lab/)** · [Detailed results](https://github.com/marrkann08-max/kitchener-ops-lab/blob/main/RESULTS.md) · [Two-page brief (PDF)](https://github.com/marrkann08-max/kitchener-ops-lab/raw/main/reports/brief.pdf) · [Model cards](https://github.com/marrkann08-max/kitchener-ops-lab/blob/main/MODEL_CARDS.md) · [Full reports](https://github.com/marrkann08-max/kitchener-ops-lab/tree/main/reports/)
+**[Results page](https://marrkann08-max.github.io/kitchener-ops-lab/)** · [Detailed results](https://github.com/marrkann08-max/kitchener-ops-lab/blob/main/RESULTS.md) · [Two-page brief (PDF)](https://marrkann08-max.github.io/kitchener-ops-lab/brief.pdf) · [Model cards](https://github.com/marrkann08-max/kitchener-ops-lab/blob/main/MODEL_CARDS.md) · [Full reports](https://github.com/marrkann08-max/kitchener-ops-lab/tree/main/reports/)
 
 <a href="https://marrkann08-max.github.io/kitchener-ops-lab/#overview"><img src="https://raw.githubusercontent.com/marrkann08-max/kitchener-ops-lab/main/docs/video-thumb.jpg" width="49%" alt="Play the one-minute overview video"></a>
 <a href="https://marrkann08-max.github.io/kitchener-ops-lab/"><img src="https://raw.githubusercontent.com/marrkann08-max/kitchener-ops-lab/main/docs/screenshot-wide.png" width="49%" alt="The results page: call forecast, staffing gap, water main risk, renewal planner and energy benchmarks"></a>

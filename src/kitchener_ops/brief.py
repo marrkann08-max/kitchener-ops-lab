@@ -2,7 +2,7 @@
 
 Only the markdown the brief uses is handled: headings, paragraphs, bold, italics, links and
 bulleted or numbered lists. Print it to PDF from a browser, or headless:
-``chrome --headless --print-to-pdf=reports/brief.pdf docs/brief.html``.
+``chrome --headless --print-to-pdf=docs/brief.pdf docs/brief.html``.
 """
 from __future__ import annotations
 
