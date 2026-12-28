@@ -220,7 +220,7 @@ kops reproduce
 
 Each [release](https://github.com/marrkann08-max/kitchener-ops-lab/releases) carries the package, that data snapshot (with an attribution file for each source's licence) and the brief as a PDF.
 
-`requirements.lock` pins the exact package versions the published results were built with (`pip install -r requirements.lock`); CI runs the tests on it as well as on Python 3.11 to 3.14.
+`requirements.lock` pins the exact package versions the published results were built with (`pip install -r requirements.lock`); CI runs the tests on it, on Python 3.11 to 3.14, and on the oldest versions `pyproject.toml` allows. A weekly [Reproduce](.github/workflows/reproduce.yml) workflow rebuilds everything from the v0.1.0 snapshot on a clean machine and fails if a result table moves (`python scripts/compare_outputs.py` does the same check locally).
 
 Downloads are cached in `data/raw/`. `data/manifest.json` is committed: it records each source's URL, licence, download time, row count, file checksum and a checksum of the table's column names and values. `kops verify` passes a file whose bytes match, or whose values match when another pyarrow or pandas wrote or read it; CI checks this on the oldest supported versions as well as the newest. City sources change, so `kops verify` says whether your copy matches the one the reports were built from. `kops fetch --force` refreshes them. `tests/test_headlines.py` fails if a figure quoted in the README or brief no longer matches the result tables.
 

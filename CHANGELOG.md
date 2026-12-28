@@ -7,6 +7,9 @@
 - **[PILOT_PROPOSAL.md](PILOT_PROPOSAL.md)**: a 90-day plan for testing the models on the City's own records.
 - A logo drawn from Kitchener's water mains, a section menu on the results page, and a shorter README first screen.
 - **Fixed:** `kops verify` reported every source as changed under pandas 2.2, because the content checksum used pandas' type names and text forms. It now passes a file whose bytes match the manifest, and otherwise compares a checksum of column names and plain values that is the same under every supported pandas (checked: 17 of 17 sources under pandas 2.2.3, numpy 1.26 and pyarrow 15, including files rewritten by that pyarrow). Older manifests still verify. A new CI job runs the tests on the oldest supported versions.
+- **Fixed:** network and renewal rankings depended on the order numpy summed fractional customer counts and install years, so tied segments could swap between platforms. They now rank on rounded keys with stated tie-breakers (most customers, then hydrants, then main length; valve and segment ids last). Customer counts are unchanged; oldest-first renewal moves by under 0.3 breaks and at most 36 customer outages over 20 years.
+- **Fixed:** one README line still gave the tuning effect as 0.7 points after `kops select` was rerun (1.4). That figure is now computed and checked like the other headlines.
+- A weekly **Reproduce** workflow downloads the v0.1.0 data snapshot, runs `kops verify` and `kops reproduce --quick` with the locked versions, and fails if any result table moves beyond a relative 1e-4 (`scripts/compare_outputs.py`).
 - The results page now scores weekly error on complete weeks with every day published, as the report does (calls: 5.5%).
 
 ## 0.1.0 (2026-12-27)

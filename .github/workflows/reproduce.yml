@@ -1,0 +1,32 @@
+name: Reproduce
+
+# Rebuilds every result from the released data snapshot with the locked versions, then checks
+# that the tables match the committed ones. Weekly, and on demand. The three slow demand steps
+# (about 4 hours) are reused from the committed tables; run `kops reproduce` locally for those.
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - run: pip install -r requirements.lock && pip install --no-deps -e .
+      - name: Download the data the published results were built from
+        run: kops fetch --snapshot v0.1.0
+      - run: kops verify
+      - run: kops reproduce --quick
+      - name: Compare with the committed tables
+        run: python scripts/compare_outputs.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Files that changed (reports and site are rebuilt from the tables)
+        if: always()
+        run: git status --short | tee -a "$GITHUB_STEP_SUMMARY"
