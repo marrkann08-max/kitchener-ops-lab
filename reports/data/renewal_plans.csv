@@ -1,0 +1,4931 @@
+,strategy,budget_m,candidate,year
+0,oldest,2,26,4
+1,oldest,2,27,4
+2,oldest,2,29,3
+3,oldest,2,66,3
+4,oldest,2,467,0
+5,oldest,2,469,0
+6,oldest,2,583,0
+7,oldest,2,700,3
+8,oldest,2,911,2
+9,oldest,2,996,2
+10,oldest,2,1009,0
+11,oldest,2,1033,1
+12,oldest,2,1035,0
+13,oldest,2,1045,3
+14,oldest,2,1158,1
+15,oldest,2,1184,1
+16,oldest,2,1189,0
+17,oldest,2,1208,4
+18,oldest,2,1212,4
+19,oldest,2,1214,4
+20,oldest,2,1216,3
+21,oldest,2,1217,2
+22,oldest,2,1371,1
+23,oldest,2,1378,3
+24,oldest,2,1398,1
+25,oldest,2,1400,2
+26,oldest,2,1402,1
+27,oldest,2,1416,0
+28,oldest,2,1421,3
+29,oldest,2,1422,1
+30,oldest,2,1525,0
+31,oldest,2,1651,1
+32,oldest,2,1654,0
+33,oldest,2,1778,4
+34,oldest,2,1854,4
+35,oldest,2,1856,1
+36,oldest,2,2423,2
+37,oldest,2,2785,1
+38,oldest,2,2807,0
+39,oldest,2,2877,3
+40,oldest,2,3951,1
+41,oldest,2,4414,0
+42,oldest,2,4456,1
+43,oldest,2,4573,0
+44,oldest,2,4574,2
+45,oldest,2,4578,2
+46,oldest,2,4580,2
+47,oldest,2,4586,1
+48,oldest,2,4588,2
+49,oldest,2,4595,1
+50,oldest,2,4596,2
+51,oldest,2,4609,0
+52,oldest,2,4610,0
+53,oldest,2,4629,0
+54,oldest,2,4634,3
+55,oldest,2,4676,2
+56,oldest,2,4881,3
+57,oldest,2,4921,1
+58,oldest,2,4930,0
+59,oldest,2,5014,2
+60,oldest,2,5148,4
+61,oldest,2,5208,4
+62,oldest,4,26,2
+63,oldest,4,27,4
+64,oldest,4,29,1
+65,oldest,4,34,3
+66,oldest,4,35,4
+67,oldest,4,66,1
+68,oldest,4,205,4
+69,oldest,4,368,4
+70,oldest,4,386,2
+71,oldest,4,403,4
+72,oldest,4,408,4
+73,oldest,4,431,4
+74,oldest,4,467,0
+75,oldest,4,468,4
+76,oldest,4,469,0
+77,oldest,4,583,1
+78,oldest,4,700,0
+79,oldest,4,760,3
+80,oldest,4,772,3
+81,oldest,4,818,4
+82,oldest,4,821,3
+83,oldest,4,895,2
+84,oldest,4,898,3
+85,oldest,4,911,1
+86,oldest,4,996,1
+87,oldest,4,1009,0
+88,oldest,4,1031,4
+89,oldest,4,1033,0
+90,oldest,4,1034,4
+91,oldest,4,1035,0
+92,oldest,4,1041,4
+93,oldest,4,1045,1
+94,oldest,4,1158,2
+95,oldest,4,1184,0
+96,oldest,4,1189,0
+97,oldest,4,1208,2
+98,oldest,4,1212,2
+99,oldest,4,1214,2
+100,oldest,4,1216,1
+101,oldest,4,1217,1
+102,oldest,4,1247,4
+103,oldest,4,1371,0
+104,oldest,4,1374,3
+105,oldest,4,1378,1
+106,oldest,4,1388,2
+107,oldest,4,1395,4
+108,oldest,4,1398,0
+109,oldest,4,1400,1
+110,oldest,4,1402,0
+111,oldest,4,1403,3
+112,oldest,4,1405,2
+113,oldest,4,1408,2
+114,oldest,4,1415,2
+115,oldest,4,1416,0
+116,oldest,4,1420,3
+117,oldest,4,1421,1
+118,oldest,4,1422,0
+119,oldest,4,1424,3
+120,oldest,4,1525,2
+121,oldest,4,1647,2
+122,oldest,4,1651,0
+123,oldest,4,1654,0
+124,oldest,4,1778,3
+125,oldest,4,1854,2
+126,oldest,4,1856,0
+127,oldest,4,1873,3
+128,oldest,4,2423,2
+129,oldest,4,2427,4
+130,oldest,4,2785,0
+131,oldest,4,2807,3
+132,oldest,4,2877,1
+133,oldest,4,2964,2
+134,oldest,4,3951,0
+135,oldest,4,4206,4
+136,oldest,4,4414,0
+137,oldest,4,4456,0
+138,oldest,4,4498,1
+139,oldest,4,4556,3
+140,oldest,4,4573,0
+141,oldest,4,4574,1
+142,oldest,4,4580,1
+143,oldest,4,4586,0
+144,oldest,4,4588,1
+145,oldest,4,4594,4
+146,oldest,4,4595,0
+147,oldest,4,4596,1
+148,oldest,4,4602,4
+149,oldest,4,4606,4
+150,oldest,4,4607,4
+151,oldest,4,4609,0
+152,oldest,4,4610,0
+153,oldest,4,4629,0
+154,oldest,4,4634,1
+155,oldest,4,4676,1
+156,oldest,4,4881,1
+157,oldest,4,4900,4
+158,oldest,4,4921,0
+159,oldest,4,4930,0
+160,oldest,4,4938,3
+161,oldest,4,4942,2
+162,oldest,4,5001,3
+163,oldest,4,5014,1
+164,oldest,4,5208,2
+165,oldest,6,26,1
+166,oldest,6,27,3
+167,oldest,6,29,1
+168,oldest,6,34,2
+169,oldest,6,35,2
+170,oldest,6,66,1
+171,oldest,6,68,3
+172,oldest,6,85,3
+173,oldest,6,205,2
+174,oldest,6,368,3
+175,oldest,6,386,1
+176,oldest,6,400,3
+177,oldest,6,403,3
+178,oldest,6,406,3
+179,oldest,6,407,4
+180,oldest,6,408,3
+181,oldest,6,420,3
+182,oldest,6,421,3
+183,oldest,6,423,3
+184,oldest,6,430,3
+185,oldest,6,431,2
+186,oldest,6,433,4
+187,oldest,6,436,4
+188,oldest,6,443,3
+189,oldest,6,444,3
+190,oldest,6,461,4
+191,oldest,6,463,3
+192,oldest,6,467,0
+193,oldest,6,468,3
+194,oldest,6,469,0
+195,oldest,6,471,3
+196,oldest,6,560,4
+197,oldest,6,583,1
+198,oldest,6,700,1
+199,oldest,6,740,3
+200,oldest,6,760,2
+201,oldest,6,772,2
+202,oldest,6,790,4
+203,oldest,6,802,4
+204,oldest,6,806,4
+205,oldest,6,817,4
+206,oldest,6,818,2
+207,oldest,6,821,2
+208,oldest,6,822,4
+209,oldest,6,834,3
+210,oldest,6,895,1
+211,oldest,6,898,2
+212,oldest,6,911,0
+213,oldest,6,913,4
+214,oldest,6,925,3
+215,oldest,6,996,0
+216,oldest,6,1009,0
+217,oldest,6,1023,3
+218,oldest,6,1024,3
+219,oldest,6,1031,2
+220,oldest,6,1033,0
+221,oldest,6,1034,3
+222,oldest,6,1035,0
+223,oldest,6,1041,3
+224,oldest,6,1045,3
+225,oldest,6,1158,1
+226,oldest,6,1184,0
+227,oldest,6,1189,0
+228,oldest,6,1208,1
+229,oldest,6,1211,4
+230,oldest,6,1212,1
+231,oldest,6,1214,1
+232,oldest,6,1216,1
+233,oldest,6,1217,0
+234,oldest,6,1247,2
+235,oldest,6,1310,2
+236,oldest,6,1371,0
+237,oldest,6,1374,2
+238,oldest,6,1375,4
+239,oldest,6,1378,1
+240,oldest,6,1388,1
+241,oldest,6,1395,2
+242,oldest,6,1398,0
+243,oldest,6,1400,0
+244,oldest,6,1402,0
+245,oldest,6,1403,2
+246,oldest,6,1405,1
+247,oldest,6,1406,4
+248,oldest,6,1408,2
+249,oldest,6,1415,1
+250,oldest,6,1416,0
+251,oldest,6,1420,2
+252,oldest,6,1421,1
+253,oldest,6,1422,0
+254,oldest,6,1424,2
+255,oldest,6,1525,1
+256,oldest,6,1647,1
+257,oldest,6,1651,0
+258,oldest,6,1654,0
+259,oldest,6,1675,4
+260,oldest,6,1778,1
+261,oldest,6,1852,4
+262,oldest,6,1854,1
+263,oldest,6,1856,0
+264,oldest,6,1873,1
+265,oldest,6,2423,1
+266,oldest,6,2427,2
+267,oldest,6,2708,4
+268,oldest,6,2747,3
+269,oldest,6,2785,0
+270,oldest,6,2807,0
+271,oldest,6,2877,1
+272,oldest,6,2964,1
+273,oldest,6,3951,0
+274,oldest,6,3966,3
+275,oldest,6,4206,1
+276,oldest,6,4229,4
+277,oldest,6,4355,4
+278,oldest,6,4412,3
+279,oldest,6,4414,0
+280,oldest,6,4456,0
+281,oldest,6,4498,0
+282,oldest,6,4556,2
+283,oldest,6,4573,0
+284,oldest,6,4574,0
+285,oldest,6,4578,1
+286,oldest,6,4579,3
+287,oldest,6,4580,0
+288,oldest,6,4586,0
+289,oldest,6,4588,0
+290,oldest,6,4594,2
+291,oldest,6,4595,0
+292,oldest,6,4596,0
+293,oldest,6,4601,4
+294,oldest,6,4602,3
+295,oldest,6,4604,3
+296,oldest,6,4606,3
+297,oldest,6,4607,3
+298,oldest,6,4609,0
+299,oldest,6,4610,0
+300,oldest,6,4629,0
+301,oldest,6,4634,1
+302,oldest,6,4676,0
+303,oldest,6,4856,2
+304,oldest,6,4881,1
+305,oldest,6,4900,2
+306,oldest,6,4921,0
+307,oldest,6,4930,0
+308,oldest,6,4938,2
+309,oldest,6,4942,1
+310,oldest,6,5001,2
+311,oldest,6,5013,4
+312,oldest,6,5014,0
+313,oldest,6,5148,2
+314,oldest,6,5190,3
+315,oldest,6,5208,1
+316,oldest,6,5225,4
+317,oldest,8.3,0,3
+318,oldest,8.3,8,3
+319,oldest,8.3,18,4
+320,oldest,8.3,26,1
+321,oldest,8.3,27,2
+322,oldest,8.3,29,0
+323,oldest,8.3,34,1
+324,oldest,8.3,35,1
+325,oldest,8.3,52,3
+326,oldest,8.3,54,3
+327,oldest,8.3,66,0
+328,oldest,8.3,67,4
+329,oldest,8.3,68,2
+330,oldest,8.3,78,4
+331,oldest,8.3,85,2
+332,oldest,8.3,205,1
+333,oldest,8.3,368,2
+334,oldest,8.3,386,1
+335,oldest,8.3,400,2
+336,oldest,8.3,403,2
+337,oldest,8.3,406,2
+338,oldest,8.3,407,3
+339,oldest,8.3,408,2
+340,oldest,8.3,420,2
+341,oldest,8.3,421,2
+342,oldest,8.3,423,2
+343,oldest,8.3,430,2
+344,oldest,8.3,431,2
+345,oldest,8.3,433,3
+346,oldest,8.3,437,3
+347,oldest,8.3,443,2
+348,oldest,8.3,444,2
+349,oldest,8.3,461,3
+350,oldest,8.3,463,2
+351,oldest,8.3,467,0
+352,oldest,8.3,468,2
+353,oldest,8.3,469,0
+354,oldest,8.3,471,2
+355,oldest,8.3,483,4
+356,oldest,8.3,555,3
+357,oldest,8.3,556,3
+358,oldest,8.3,557,3
+359,oldest,8.3,558,3
+360,oldest,8.3,560,3
+361,oldest,8.3,561,3
+362,oldest,8.3,562,3
+363,oldest,8.3,564,4
+364,oldest,8.3,583,0
+365,oldest,8.3,612,3
+366,oldest,8.3,649,4
+367,oldest,8.3,700,2
+368,oldest,8.3,703,4
+369,oldest,8.3,731,4
+370,oldest,8.3,740,2
+371,oldest,8.3,760,1
+372,oldest,8.3,772,1
+373,oldest,8.3,790,3
+374,oldest,8.3,802,3
+375,oldest,8.3,806,3
+376,oldest,8.3,817,3
+377,oldest,8.3,818,2
+378,oldest,8.3,821,1
+379,oldest,8.3,822,3
+380,oldest,8.3,831,4
+381,oldest,8.3,834,2
+382,oldest,8.3,895,1
+383,oldest,8.3,898,1
+384,oldest,8.3,906,4
+385,oldest,8.3,911,0
+386,oldest,8.3,913,3
+387,oldest,8.3,914,4
+388,oldest,8.3,925,2
+389,oldest,8.3,996,0
+390,oldest,8.3,1009,0
+391,oldest,8.3,1023,2
+392,oldest,8.3,1024,2
+393,oldest,8.3,1031,2
+394,oldest,8.3,1033,0
+395,oldest,8.3,1034,2
+396,oldest,8.3,1035,0
+397,oldest,8.3,1041,2
+398,oldest,8.3,1045,1
+399,oldest,8.3,1158,3
+400,oldest,8.3,1165,4
+401,oldest,8.3,1184,0
+402,oldest,8.3,1187,4
+403,oldest,8.3,1189,0
+404,oldest,8.3,1198,4
+405,oldest,8.3,1201,4
+406,oldest,8.3,1203,4
+407,oldest,8.3,1208,0
+408,oldest,8.3,1211,3
+409,oldest,8.3,1212,1
+410,oldest,8.3,1214,1
+411,oldest,8.3,1216,0
+412,oldest,8.3,1217,0
+413,oldest,8.3,1247,1
+414,oldest,8.3,1371,0
+415,oldest,8.3,1374,1
+416,oldest,8.3,1375,3
+417,oldest,8.3,1377,2
+418,oldest,8.3,1378,0
+419,oldest,8.3,1382,4
+420,oldest,8.3,1387,4
+421,oldest,8.3,1388,1
+422,oldest,8.3,1395,2
+423,oldest,8.3,1398,2
+424,oldest,8.3,1400,0
+425,oldest,8.3,1402,0
+426,oldest,8.3,1403,1
+427,oldest,8.3,1405,1
+428,oldest,8.3,1406,3
+429,oldest,8.3,1408,1
+430,oldest,8.3,1415,1
+431,oldest,8.3,1416,0
+432,oldest,8.3,1420,1
+433,oldest,8.3,1421,0
+434,oldest,8.3,1422,0
+435,oldest,8.3,1424,1
+436,oldest,8.3,1485,4
+437,oldest,8.3,1493,4
+438,oldest,8.3,1494,4
+439,oldest,8.3,1525,0
+440,oldest,8.3,1536,4
+441,oldest,8.3,1647,1
+442,oldest,8.3,1651,0
+443,oldest,8.3,1654,0
+444,oldest,8.3,1675,3
+445,oldest,8.3,1778,4
+446,oldest,8.3,1852,3
+447,oldest,8.3,1854,0
+448,oldest,8.3,1856,0
+449,oldest,8.3,1873,1
+450,oldest,8.3,2423,3
+451,oldest,8.3,2708,3
+452,oldest,8.3,2747,2
+453,oldest,8.3,2785,0
+454,oldest,8.3,2807,0
+455,oldest,8.3,2877,0
+456,oldest,8.3,2964,1
+457,oldest,8.3,3951,0
+458,oldest,8.3,4206,3
+459,oldest,8.3,4229,2
+460,oldest,8.3,4355,3
+461,oldest,8.3,4412,2
+462,oldest,8.3,4414,0
+463,oldest,8.3,4456,0
+464,oldest,8.3,4481,4
+465,oldest,8.3,4498,1
+466,oldest,8.3,4556,1
+467,oldest,8.3,4573,0
+468,oldest,8.3,4574,0
+469,oldest,8.3,4579,2
+470,oldest,8.3,4580,0
+471,oldest,8.3,4586,0
+472,oldest,8.3,4588,0
+473,oldest,8.3,4594,2
+474,oldest,8.3,4595,0
+475,oldest,8.3,4596,0
+476,oldest,8.3,4601,2
+477,oldest,8.3,4602,2
+478,oldest,8.3,4604,2
+479,oldest,8.3,4606,2
+480,oldest,8.3,4607,2
+481,oldest,8.3,4609,0
+482,oldest,8.3,4610,0
+483,oldest,8.3,4629,0
+484,oldest,8.3,4634,0
+485,oldest,8.3,4676,0
+486,oldest,8.3,4681,4
+487,oldest,8.3,4881,0
+488,oldest,8.3,4900,2
+489,oldest,8.3,4921,0
+490,oldest,8.3,4930,0
+491,oldest,8.3,4938,1
+492,oldest,8.3,4942,1
+493,oldest,8.3,5001,1
+494,oldest,8.3,5013,2
+495,oldest,8.3,5014,0
+496,oldest,8.3,5148,3
+497,oldest,8.3,5208,1
+498,oldest,8.3,5225,3
+499,oldest,8.3,5254,4
+500,oldest,8.3,5255,4
+501,oldest,8.3,5256,4
+502,oldest,8.3,5275,4
+503,oldest,8.3,5283,4
+504,oldest,8.3,5300,4
+505,oldest,8.3,5307,4
+506,oldest,10,0,3
+507,oldest,10,1,4
+508,oldest,10,8,3
+509,oldest,10,9,4
+510,oldest,10,16,4
+511,oldest,10,17,4
+512,oldest,10,18,4
+513,oldest,10,26,0
+514,oldest,10,27,1
+515,oldest,10,29,0
+516,oldest,10,34,1
+517,oldest,10,35,1
+518,oldest,10,52,3
+519,oldest,10,54,3
+520,oldest,10,66,0
+521,oldest,10,67,3
+522,oldest,10,68,2
+523,oldest,10,78,4
+524,oldest,10,80,4
+525,oldest,10,81,4
+526,oldest,10,85,2
+527,oldest,10,170,4
+528,oldest,10,205,1
+529,oldest,10,368,1
+530,oldest,10,386,1
+531,oldest,10,400,2
+532,oldest,10,403,1
+533,oldest,10,406,2
+534,oldest,10,407,2
+535,oldest,10,408,1
+536,oldest,10,420,2
+537,oldest,10,421,2
+538,oldest,10,423,2
+539,oldest,10,430,2
+540,oldest,10,431,1
+541,oldest,10,433,2
+542,oldest,10,436,4
+543,oldest,10,437,2
+544,oldest,10,443,2
+545,oldest,10,444,2
+546,oldest,10,461,2
+547,oldest,10,463,2
+548,oldest,10,466,4
+549,oldest,10,467,0
+550,oldest,10,468,1
+551,oldest,10,469,0
+552,oldest,10,471,2
+553,oldest,10,483,4
+554,oldest,10,555,3
+555,oldest,10,556,3
+556,oldest,10,557,3
+557,oldest,10,558,3
+558,oldest,10,560,3
+559,oldest,10,561,3
+560,oldest,10,562,3
+561,oldest,10,563,4
+562,oldest,10,564,3
+563,oldest,10,565,4
+564,oldest,10,583,1
+565,oldest,10,593,4
+566,oldest,10,594,4
+567,oldest,10,612,2
+568,oldest,10,646,4
+569,oldest,10,648,4
+570,oldest,10,649,3
+571,oldest,10,700,1
+572,oldest,10,703,4
+573,oldest,10,731,3
+574,oldest,10,740,2
+575,oldest,10,760,1
+576,oldest,10,772,1
+577,oldest,10,790,2
+578,oldest,10,802,2
+579,oldest,10,806,2
+580,oldest,10,817,2
+581,oldest,10,818,1
+582,oldest,10,821,1
+583,oldest,10,822,2
+584,oldest,10,831,3
+585,oldest,10,834,1
+586,oldest,10,843,4
+587,oldest,10,895,1
+588,oldest,10,898,1
+589,oldest,10,906,3
+590,oldest,10,911,0
+591,oldest,10,913,2
+592,oldest,10,914,3
+593,oldest,10,925,2
+594,oldest,10,996,0
+595,oldest,10,1009,0
+596,oldest,10,1023,2
+597,oldest,10,1024,2
+598,oldest,10,1031,1
+599,oldest,10,1033,0
+600,oldest,10,1034,1
+601,oldest,10,1035,0
+602,oldest,10,1041,1
+603,oldest,10,1045,2
+604,oldest,10,1158,3
+605,oldest,10,1165,3
+606,oldest,10,1184,0
+607,oldest,10,1187,3
+608,oldest,10,1189,0
+609,oldest,10,1194,4
+610,oldest,10,1198,3
+611,oldest,10,1201,3
+612,oldest,10,1203,3
+613,oldest,10,1208,0
+614,oldest,10,1211,2
+615,oldest,10,1212,0
+616,oldest,10,1214,0
+617,oldest,10,1216,0
+618,oldest,10,1217,0
+619,oldest,10,1247,1
+620,oldest,10,1348,4
+621,oldest,10,1371,0
+622,oldest,10,1374,1
+623,oldest,10,1375,2
+624,oldest,10,1377,3
+625,oldest,10,1378,0
+626,oldest,10,1382,3
+627,oldest,10,1383,4
+628,oldest,10,1387,3
+629,oldest,10,1388,1
+630,oldest,10,1395,1
+631,oldest,10,1398,0
+632,oldest,10,1400,0
+633,oldest,10,1402,0
+634,oldest,10,1403,1
+635,oldest,10,1405,1
+636,oldest,10,1406,2
+637,oldest,10,1408,1
+638,oldest,10,1415,0
+639,oldest,10,1416,0
+640,oldest,10,1420,1
+641,oldest,10,1421,0
+642,oldest,10,1422,0
+643,oldest,10,1424,1
+644,oldest,10,1485,3
+645,oldest,10,1493,3
+646,oldest,10,1494,3
+647,oldest,10,1525,0
+648,oldest,10,1527,4
+649,oldest,10,1536,3
+650,oldest,10,1647,1
+651,oldest,10,1651,0
+652,oldest,10,1654,0
+653,oldest,10,1675,2
+654,oldest,10,1749,4
+655,oldest,10,1778,3
+656,oldest,10,1852,2
+657,oldest,10,1854,0
+658,oldest,10,1856,0
+659,oldest,10,1864,4
+660,oldest,10,1873,1
+661,oldest,10,2275,4
+662,oldest,10,2276,4
+663,oldest,10,2277,4
+664,oldest,10,2423,1
+665,oldest,10,2427,3
+666,oldest,10,2433,4
+667,oldest,10,2470,4
+668,oldest,10,2708,2
+669,oldest,10,2747,2
+670,oldest,10,2785,0
+671,oldest,10,2807,2
+672,oldest,10,2877,0
+673,oldest,10,2964,1
+674,oldest,10,3932,4
+675,oldest,10,3951,0
+676,oldest,10,4206,1
+677,oldest,10,4229,2
+678,oldest,10,4355,2
+679,oldest,10,4412,2
+680,oldest,10,4414,0
+681,oldest,10,4447,4
+682,oldest,10,4456,0
+683,oldest,10,4458,4
+684,oldest,10,4481,3
+685,oldest,10,4498,1
+686,oldest,10,4556,1
+687,oldest,10,4573,0
+688,oldest,10,4574,0
+689,oldest,10,4579,2
+690,oldest,10,4580,1
+691,oldest,10,4586,0
+692,oldest,10,4588,0
+693,oldest,10,4594,1
+694,oldest,10,4595,0
+695,oldest,10,4596,0
+696,oldest,10,4601,2
+697,oldest,10,4602,1
+698,oldest,10,4604,2
+699,oldest,10,4606,1
+700,oldest,10,4607,1
+701,oldest,10,4609,0
+702,oldest,10,4610,0
+703,oldest,10,4629,0
+704,oldest,10,4634,0
+705,oldest,10,4676,0
+706,oldest,10,4681,3
+707,oldest,10,4856,3
+708,oldest,10,4881,0
+709,oldest,10,4900,1
+710,oldest,10,4921,0
+711,oldest,10,4930,0
+712,oldest,10,4938,1
+713,oldest,10,4942,1
+714,oldest,10,5000,4
+715,oldest,10,5001,1
+716,oldest,10,5013,2
+717,oldest,10,5014,0
+718,oldest,10,5148,3
+719,oldest,10,5194,4
+720,oldest,10,5208,0
+721,oldest,10,5225,2
+722,oldest,10,5254,3
+723,oldest,10,5255,3
+724,oldest,10,5256,3
+725,oldest,10,5258,4
+726,oldest,10,5275,3
+727,oldest,10,5283,3
+728,oldest,10,5300,3
+729,oldest,10,5305,4
+730,oldest,10,5306,4
+731,oldest,10,5307,4
+732,oldest,10,5322,4
+733,oldest,10,5324,4
+734,oldest,10,5326,4
+735,oldest,10,5331,4
+736,oldest,12,0,2
+737,oldest,12,1,3
+738,oldest,12,8,2
+739,oldest,12,9,3
+740,oldest,12,16,4
+741,oldest,12,17,4
+742,oldest,12,18,3
+743,oldest,12,21,4
+744,oldest,12,23,4
+745,oldest,12,26,0
+746,oldest,12,27,1
+747,oldest,12,29,0
+748,oldest,12,34,1
+749,oldest,12,35,1
+750,oldest,12,52,2
+751,oldest,12,54,2
+752,oldest,12,66,0
+753,oldest,12,67,3
+754,oldest,12,68,1
+755,oldest,12,78,3
+756,oldest,12,80,3
+757,oldest,12,81,3
+758,oldest,12,85,2
+759,oldest,12,167,4
+760,oldest,12,170,3
+761,oldest,12,205,1
+762,oldest,12,368,1
+763,oldest,12,386,0
+764,oldest,12,400,1
+765,oldest,12,403,1
+766,oldest,12,406,1
+767,oldest,12,407,2
+768,oldest,12,408,1
+769,oldest,12,420,1
+770,oldest,12,421,1
+771,oldest,12,423,1
+772,oldest,12,430,1
+773,oldest,12,431,1
+774,oldest,12,433,2
+775,oldest,12,435,4
+776,oldest,12,437,2
+777,oldest,12,443,1
+778,oldest,12,444,1
+779,oldest,12,461,2
+780,oldest,12,463,1
+781,oldest,12,466,4
+782,oldest,12,467,0
+783,oldest,12,468,1
+784,oldest,12,469,0
+785,oldest,12,471,1
+786,oldest,12,555,2
+787,oldest,12,556,2
+788,oldest,12,557,2
+789,oldest,12,558,2
+790,oldest,12,560,2
+791,oldest,12,561,2
+792,oldest,12,562,2
+793,oldest,12,563,4
+794,oldest,12,564,2
+795,oldest,12,565,3
+796,oldest,12,581,4
+797,oldest,12,583,0
+798,oldest,12,586,4
+799,oldest,12,587,4
+800,oldest,12,588,4
+801,oldest,12,593,3
+802,oldest,12,594,3
+803,oldest,12,595,4
+804,oldest,12,646,3
+805,oldest,12,648,3
+806,oldest,12,649,3
+807,oldest,12,703,3
+808,oldest,12,731,2
+809,oldest,12,740,1
+810,oldest,12,760,1
+811,oldest,12,772,1
+812,oldest,12,789,4
+813,oldest,12,790,2
+814,oldest,12,791,4
+815,oldest,12,792,4
+816,oldest,12,802,2
+817,oldest,12,806,2
+818,oldest,12,817,2
+819,oldest,12,818,1
+820,oldest,12,820,4
+821,oldest,12,821,1
+822,oldest,12,822,2
+823,oldest,12,831,2
+824,oldest,12,834,1
+825,oldest,12,843,3
+826,oldest,12,895,0
+827,oldest,12,898,1
+828,oldest,12,906,3
+829,oldest,12,911,0
+830,oldest,12,913,2
+831,oldest,12,914,3
+832,oldest,12,925,1
+833,oldest,12,996,0
+834,oldest,12,1009,0
+835,oldest,12,1023,1
+836,oldest,12,1024,1
+837,oldest,12,1031,1
+838,oldest,12,1033,0
+839,oldest,12,1034,1
+840,oldest,12,1035,0
+841,oldest,12,1041,1
+842,oldest,12,1045,0
+843,oldest,12,1158,2
+844,oldest,12,1165,2
+845,oldest,12,1182,4
+846,oldest,12,1184,0
+847,oldest,12,1187,2
+848,oldest,12,1189,0
+849,oldest,12,1194,3
+850,oldest,12,1197,4
+851,oldest,12,1198,2
+852,oldest,12,1201,2
+853,oldest,12,1203,2
+854,oldest,12,1207,4
+855,oldest,12,1208,0
+856,oldest,12,1211,2
+857,oldest,12,1212,0
+858,oldest,12,1214,0
+859,oldest,12,1215,4
+860,oldest,12,1216,0
+861,oldest,12,1217,0
+862,oldest,12,1247,1
+863,oldest,12,1302,4
+864,oldest,12,1348,3
+865,oldest,12,1371,0
+866,oldest,12,1374,1
+867,oldest,12,1375,2
+868,oldest,12,1377,2
+869,oldest,12,1378,0
+870,oldest,12,1382,2
+871,oldest,12,1383,3
+872,oldest,12,1387,2
+873,oldest,12,1388,0
+874,oldest,12,1395,1
+875,oldest,12,1398,3
+876,oldest,12,1400,0
+877,oldest,12,1402,0
+878,oldest,12,1403,1
+879,oldest,12,1405,0
+880,oldest,12,1406,2
+881,oldest,12,1408,1
+882,oldest,12,1415,0
+883,oldest,12,1416,0
+884,oldest,12,1420,1
+885,oldest,12,1421,0
+886,oldest,12,1422,0
+887,oldest,12,1424,1
+888,oldest,12,1485,3
+889,oldest,12,1493,3
+890,oldest,12,1494,2
+891,oldest,12,1518,4
+892,oldest,12,1525,0
+893,oldest,12,1527,3
+894,oldest,12,1536,3
+895,oldest,12,1647,0
+896,oldest,12,1651,0
+897,oldest,12,1654,0
+898,oldest,12,1675,2
+899,oldest,12,1749,3
+900,oldest,12,1778,4
+901,oldest,12,1849,4
+902,oldest,12,1852,2
+903,oldest,12,1854,0
+904,oldest,12,1856,0
+905,oldest,12,1864,4
+906,oldest,12,1873,0
+907,oldest,12,1892,4
+908,oldest,12,2063,4
+909,oldest,12,2069,4
+910,oldest,12,2071,4
+911,oldest,12,2073,4
+912,oldest,12,2275,3
+913,oldest,12,2276,3
+914,oldest,12,2277,3
+915,oldest,12,2423,3
+916,oldest,12,2427,4
+917,oldest,12,2433,3
+918,oldest,12,2445,4
+919,oldest,12,2456,4
+920,oldest,12,2457,4
+921,oldest,12,2458,4
+922,oldest,12,2459,4
+923,oldest,12,2460,4
+924,oldest,12,2469,4
+925,oldest,12,2470,3
+926,oldest,12,2708,2
+927,oldest,12,2723,4
+928,oldest,12,2747,1
+929,oldest,12,2785,0
+930,oldest,12,2807,0
+931,oldest,12,2877,0
+932,oldest,12,2964,0
+933,oldest,12,3932,3
+934,oldest,12,3951,0
+935,oldest,12,4206,3
+936,oldest,12,4229,2
+937,oldest,12,4240,4
+938,oldest,12,4355,2
+939,oldest,12,4412,1
+940,oldest,12,4414,0
+941,oldest,12,4447,4
+942,oldest,12,4456,0
+943,oldest,12,4458,3
+944,oldest,12,4481,3
+945,oldest,12,4498,1
+946,oldest,12,4556,1
+947,oldest,12,4573,0
+948,oldest,12,4574,0
+949,oldest,12,4579,1
+950,oldest,12,4580,0
+951,oldest,12,4586,0
+952,oldest,12,4588,0
+953,oldest,12,4594,1
+954,oldest,12,4595,0
+955,oldest,12,4596,0
+956,oldest,12,4601,2
+957,oldest,12,4602,1
+958,oldest,12,4604,1
+959,oldest,12,4606,1
+960,oldest,12,4607,1
+961,oldest,12,4609,0
+962,oldest,12,4610,0
+963,oldest,12,4629,0
+964,oldest,12,4634,0
+965,oldest,12,4676,0
+966,oldest,12,4681,3
+967,oldest,12,4881,0
+968,oldest,12,4900,1
+969,oldest,12,4921,0
+970,oldest,12,4930,0
+971,oldest,12,4938,1
+972,oldest,12,4942,0
+973,oldest,12,5000,4
+974,oldest,12,5001,1
+975,oldest,12,5008,4
+976,oldest,12,5013,1
+977,oldest,12,5014,0
+978,oldest,12,5194,4
+979,oldest,12,5208,0
+980,oldest,12,5225,2
+981,oldest,12,5254,3
+982,oldest,12,5255,3
+983,oldest,12,5256,3
+984,oldest,12,5258,3
+985,oldest,12,5273,4
+986,oldest,12,5275,2
+987,oldest,12,5283,3
+988,oldest,12,5287,4
+989,oldest,12,5288,4
+990,oldest,12,5300,3
+991,oldest,12,5305,3
+992,oldest,12,5306,3
+993,oldest,12,5307,3
+994,oldest,12,5321,4
+995,oldest,12,5322,3
+996,oldest,12,5324,3
+997,oldest,12,5326,3
+998,oldest,12,5327,4
+999,oldest,12,5331,3
+1000,oldest,15,0,2
+1001,oldest,15,1,2
+1002,oldest,15,8,2
+1003,oldest,15,9,2
+1004,oldest,15,16,3
+1005,oldest,15,17,3
+1006,oldest,15,18,2
+1007,oldest,15,21,3
+1008,oldest,15,23,3
+1009,oldest,15,26,0
+1010,oldest,15,27,1
+1011,oldest,15,29,0
+1012,oldest,15,34,0
+1013,oldest,15,35,1
+1014,oldest,15,52,2
+1015,oldest,15,54,2
+1016,oldest,15,66,0
+1017,oldest,15,67,2
+1018,oldest,15,68,1
+1019,oldest,15,73,4
+1020,oldest,15,77,4
+1021,oldest,15,78,2
+1022,oldest,15,80,2
+1023,oldest,15,81,2
+1024,oldest,15,85,1
+1025,oldest,15,167,3
+1026,oldest,15,170,2
+1027,oldest,15,205,1
+1028,oldest,15,234,4
+1029,oldest,15,368,1
+1030,oldest,15,386,0
+1031,oldest,15,400,1
+1032,oldest,15,403,1
+1033,oldest,15,406,1
+1034,oldest,15,407,1
+1035,oldest,15,408,1
+1036,oldest,15,420,1
+1037,oldest,15,421,1
+1038,oldest,15,423,1
+1039,oldest,15,430,1
+1040,oldest,15,431,1
+1041,oldest,15,433,1
+1042,oldest,15,435,3
+1043,oldest,15,437,1
+1044,oldest,15,442,4
+1045,oldest,15,443,1
+1046,oldest,15,444,1
+1047,oldest,15,461,1
+1048,oldest,15,463,1
+1049,oldest,15,466,3
+1050,oldest,15,467,0
+1051,oldest,15,468,1
+1052,oldest,15,469,0
+1053,oldest,15,471,1
+1054,oldest,15,483,3
+1055,oldest,15,555,2
+1056,oldest,15,556,2
+1057,oldest,15,557,2
+1058,oldest,15,558,2
+1059,oldest,15,559,4
+1060,oldest,15,560,2
+1061,oldest,15,561,2
+1062,oldest,15,562,2
+1063,oldest,15,563,3
+1064,oldest,15,564,2
+1065,oldest,15,565,2
+1066,oldest,15,581,3
+1067,oldest,15,583,0
+1068,oldest,15,586,3
+1069,oldest,15,587,3
+1070,oldest,15,588,3
+1071,oldest,15,593,2
+1072,oldest,15,594,2
+1073,oldest,15,595,3
+1074,oldest,15,612,1
+1075,oldest,15,646,2
+1076,oldest,15,648,2
+1077,oldest,15,649,2
+1078,oldest,15,700,0
+1079,oldest,15,703,2
+1080,oldest,15,726,4
+1081,oldest,15,731,2
+1082,oldest,15,740,1
+1083,oldest,15,760,0
+1084,oldest,15,772,0
+1085,oldest,15,789,3
+1086,oldest,15,790,1
+1087,oldest,15,791,3
+1088,oldest,15,792,3
+1089,oldest,15,802,1
+1090,oldest,15,806,1
+1091,oldest,15,817,1
+1092,oldest,15,818,1
+1093,oldest,15,820,3
+1094,oldest,15,821,0
+1095,oldest,15,822,1
+1096,oldest,15,831,2
+1097,oldest,15,834,1
+1098,oldest,15,838,4
+1099,oldest,15,843,2
+1100,oldest,15,895,0
+1101,oldest,15,898,1
+1102,oldest,15,906,2
+1103,oldest,15,911,0
+1104,oldest,15,913,1
+1105,oldest,15,914,2
+1106,oldest,15,918,4
+1107,oldest,15,925,1
+1108,oldest,15,952,4
+1109,oldest,15,996,0
+1110,oldest,15,1009,0
+1111,oldest,15,1023,1
+1112,oldest,15,1024,1
+1113,oldest,15,1031,1
+1114,oldest,15,1033,0
+1115,oldest,15,1034,1
+1116,oldest,15,1035,0
+1117,oldest,15,1041,1
+1118,oldest,15,1045,1
+1119,oldest,15,1051,4
+1120,oldest,15,1056,4
+1121,oldest,15,1121,4
+1122,oldest,15,1125,4
+1123,oldest,15,1141,4
+1124,oldest,15,1142,4
+1125,oldest,15,1143,4
+1126,oldest,15,1148,4
+1127,oldest,15,1158,2
+1128,oldest,15,1165,2
+1129,oldest,15,1182,3
+1130,oldest,15,1184,0
+1131,oldest,15,1187,2
+1132,oldest,15,1189,0
+1133,oldest,15,1190,4
+1134,oldest,15,1194,2
+1135,oldest,15,1197,3
+1136,oldest,15,1198,2
+1137,oldest,15,1201,2
+1138,oldest,15,1203,2
+1139,oldest,15,1207,3
+1140,oldest,15,1208,0
+1141,oldest,15,1211,1
+1142,oldest,15,1212,0
+1143,oldest,15,1214,0
+1144,oldest,15,1215,3
+1145,oldest,15,1216,0
+1146,oldest,15,1217,0
+1147,oldest,15,1247,1
+1148,oldest,15,1302,3
+1149,oldest,15,1308,4
+1150,oldest,15,1317,4
+1151,oldest,15,1348,2
+1152,oldest,15,1356,4
+1153,oldest,15,1357,4
+1154,oldest,15,1362,4
+1155,oldest,15,1371,0
+1156,oldest,15,1374,0
+1157,oldest,15,1375,1
+1158,oldest,15,1377,2
+1159,oldest,15,1378,0
+1160,oldest,15,1381,4
+1161,oldest,15,1382,2
+1162,oldest,15,1383,2
+1163,oldest,15,1387,2
+1164,oldest,15,1388,0
+1165,oldest,15,1395,1
+1166,oldest,15,1398,0
+1167,oldest,15,1400,0
+1168,oldest,15,1402,0
+1169,oldest,15,1403,0
+1170,oldest,15,1405,0
+1171,oldest,15,1406,1
+1172,oldest,15,1408,0
+1173,oldest,15,1412,4
+1174,oldest,15,1415,0
+1175,oldest,15,1416,0
+1176,oldest,15,1420,0
+1177,oldest,15,1421,0
+1178,oldest,15,1422,0
+1179,oldest,15,1424,0
+1180,oldest,15,1485,2
+1181,oldest,15,1493,2
+1182,oldest,15,1494,2
+1183,oldest,15,1517,4
+1184,oldest,15,1518,3
+1185,oldest,15,1524,4
+1186,oldest,15,1525,1
+1187,oldest,15,1526,4
+1188,oldest,15,1527,3
+1189,oldest,15,1528,4
+1190,oldest,15,1536,2
+1191,oldest,15,1647,0
+1192,oldest,15,1651,0
+1193,oldest,15,1654,0
+1194,oldest,15,1675,1
+1195,oldest,15,1740,4
+1196,oldest,15,1745,4
+1197,oldest,15,1749,2
+1198,oldest,15,1778,3
+1199,oldest,15,1838,4
+1200,oldest,15,1845,4
+1201,oldest,15,1849,3
+1202,oldest,15,1852,1
+1203,oldest,15,1854,0
+1204,oldest,15,1856,0
+1205,oldest,15,1864,3
+1206,oldest,15,1873,0
+1207,oldest,15,1878,4
+1208,oldest,15,1892,3
+1209,oldest,15,2063,3
+1210,oldest,15,2069,3
+1211,oldest,15,2071,3
+1212,oldest,15,2073,3
+1213,oldest,15,2275,2
+1214,oldest,15,2276,3
+1215,oldest,15,2277,3
+1216,oldest,15,2423,1
+1217,oldest,15,2427,2
+1218,oldest,15,2429,4
+1219,oldest,15,2433,3
+1220,oldest,15,2456,3
+1221,oldest,15,2457,3
+1222,oldest,15,2458,3
+1223,oldest,15,2459,3
+1224,oldest,15,2460,3
+1225,oldest,15,2469,3
+1226,oldest,15,2470,3
+1227,oldest,15,2473,4
+1228,oldest,15,2708,1
+1229,oldest,15,2717,4
+1230,oldest,15,2723,3
+1231,oldest,15,2747,1
+1232,oldest,15,2785,0
+1233,oldest,15,2807,1
+1234,oldest,15,2877,0
+1235,oldest,15,2964,0
+1236,oldest,15,3560,4
+1237,oldest,15,3932,3
+1238,oldest,15,3951,0
+1239,oldest,15,3966,4
+1240,oldest,15,4188,4
+1241,oldest,15,4190,4
+1242,oldest,15,4206,1
+1243,oldest,15,4213,4
+1244,oldest,15,4229,1
+1245,oldest,15,4240,3
+1246,oldest,15,4283,4
+1247,oldest,15,4352,4
+1248,oldest,15,4355,1
+1249,oldest,15,4361,4
+1250,oldest,15,4412,1
+1251,oldest,15,4414,0
+1252,oldest,15,4447,3
+1253,oldest,15,4456,0
+1254,oldest,15,4458,3
+1255,oldest,15,4481,2
+1256,oldest,15,4498,1
+1257,oldest,15,4556,0
+1258,oldest,15,4573,0
+1259,oldest,15,4574,0
+1260,oldest,15,4578,2
+1261,oldest,15,4579,1
+1262,oldest,15,4580,0
+1263,oldest,15,4586,0
+1264,oldest,15,4588,0
+1265,oldest,15,4594,1
+1266,oldest,15,4595,0
+1267,oldest,15,4596,0
+1268,oldest,15,4601,1
+1269,oldest,15,4602,1
+1270,oldest,15,4604,1
+1271,oldest,15,4606,1
+1272,oldest,15,4607,1
+1273,oldest,15,4609,0
+1274,oldest,15,4610,0
+1275,oldest,15,4629,0
+1276,oldest,15,4634,0
+1277,oldest,15,4670,4
+1278,oldest,15,4671,4
+1279,oldest,15,4676,0
+1280,oldest,15,4681,2
+1281,oldest,15,4856,4
+1282,oldest,15,4881,0
+1283,oldest,15,4900,1
+1284,oldest,15,4921,0
+1285,oldest,15,4923,4
+1286,oldest,15,4930,0
+1287,oldest,15,4938,1
+1288,oldest,15,4942,0
+1289,oldest,15,4999,4
+1290,oldest,15,5000,3
+1291,oldest,15,5001,0
+1292,oldest,15,5008,3
+1293,oldest,15,5013,1
+1294,oldest,15,5014,0
+1295,oldest,15,5148,3
+1296,oldest,15,5194,3
+1297,oldest,15,5208,0
+1298,oldest,15,5225,1
+1299,oldest,15,5254,2
+1300,oldest,15,5255,2
+1301,oldest,15,5256,2
+1302,oldest,15,5258,3
+1303,oldest,15,5273,3
+1304,oldest,15,5275,2
+1305,oldest,15,5280,4
+1306,oldest,15,5283,2
+1307,oldest,15,5287,3
+1308,oldest,15,5288,3
+1309,oldest,15,5295,4
+1310,oldest,15,5296,4
+1311,oldest,15,5300,2
+1312,oldest,15,5304,4
+1313,oldest,15,5305,3
+1314,oldest,15,5306,3
+1315,oldest,15,5307,2
+1316,oldest,15,5320,4
+1317,oldest,15,5321,3
+1318,oldest,15,5322,3
+1319,oldest,15,5324,3
+1320,oldest,15,5326,3
+1321,oldest,15,5327,3
+1322,oldest,15,5331,3
+1323,past breaks,2,9,3
+1324,past breaks,2,16,1
+1325,past breaks,2,202,2
+1326,past breaks,2,388,4
+1327,past breaks,2,405,4
+1328,past breaks,2,436,1
+1329,past breaks,2,563,0
+1330,past breaks,2,583,0
+1331,past breaks,2,610,1
+1332,past breaks,2,625,4
+1333,past breaks,2,712,4
+1334,past breaks,2,774,2
+1335,past breaks,2,843,3
+1336,past breaks,2,876,0
+1337,past breaks,2,950,3
+1338,past breaks,2,953,3
+1339,past breaks,2,965,1
+1340,past breaks,2,967,1
+1341,past breaks,2,1057,2
+1342,past breaks,2,1058,1
+1343,past breaks,2,1072,0
+1344,past breaks,2,1073,0
+1345,past breaks,2,1110,2
+1346,past breaks,2,1111,0
+1347,past breaks,2,1158,2
+1348,past breaks,2,1189,0
+1349,past breaks,2,1211,1
+1350,past breaks,2,1221,0
+1351,past breaks,2,1223,2
+1352,past breaks,2,1333,0
+1353,past breaks,2,1350,3
+1354,past breaks,2,1428,4
+1355,past breaks,2,1431,0
+1356,past breaks,2,1478,2
+1357,past breaks,2,1488,4
+1358,past breaks,2,1514,0
+1359,past breaks,2,1525,3
+1360,past breaks,2,1533,3
+1361,past breaks,2,1543,2
+1362,past breaks,2,1550,1
+1363,past breaks,2,1655,0
+1364,past breaks,2,1702,2
+1365,past breaks,2,1772,4
+1366,past breaks,2,1840,4
+1367,past breaks,2,1954,3
+1368,past breaks,2,2258,3
+1369,past breaks,2,2291,3
+1370,past breaks,2,2465,2
+1371,past breaks,2,2499,1
+1372,past breaks,2,2568,0
+1373,past breaks,2,2570,3
+1374,past breaks,2,2585,4
+1375,past breaks,2,2784,2
+1376,past breaks,2,2876,2
+1377,past breaks,2,3051,2
+1378,past breaks,2,3148,4
+1379,past breaks,2,4088,0
+1380,past breaks,2,4173,3
+1381,past breaks,2,4196,2
+1382,past breaks,2,4260,1
+1383,past breaks,2,4314,3
+1384,past breaks,2,4580,3
+1385,past breaks,2,4709,1
+1386,past breaks,2,4728,0
+1387,past breaks,2,4733,0
+1388,past breaks,2,4734,3
+1389,past breaks,2,4818,2
+1390,past breaks,2,4868,4
+1391,past breaks,2,5240,2
+1392,past breaks,2,5242,4
+1393,past breaks,2,5243,0
+1394,past breaks,2,5287,1
+1395,past breaks,2,5329,1
+1396,past breaks,4,3,4
+1397,past breaks,4,8,3
+1398,past breaks,4,9,1
+1399,past breaks,4,16,0
+1400,past breaks,4,17,4
+1401,past breaks,4,46,3
+1402,past breaks,4,107,4
+1403,past breaks,4,139,3
+1404,past breaks,4,178,4
+1405,past breaks,4,202,1
+1406,past breaks,4,228,2
+1407,past breaks,4,388,3
+1408,past breaks,4,405,4
+1409,past breaks,4,436,0
+1410,past breaks,4,560,4
+1411,past breaks,4,563,0
+1412,past breaks,4,583,0
+1413,past breaks,4,610,0
+1414,past breaks,4,625,2
+1415,past breaks,4,700,1
+1416,past breaks,4,712,2
+1417,past breaks,4,774,1
+1418,past breaks,4,843,1
+1419,past breaks,4,849,2
+1420,past breaks,4,876,0
+1421,past breaks,4,924,3
+1422,past breaks,4,950,1
+1423,past breaks,4,953,2
+1424,past breaks,4,957,2
+1425,past breaks,4,965,0
+1426,past breaks,4,967,0
+1427,past breaks,4,978,3
+1428,past breaks,4,1034,3
+1429,past breaks,4,1057,1
+1430,past breaks,4,1058,0
+1431,past breaks,4,1072,0
+1432,past breaks,4,1073,0
+1433,past breaks,4,1110,1
+1434,past breaks,4,1111,0
+1435,past breaks,4,1189,0
+1436,past breaks,4,1190,4
+1437,past breaks,4,1211,0
+1438,past breaks,4,1221,0
+1439,past breaks,4,1223,1
+1440,past breaks,4,1237,2
+1441,past breaks,4,1333,0
+1442,past breaks,4,1347,3
+1443,past breaks,4,1350,1
+1444,past breaks,4,1352,2
+1445,past breaks,4,1386,3
+1446,past breaks,4,1428,2
+1447,past breaks,4,1431,0
+1448,past breaks,4,1478,1
+1449,past breaks,4,1488,2
+1450,past breaks,4,1514,0
+1451,past breaks,4,1515,4
+1452,past breaks,4,1525,1
+1453,past breaks,4,1533,1
+1454,past breaks,4,1543,1
+1455,past breaks,4,1550,0
+1456,past breaks,4,1655,0
+1457,past breaks,4,1702,1
+1458,past breaks,4,1744,4
+1459,past breaks,4,1757,2
+1460,past breaks,4,1772,2
+1461,past breaks,4,1802,4
+1462,past breaks,4,1834,3
+1463,past breaks,4,1840,2
+1464,past breaks,4,1954,1
+1465,past breaks,4,2088,4
+1466,past breaks,4,2250,3
+1467,past breaks,4,2257,3
+1468,past breaks,4,2258,1
+1469,past breaks,4,2291,1
+1470,past breaks,4,2447,2
+1471,past breaks,4,2465,1
+1472,past breaks,4,2499,0
+1473,past breaks,4,2568,0
+1474,past breaks,4,2570,1
+1475,past breaks,4,2573,4
+1476,past breaks,4,2585,2
+1477,past breaks,4,2593,4
+1478,past breaks,4,2717,2
+1479,past breaks,4,2784,1
+1480,past breaks,4,2807,0
+1481,past breaks,4,2876,1
+1482,past breaks,4,3051,1
+1483,past breaks,4,3079,4
+1484,past breaks,4,3136,4
+1485,past breaks,4,3148,2
+1486,past breaks,4,4088,0
+1487,past breaks,4,4149,4
+1488,past breaks,4,4173,1
+1489,past breaks,4,4174,3
+1490,past breaks,4,4196,1
+1491,past breaks,4,4197,3
+1492,past breaks,4,4198,2
+1493,past breaks,4,4260,0
+1494,past breaks,4,4314,1
+1495,past breaks,4,4320,4
+1496,past breaks,4,4341,3
+1497,past breaks,4,4580,1
+1498,past breaks,4,4709,0
+1499,past breaks,4,4728,0
+1500,past breaks,4,4732,4
+1501,past breaks,4,4733,0
+1502,past breaks,4,4734,1
+1503,past breaks,4,4818,1
+1504,past breaks,4,4868,2
+1505,past breaks,4,5024,2
+1506,past breaks,4,5240,1
+1507,past breaks,4,5242,2
+1508,past breaks,4,5243,0
+1509,past breaks,4,5287,0
+1510,past breaks,4,5299,3
+1511,past breaks,4,5320,4
+1512,past breaks,4,5328,4
+1513,past breaks,4,5329,0
+1514,past breaks,6,3,2
+1515,past breaks,6,8,2
+1516,past breaks,6,9,1
+1517,past breaks,6,12,4
+1518,past breaks,6,16,0
+1519,past breaks,6,17,3
+1520,past breaks,6,23,3
+1521,past breaks,6,46,2
+1522,past breaks,6,107,3
+1523,past breaks,6,111,3
+1524,past breaks,6,138,3
+1525,past breaks,6,139,2
+1526,past breaks,6,202,0
+1527,past breaks,6,228,3
+1528,past breaks,6,331,1
+1529,past breaks,6,388,4
+1530,past breaks,6,405,0
+1531,past breaks,6,436,2
+1532,past breaks,6,560,2
+1533,past breaks,6,563,0
+1534,past breaks,6,583,2
+1535,past breaks,6,610,0
+1536,past breaks,6,625,1
+1537,past breaks,6,712,1
+1538,past breaks,6,774,0
+1539,past breaks,6,843,1
+1540,past breaks,6,849,1
+1541,past breaks,6,876,0
+1542,past breaks,6,924,2
+1543,past breaks,6,950,1
+1544,past breaks,6,953,3
+1545,past breaks,6,957,1
+1546,past breaks,6,965,0
+1547,past breaks,6,967,2
+1548,past breaks,6,978,2
+1549,past breaks,6,988,4
+1550,past breaks,6,1034,2
+1551,past breaks,6,1057,0
+1552,past breaks,6,1058,0
+1553,past breaks,6,1072,0
+1554,past breaks,6,1073,0
+1555,past breaks,6,1110,0
+1556,past breaks,6,1111,0
+1557,past breaks,6,1158,4
+1558,past breaks,6,1189,0
+1559,past breaks,6,1190,3
+1560,past breaks,6,1192,4
+1561,past breaks,6,1211,0
+1562,past breaks,6,1221,0
+1563,past breaks,6,1222,4
+1564,past breaks,6,1223,0
+1565,past breaks,6,1237,1
+1566,past breaks,6,1284,3
+1567,past breaks,6,1305,3
+1568,past breaks,6,1314,3
+1569,past breaks,6,1333,0
+1570,past breaks,6,1347,2
+1571,past breaks,6,1350,1
+1572,past breaks,6,1352,1
+1573,past breaks,6,1359,4
+1574,past breaks,6,1360,4
+1575,past breaks,6,1361,3
+1576,past breaks,6,1377,3
+1577,past breaks,6,1381,4
+1578,past breaks,6,1386,2
+1579,past breaks,6,1428,1
+1580,past breaks,6,1431,0
+1581,past breaks,6,1477,4
+1582,past breaks,6,1478,0
+1583,past breaks,6,1488,1
+1584,past breaks,6,1514,0
+1585,past breaks,6,1515,3
+1586,past breaks,6,1533,1
+1587,past breaks,6,1543,0
+1588,past breaks,6,1550,0
+1589,past breaks,6,1552,4
+1590,past breaks,6,1560,4
+1591,past breaks,6,1655,1
+1592,past breaks,6,1702,0
+1593,past breaks,6,1744,2
+1594,past breaks,6,1754,4
+1595,past breaks,6,1757,1
+1596,past breaks,6,1772,1
+1597,past breaks,6,1781,3
+1598,past breaks,6,1802,3
+1599,past breaks,6,1834,2
+1600,past breaks,6,1840,1
+1601,past breaks,6,1954,1
+1602,past breaks,6,2088,2
+1603,past breaks,6,2250,2
+1604,past breaks,6,2257,2
+1605,past breaks,6,2258,1
+1606,past breaks,6,2291,1
+1607,past breaks,6,2294,4
+1608,past breaks,6,2447,1
+1609,past breaks,6,2465,0
+1610,past breaks,6,2499,0
+1611,past breaks,6,2504,4
+1612,past breaks,6,2568,0
+1613,past breaks,6,2570,1
+1614,past breaks,6,2573,3
+1615,past breaks,6,2576,3
+1616,past breaks,6,2585,1
+1617,past breaks,6,2593,2
+1618,past breaks,6,2717,1
+1619,past breaks,6,2784,0
+1620,past breaks,6,2807,0
+1621,past breaks,6,2876,0
+1622,past breaks,6,2986,4
+1623,past breaks,6,3051,0
+1624,past breaks,6,3079,3
+1625,past breaks,6,3126,4
+1626,past breaks,6,3136,2
+1627,past breaks,6,3148,1
+1628,past breaks,6,3974,3
+1629,past breaks,6,4088,0
+1630,past breaks,6,4121,3
+1631,past breaks,6,4149,2
+1632,past breaks,6,4173,1
+1633,past breaks,6,4174,2
+1634,past breaks,6,4186,3
+1635,past breaks,6,4196,0
+1636,past breaks,6,4197,2
+1637,past breaks,6,4198,1
+1638,past breaks,6,4222,4
+1639,past breaks,6,4260,0
+1640,past breaks,6,4265,4
+1641,past breaks,6,4314,1
+1642,past breaks,6,4320,3
+1643,past breaks,6,4341,2
+1644,past breaks,6,4342,4
+1645,past breaks,6,4356,4
+1646,past breaks,6,4578,2
+1647,past breaks,6,4580,2
+1648,past breaks,6,4597,3
+1649,past breaks,6,4709,0
+1650,past breaks,6,4728,0
+1651,past breaks,6,4732,2
+1652,past breaks,6,4733,0
+1653,past breaks,6,4734,1
+1654,past breaks,6,4818,0
+1655,past breaks,6,4868,1
+1656,past breaks,6,5024,1
+1657,past breaks,6,5196,4
+1658,past breaks,6,5240,0
+1659,past breaks,6,5241,3
+1660,past breaks,6,5242,1
+1661,past breaks,6,5243,0
+1662,past breaks,6,5262,3
+1663,past breaks,6,5287,0
+1664,past breaks,6,5298,4
+1665,past breaks,6,5299,2
+1666,past breaks,6,5320,2
+1667,past breaks,6,5322,4
+1668,past breaks,6,5328,3
+1669,past breaks,6,5329,0
+1670,past breaks,8.3,3,2
+1671,past breaks,8.3,8,1
+1672,past breaks,8.3,9,0
+1673,past breaks,8.3,12,3
+1674,past breaks,8.3,16,0
+1675,past breaks,8.3,17,2
+1676,past breaks,8.3,23,2
+1677,past breaks,8.3,46,1
+1678,past breaks,8.3,62,4
+1679,past breaks,8.3,72,4
+1680,past breaks,8.3,107,2
+1681,past breaks,8.3,108,4
+1682,past breaks,8.3,109,4
+1683,past breaks,8.3,111,2
+1684,past breaks,8.3,138,2
+1685,past breaks,8.3,139,1
+1686,past breaks,8.3,192,3
+1687,past breaks,8.3,202,0
+1688,past breaks,8.3,386,3
+1689,past breaks,8.3,388,2
+1690,past breaks,8.3,405,1
+1691,past breaks,8.3,436,1
+1692,past breaks,8.3,560,1
+1693,past breaks,8.3,563,0
+1694,past breaks,8.3,583,1
+1695,past breaks,8.3,586,4
+1696,past breaks,8.3,610,0
+1697,past breaks,8.3,625,1
+1698,past breaks,8.3,646,4
+1699,past breaks,8.3,709,4
+1700,past breaks,8.3,712,1
+1701,past breaks,8.3,774,0
+1702,past breaks,8.3,796,3
+1703,past breaks,8.3,843,0
+1704,past breaks,8.3,845,4
+1705,past breaks,8.3,849,1
+1706,past breaks,8.3,876,0
+1707,past breaks,8.3,898,3
+1708,past breaks,8.3,916,4
+1709,past breaks,8.3,924,1
+1710,past breaks,8.3,950,0
+1711,past breaks,8.3,951,4
+1712,past breaks,8.3,957,1
+1713,past breaks,8.3,965,0
+1714,past breaks,8.3,967,1
+1715,past breaks,8.3,978,1
+1716,past breaks,8.3,987,3
+1717,past breaks,8.3,988,2
+1718,past breaks,8.3,1009,4
+1719,past breaks,8.3,1023,3
+1720,past breaks,8.3,1034,1
+1721,past breaks,8.3,1057,0
+1722,past breaks,8.3,1058,0
+1723,past breaks,8.3,1072,0
+1724,past breaks,8.3,1073,0
+1725,past breaks,8.3,1110,0
+1726,past breaks,8.3,1111,0
+1727,past breaks,8.3,1121,3
+1728,past breaks,8.3,1157,4
+1729,past breaks,8.3,1179,4
+1730,past breaks,8.3,1189,0
+1731,past breaks,8.3,1190,2
+1732,past breaks,8.3,1192,2
+1733,past breaks,8.3,1211,0
+1734,past breaks,8.3,1221,0
+1735,past breaks,8.3,1222,3
+1736,past breaks,8.3,1223,0
+1737,past breaks,8.3,1237,1
+1738,past breaks,8.3,1284,2
+1739,past breaks,8.3,1305,2
+1740,past breaks,8.3,1314,2
+1741,past breaks,8.3,1319,4
+1742,past breaks,8.3,1323,4
+1743,past breaks,8.3,1324,4
+1744,past breaks,8.3,1333,0
+1745,past breaks,8.3,1347,1
+1746,past breaks,8.3,1350,0
+1747,past breaks,8.3,1352,1
+1748,past breaks,8.3,1359,3
+1749,past breaks,8.3,1360,3
+1750,past breaks,8.3,1361,2
+1751,past breaks,8.3,1377,4
+1752,past breaks,8.3,1381,3
+1753,past breaks,8.3,1386,1
+1754,past breaks,8.3,1393,4
+1755,past breaks,8.3,1428,1
+1756,past breaks,8.3,1431,0
+1757,past breaks,8.3,1477,3
+1758,past breaks,8.3,1478,0
+1759,past breaks,8.3,1488,1
+1760,past breaks,8.3,1514,0
+1761,past breaks,8.3,1515,2
+1762,past breaks,8.3,1525,1
+1763,past breaks,8.3,1533,0
+1764,past breaks,8.3,1543,0
+1765,past breaks,8.3,1550,0
+1766,past breaks,8.3,1552,3
+1767,past breaks,8.3,1560,2
+1768,past breaks,8.3,1564,4
+1769,past breaks,8.3,1702,0
+1770,past breaks,8.3,1720,4
+1771,past breaks,8.3,1744,2
+1772,past breaks,8.3,1754,3
+1773,past breaks,8.3,1756,3
+1774,past breaks,8.3,1757,1
+1775,past breaks,8.3,1772,0
+1776,past breaks,8.3,1781,2
+1777,past breaks,8.3,1802,2
+1778,past breaks,8.3,1834,1
+1779,past breaks,8.3,1840,1
+1780,past breaks,8.3,1954,0
+1781,past breaks,8.3,2071,4
+1782,past breaks,8.3,2088,1
+1783,past breaks,8.3,2177,3
+1784,past breaks,8.3,2250,1
+1785,past breaks,8.3,2257,1
+1786,past breaks,8.3,2258,0
+1787,past breaks,8.3,2263,4
+1788,past breaks,8.3,2291,0
+1789,past breaks,8.3,2294,3
+1790,past breaks,8.3,2447,1
+1791,past breaks,8.3,2465,0
+1792,past breaks,8.3,2472,4
+1793,past breaks,8.3,2499,0
+1794,past breaks,8.3,2504,3
+1795,past breaks,8.3,2554,3
+1796,past breaks,8.3,2557,4
+1797,past breaks,8.3,2558,3
+1798,past breaks,8.3,2568,0
+1799,past breaks,8.3,2570,0
+1800,past breaks,8.3,2573,2
+1801,past breaks,8.3,2576,2
+1802,past breaks,8.3,2585,1
+1803,past breaks,8.3,2593,2
+1804,past breaks,8.3,2717,1
+1805,past breaks,8.3,2784,0
+1806,past breaks,8.3,2807,2
+1807,past breaks,8.3,2876,0
+1808,past breaks,8.3,2986,3
+1809,past breaks,8.3,3041,3
+1810,past breaks,8.3,3051,0
+1811,past breaks,8.3,3079,2
+1812,past breaks,8.3,3126,3
+1813,past breaks,8.3,3136,2
+1814,past breaks,8.3,3148,1
+1815,past breaks,8.3,3150,4
+1816,past breaks,8.3,3974,2
+1817,past breaks,8.3,4088,0
+1818,past breaks,8.3,4121,2
+1819,past breaks,8.3,4135,4
+1820,past breaks,8.3,4148,4
+1821,past breaks,8.3,4149,2
+1822,past breaks,8.3,4173,0
+1823,past breaks,8.3,4174,1
+1824,past breaks,8.3,4185,4
+1825,past breaks,8.3,4186,2
+1826,past breaks,8.3,4191,4
+1827,past breaks,8.3,4193,4
+1828,past breaks,8.3,4196,0
+1829,past breaks,8.3,4197,1
+1830,past breaks,8.3,4198,1
+1831,past breaks,8.3,4203,4
+1832,past breaks,8.3,4222,3
+1833,past breaks,8.3,4227,3
+1834,past breaks,8.3,4260,0
+1835,past breaks,8.3,4265,3
+1836,past breaks,8.3,4295,4
+1837,past breaks,8.3,4314,0
+1838,past breaks,8.3,4320,2
+1839,past breaks,8.3,4341,1
+1840,past breaks,8.3,4342,3
+1841,past breaks,8.3,4344,4
+1842,past breaks,8.3,4356,3
+1843,past breaks,8.3,4554,4
+1844,past breaks,8.3,4578,3
+1845,past breaks,8.3,4580,0
+1846,past breaks,8.3,4594,4
+1847,past breaks,8.3,4597,2
+1848,past breaks,8.3,4709,0
+1849,past breaks,8.3,4728,0
+1850,past breaks,8.3,4732,2
+1851,past breaks,8.3,4733,0
+1852,past breaks,8.3,4734,0
+1853,past breaks,8.3,4817,4
+1854,past breaks,8.3,4818,0
+1855,past breaks,8.3,4868,1
+1856,past breaks,8.3,5024,1
+1857,past breaks,8.3,5195,3
+1858,past breaks,8.3,5196,3
+1859,past breaks,8.3,5240,0
+1860,past breaks,8.3,5241,2
+1861,past breaks,8.3,5242,1
+1862,past breaks,8.3,5243,0
+1863,past breaks,8.3,5249,4
+1864,past breaks,8.3,5262,2
+1865,past breaks,8.3,5278,3
+1866,past breaks,8.3,5287,0
+1867,past breaks,8.3,5298,3
+1868,past breaks,8.3,5299,1
+1869,past breaks,8.3,5320,1
+1870,past breaks,8.3,5322,3
+1871,past breaks,8.3,5328,2
+1872,past breaks,8.3,5329,0
+1873,past breaks,10,3,1
+1874,past breaks,10,8,1
+1875,past breaks,10,9,0
+1876,past breaks,10,12,2
+1877,past breaks,10,16,0
+1878,past breaks,10,17,1
+1879,past breaks,10,23,2
+1880,past breaks,10,46,1
+1881,past breaks,10,49,4
+1882,past breaks,10,62,3
+1883,past breaks,10,72,3
+1884,past breaks,10,107,1
+1885,past breaks,10,108,3
+1886,past breaks,10,109,4
+1887,past breaks,10,111,2
+1888,past breaks,10,138,2
+1889,past breaks,10,139,1
+1890,past breaks,10,202,0
+1891,past breaks,10,228,3
+1892,past breaks,10,386,3
+1893,past breaks,10,405,0
+1894,past breaks,10,436,1
+1895,past breaks,10,560,2
+1896,past breaks,10,563,0
+1897,past breaks,10,583,0
+1898,past breaks,10,586,3
+1899,past breaks,10,610,0
+1900,past breaks,10,625,0
+1901,past breaks,10,646,3
+1902,past breaks,10,700,2
+1903,past breaks,10,709,3
+1904,past breaks,10,712,0
+1905,past breaks,10,774,0
+1906,past breaks,10,796,3
+1907,past breaks,10,843,0
+1908,past breaks,10,844,4
+1909,past breaks,10,845,3
+1910,past breaks,10,849,1
+1911,past breaks,10,876,0
+1912,past breaks,10,898,3
+1913,past breaks,10,916,3
+1914,past breaks,10,924,1
+1915,past breaks,10,938,4
+1916,past breaks,10,950,0
+1917,past breaks,10,951,3
+1918,past breaks,10,953,3
+1919,past breaks,10,956,4
+1920,past breaks,10,957,1
+1921,past breaks,10,965,0
+1922,past breaks,10,967,1
+1923,past breaks,10,978,1
+1924,past breaks,10,980,4
+1925,past breaks,10,987,2
+1926,past breaks,10,988,3
+1927,past breaks,10,996,4
+1928,past breaks,10,1009,3
+1929,past breaks,10,1023,3
+1930,past breaks,10,1034,1
+1931,past breaks,10,1057,0
+1932,past breaks,10,1058,0
+1933,past breaks,10,1072,0
+1934,past breaks,10,1073,0
+1935,past breaks,10,1110,0
+1936,past breaks,10,1111,0
+1937,past breaks,10,1121,4
+1938,past breaks,10,1157,3
+1939,past breaks,10,1158,3
+1940,past breaks,10,1179,4
+1941,past breaks,10,1189,0
+1942,past breaks,10,1190,1
+1943,past breaks,10,1192,2
+1944,past breaks,10,1211,0
+1945,past breaks,10,1221,0
+1946,past breaks,10,1222,2
+1947,past breaks,10,1223,0
+1948,past breaks,10,1237,1
+1949,past breaks,10,1284,2
+1950,past breaks,10,1305,2
+1951,past breaks,10,1310,4
+1952,past breaks,10,1314,2
+1953,past breaks,10,1319,4
+1954,past breaks,10,1323,3
+1955,past breaks,10,1324,3
+1956,past breaks,10,1333,0
+1957,past breaks,10,1347,1
+1958,past breaks,10,1350,0
+1959,past breaks,10,1352,1
+1960,past breaks,10,1359,2
+1961,past breaks,10,1360,2
+1962,past breaks,10,1361,2
+1963,past breaks,10,1365,4
+1964,past breaks,10,1377,4
+1965,past breaks,10,1381,2
+1966,past breaks,10,1386,1
+1967,past breaks,10,1393,4
+1968,past breaks,10,1396,4
+1969,past breaks,10,1398,4
+1970,past breaks,10,1428,0
+1971,past breaks,10,1431,0
+1972,past breaks,10,1477,2
+1973,past breaks,10,1478,0
+1974,past breaks,10,1488,0
+1975,past breaks,10,1514,0
+1976,past breaks,10,1515,1
+1977,past breaks,10,1525,2
+1978,past breaks,10,1533,0
+1979,past breaks,10,1543,0
+1980,past breaks,10,1549,4
+1981,past breaks,10,1550,0
+1982,past breaks,10,1552,2
+1983,past breaks,10,1560,2
+1984,past breaks,10,1564,3
+1985,past breaks,10,1568,4
+1986,past breaks,10,1569,4
+1987,past breaks,10,1655,1
+1988,past breaks,10,1667,4
+1989,past breaks,10,1702,0
+1990,past breaks,10,1717,4
+1991,past breaks,10,1720,4
+1992,past breaks,10,1744,1
+1993,past breaks,10,1749,4
+1994,past breaks,10,1754,2
+1995,past breaks,10,1756,3
+1996,past breaks,10,1757,1
+1997,past breaks,10,1772,0
+1998,past breaks,10,1780,4
+1999,past breaks,10,1781,2
+2000,past breaks,10,1802,1
+2001,past breaks,10,1834,1
+2002,past breaks,10,1840,0
+2003,past breaks,10,1843,4
+2004,past breaks,10,1954,0
+2005,past breaks,10,1989,4
+2006,past breaks,10,2071,4
+2007,past breaks,10,2088,1
+2008,past breaks,10,2090,4
+2009,past breaks,10,2177,3
+2010,past breaks,10,2221,4
+2011,past breaks,10,2250,1
+2012,past breaks,10,2257,1
+2013,past breaks,10,2258,0
+2014,past breaks,10,2263,3
+2015,past breaks,10,2291,0
+2016,past breaks,10,2294,2
+2017,past breaks,10,2434,4
+2018,past breaks,10,2447,1
+2019,past breaks,10,2448,4
+2020,past breaks,10,2465,0
+2021,past breaks,10,2472,3
+2022,past breaks,10,2495,4
+2023,past breaks,10,2499,0
+2024,past breaks,10,2504,2
+2025,past breaks,10,2507,4
+2026,past breaks,10,2517,4
+2027,past breaks,10,2524,4
+2028,past breaks,10,2528,4
+2029,past breaks,10,2554,3
+2030,past breaks,10,2557,3
+2031,past breaks,10,2558,3
+2032,past breaks,10,2568,0
+2033,past breaks,10,2570,0
+2034,past breaks,10,2573,1
+2035,past breaks,10,2576,2
+2036,past breaks,10,2585,0
+2037,past breaks,10,2587,4
+2038,past breaks,10,2593,1
+2039,past breaks,10,2705,4
+2040,past breaks,10,2717,1
+2041,past breaks,10,2784,0
+2042,past breaks,10,2807,3
+2043,past breaks,10,2876,0
+2044,past breaks,10,2986,2
+2045,past breaks,10,3041,3
+2046,past breaks,10,3051,0
+2047,past breaks,10,3079,1
+2048,past breaks,10,3126,2
+2049,past breaks,10,3136,1
+2050,past breaks,10,3148,0
+2051,past breaks,10,3150,3
+2052,past breaks,10,3155,4
+2053,past breaks,10,3965,4
+2054,past breaks,10,3973,4
+2055,past breaks,10,3974,2
+2056,past breaks,10,4088,0
+2057,past breaks,10,4121,2
+2058,past breaks,10,4135,3
+2059,past breaks,10,4148,3
+2060,past breaks,10,4149,1
+2061,past breaks,10,4173,0
+2062,past breaks,10,4174,1
+2063,past breaks,10,4185,3
+2064,past breaks,10,4186,2
+2065,past breaks,10,4187,4
+2066,past breaks,10,4191,3
+2067,past breaks,10,4193,3
+2068,past breaks,10,4196,0
+2069,past breaks,10,4197,1
+2070,past breaks,10,4198,0
+2071,past breaks,10,4199,4
+2072,past breaks,10,4200,4
+2073,past breaks,10,4203,3
+2074,past breaks,10,4222,2
+2075,past breaks,10,4227,3
+2076,past breaks,10,4228,4
+2077,past breaks,10,4260,0
+2078,past breaks,10,4265,2
+2079,past breaks,10,4279,4
+2080,past breaks,10,4295,3
+2081,past breaks,10,4314,0
+2082,past breaks,10,4317,4
+2083,past breaks,10,4320,1
+2084,past breaks,10,4341,1
+2085,past breaks,10,4342,2
+2086,past breaks,10,4344,3
+2087,past breaks,10,4356,2
+2088,past breaks,10,4554,3
+2089,past breaks,10,4556,4
+2090,past breaks,10,4580,0
+2091,past breaks,10,4582,4
+2092,past breaks,10,4590,4
+2093,past breaks,10,4594,3
+2094,past breaks,10,4597,2
+2095,past breaks,10,4709,0
+2096,past breaks,10,4728,0
+2097,past breaks,10,4732,1
+2098,past breaks,10,4733,0
+2099,past breaks,10,4734,0
+2100,past breaks,10,4817,3
+2101,past breaks,10,4818,0
+2102,past breaks,10,4868,1
+2103,past breaks,10,5015,4
+2104,past breaks,10,5024,1
+2105,past breaks,10,5195,3
+2106,past breaks,10,5196,2
+2107,past breaks,10,5234,4
+2108,past breaks,10,5240,0
+2109,past breaks,10,5241,1
+2110,past breaks,10,5242,0
+2111,past breaks,10,5243,0
+2112,past breaks,10,5249,4
+2113,past breaks,10,5262,2
+2114,past breaks,10,5278,3
+2115,past breaks,10,5287,0
+2116,past breaks,10,5298,2
+2117,past breaks,10,5299,1
+2118,past breaks,10,5320,1
+2119,past breaks,10,5322,2
+2120,past breaks,10,5328,2
+2121,past breaks,10,5329,0
+2122,past breaks,12,3,1
+2123,past breaks,12,8,1
+2124,past breaks,12,9,0
+2125,past breaks,12,12,2
+2126,past breaks,12,16,0
+2127,past breaks,12,17,1
+2128,past breaks,12,20,4
+2129,past breaks,12,21,4
+2130,past breaks,12,23,1
+2131,past breaks,12,27,4
+2132,past breaks,12,41,4
+2133,past breaks,12,46,1
+2134,past breaks,12,62,2
+2135,past breaks,12,69,4
+2136,past breaks,12,72,2
+2137,past breaks,12,107,1
+2138,past breaks,12,108,3
+2139,past breaks,12,109,3
+2140,past breaks,12,111,1
+2141,past breaks,12,138,1
+2142,past breaks,12,139,1
+2143,past breaks,12,192,3
+2144,past breaks,12,202,2
+2145,past breaks,12,386,2
+2146,past breaks,12,388,4
+2147,past breaks,12,405,0
+2148,past breaks,12,436,0
+2149,past breaks,12,560,2
+2150,past breaks,12,563,0
+2151,past breaks,12,583,0
+2152,past breaks,12,586,3
+2153,past breaks,12,610,0
+2154,past breaks,12,625,0
+2155,past breaks,12,646,2
+2156,past breaks,12,709,3
+2157,past breaks,12,712,0
+2158,past breaks,12,774,0
+2159,past breaks,12,791,4
+2160,past breaks,12,796,2
+2161,past breaks,12,837,4
+2162,past breaks,12,843,0
+2163,past breaks,12,844,3
+2164,past breaks,12,845,3
+2165,past breaks,12,849,0
+2166,past breaks,12,876,0
+2167,past breaks,12,898,2
+2168,past breaks,12,916,2
+2169,past breaks,12,924,1
+2170,past breaks,12,938,3
+2171,past breaks,12,950,0
+2172,past breaks,12,951,3
+2173,past breaks,12,956,4
+2174,past breaks,12,957,0
+2175,past breaks,12,965,0
+2176,past breaks,12,967,0
+2177,past breaks,12,968,4
+2178,past breaks,12,978,1
+2179,past breaks,12,980,3
+2180,past breaks,12,987,2
+2181,past breaks,12,988,3
+2182,past breaks,12,996,3
+2183,past breaks,12,1009,3
+2184,past breaks,12,1023,2
+2185,past breaks,12,1034,1
+2186,past breaks,12,1057,0
+2187,past breaks,12,1058,0
+2188,past breaks,12,1072,0
+2189,past breaks,12,1073,0
+2190,past breaks,12,1110,0
+2191,past breaks,12,1111,0
+2192,past breaks,12,1121,3
+2193,past breaks,12,1132,4
+2194,past breaks,12,1157,2
+2195,past breaks,12,1158,1
+2196,past breaks,12,1179,3
+2197,past breaks,12,1189,0
+2198,past breaks,12,1190,1
+2199,past breaks,12,1192,2
+2200,past breaks,12,1211,0
+2201,past breaks,12,1221,0
+2202,past breaks,12,1222,2
+2203,past breaks,12,1223,0
+2204,past breaks,12,1237,0
+2205,past breaks,12,1251,4
+2206,past breaks,12,1256,4
+2207,past breaks,12,1262,4
+2208,past breaks,12,1284,1
+2209,past breaks,12,1305,1
+2210,past breaks,12,1310,4
+2211,past breaks,12,1314,1
+2212,past breaks,12,1319,3
+2213,past breaks,12,1322,4
+2214,past breaks,12,1323,2
+2215,past breaks,12,1324,3
+2216,past breaks,12,1333,0
+2217,past breaks,12,1347,1
+2218,past breaks,12,1350,0
+2219,past breaks,12,1352,0
+2220,past breaks,12,1359,2
+2221,past breaks,12,1360,2
+2222,past breaks,12,1361,1
+2223,past breaks,12,1365,4
+2224,past breaks,12,1377,0
+2225,past breaks,12,1381,2
+2226,past breaks,12,1386,1
+2227,past breaks,12,1393,3
+2228,past breaks,12,1396,3
+2229,past breaks,12,1416,2
+2230,past breaks,12,1428,0
+2231,past breaks,12,1431,0
+2232,past breaks,12,1477,2
+2233,past breaks,12,1478,0
+2234,past breaks,12,1488,0
+2235,past breaks,12,1503,4
+2236,past breaks,12,1514,0
+2237,past breaks,12,1515,1
+2238,past breaks,12,1533,0
+2239,past breaks,12,1543,0
+2240,past breaks,12,1549,3
+2241,past breaks,12,1550,0
+2242,past breaks,12,1552,1
+2243,past breaks,12,1560,2
+2244,past breaks,12,1564,3
+2245,past breaks,12,1568,4
+2246,past breaks,12,1569,3
+2247,past breaks,12,1655,3
+2248,past breaks,12,1667,3
+2249,past breaks,12,1702,0
+2250,past breaks,12,1717,3
+2251,past breaks,12,1720,3
+2252,past breaks,12,1744,1
+2253,past breaks,12,1748,4
+2254,past breaks,12,1749,3
+2255,past breaks,12,1754,2
+2256,past breaks,12,1756,2
+2257,past breaks,12,1757,0
+2258,past breaks,12,1770,4
+2259,past breaks,12,1772,0
+2260,past breaks,12,1780,4
+2261,past breaks,12,1781,1
+2262,past breaks,12,1794,4
+2263,past breaks,12,1802,1
+2264,past breaks,12,1834,1
+2265,past breaks,12,1840,0
+2266,past breaks,12,1843,3
+2267,past breaks,12,1954,0
+2268,past breaks,12,1989,3
+2269,past breaks,12,2071,3
+2270,past breaks,12,2088,1
+2271,past breaks,12,2090,3
+2272,past breaks,12,2177,2
+2273,past breaks,12,2221,3
+2274,past breaks,12,2250,1
+2275,past breaks,12,2257,1
+2276,past breaks,12,2258,0
+2277,past breaks,12,2263,2
+2278,past breaks,12,2291,0
+2279,past breaks,12,2294,2
+2280,past breaks,12,2422,4
+2281,past breaks,12,2434,3
+2282,past breaks,12,2442,4
+2283,past breaks,12,2447,0
+2284,past breaks,12,2448,3
+2285,past breaks,12,2465,0
+2286,past breaks,12,2468,4
+2287,past breaks,12,2472,3
+2288,past breaks,12,2495,3
+2289,past breaks,12,2499,0
+2290,past breaks,12,2504,2
+2291,past breaks,12,2507,3
+2292,past breaks,12,2517,3
+2293,past breaks,12,2524,3
+2294,past breaks,12,2528,4
+2295,past breaks,12,2554,2
+2296,past breaks,12,2556,4
+2297,past breaks,12,2557,2
+2298,past breaks,12,2558,2
+2299,past breaks,12,2559,4
+2300,past breaks,12,2568,0
+2301,past breaks,12,2569,4
+2302,past breaks,12,2570,0
+2303,past breaks,12,2571,4
+2304,past breaks,12,2573,1
+2305,past breaks,12,2576,1
+2306,past breaks,12,2585,0
+2307,past breaks,12,2587,3
+2308,past breaks,12,2593,1
+2309,past breaks,12,2594,4
+2310,past breaks,12,2705,3
+2311,past breaks,12,2717,0
+2312,past breaks,12,2784,0
+2313,past breaks,12,2807,0
+2314,past breaks,12,2876,0
+2315,past breaks,12,2986,2
+2316,past breaks,12,3041,2
+2317,past breaks,12,3042,4
+2318,past breaks,12,3051,0
+2319,past breaks,12,3079,1
+2320,past breaks,12,3126,2
+2321,past breaks,12,3136,1
+2322,past breaks,12,3148,0
+2323,past breaks,12,3150,3
+2324,past breaks,12,3155,4
+2325,past breaks,12,3965,3
+2326,past breaks,12,3973,3
+2327,past breaks,12,3974,1
+2328,past breaks,12,4088,0
+2329,past breaks,12,4121,1
+2330,past breaks,12,4123,4
+2331,past breaks,12,4135,3
+2332,past breaks,12,4148,2
+2333,past breaks,12,4149,1
+2334,past breaks,12,4167,4
+2335,past breaks,12,4173,0
+2336,past breaks,12,4174,1
+2337,past breaks,12,4185,3
+2338,past breaks,12,4186,1
+2339,past breaks,12,4187,3
+2340,past breaks,12,4191,2
+2341,past breaks,12,4193,3
+2342,past breaks,12,4196,0
+2343,past breaks,12,4197,1
+2344,past breaks,12,4198,0
+2345,past breaks,12,4199,3
+2346,past breaks,12,4200,3
+2347,past breaks,12,4203,3
+2348,past breaks,12,4213,4
+2349,past breaks,12,4222,2
+2350,past breaks,12,4227,2
+2351,past breaks,12,4228,3
+2352,past breaks,12,4229,4
+2353,past breaks,12,4259,4
+2354,past breaks,12,4260,0
+2355,past breaks,12,4265,2
+2356,past breaks,12,4279,3
+2357,past breaks,12,4295,2
+2358,past breaks,12,4313,4
+2359,past breaks,12,4314,0
+2360,past breaks,12,4317,3
+2361,past breaks,12,4320,1
+2362,past breaks,12,4341,1
+2363,past breaks,12,4342,2
+2364,past breaks,12,4344,2
+2365,past breaks,12,4356,2
+2366,past breaks,12,4368,4
+2367,past breaks,12,4403,4
+2368,past breaks,12,4554,3
+2369,past breaks,12,4556,4
+2370,past breaks,12,4580,3
+2371,past breaks,12,4582,4
+2372,past breaks,12,4590,3
+2373,past breaks,12,4594,3
+2374,past breaks,12,4597,1
+2375,past breaks,12,4689,4
+2376,past breaks,12,4709,0
+2377,past breaks,12,4728,0
+2378,past breaks,12,4732,1
+2379,past breaks,12,4733,0
+2380,past breaks,12,4734,0
+2381,past breaks,12,4781,4
+2382,past breaks,12,4817,3
+2383,past breaks,12,4818,0
+2384,past breaks,12,4868,0
+2385,past breaks,12,5015,3
+2386,past breaks,12,5024,0
+2387,past breaks,12,5195,2
+2388,past breaks,12,5196,2
+2389,past breaks,12,5234,3
+2390,past breaks,12,5240,0
+2391,past breaks,12,5241,1
+2392,past breaks,12,5242,0
+2393,past breaks,12,5243,0
+2394,past breaks,12,5249,3
+2395,past breaks,12,5262,1
+2396,past breaks,12,5278,2
+2397,past breaks,12,5287,0
+2398,past breaks,12,5298,2
+2399,past breaks,12,5299,1
+2400,past breaks,12,5320,1
+2401,past breaks,12,5322,2
+2402,past breaks,12,5324,4
+2403,past breaks,12,5328,1
+2404,past breaks,12,5329,0
+2405,past breaks,15,3,1
+2406,past breaks,15,8,0
+2407,past breaks,15,9,0
+2408,past breaks,15,12,1
+2409,past breaks,15,16,0
+2410,past breaks,15,17,1
+2411,past breaks,15,20,3
+2412,past breaks,15,21,3
+2413,past breaks,15,23,1
+2414,past breaks,15,27,3
+2415,past breaks,15,37,4
+2416,past breaks,15,41,3
+2417,past breaks,15,46,0
+2418,past breaks,15,48,4
+2419,past breaks,15,49,4
+2420,past breaks,15,62,2
+2421,past breaks,15,69,3
+2422,past breaks,15,72,2
+2423,past breaks,15,107,1
+2424,past breaks,15,108,2
+2425,past breaks,15,109,2
+2426,past breaks,15,111,1
+2427,past breaks,15,128,2
+2428,past breaks,15,138,1
+2429,past breaks,15,139,0
+2430,past breaks,15,202,2
+2431,past breaks,15,228,4
+2432,past breaks,15,386,2
+2433,past breaks,15,388,3
+2434,past breaks,15,405,2
+2435,past breaks,15,436,0
+2436,past breaks,15,560,2
+2437,past breaks,15,563,0
+2438,past breaks,15,583,0
+2439,past breaks,15,586,2
+2440,past breaks,15,599,4
+2441,past breaks,15,610,0
+2442,past breaks,15,625,0
+2443,past breaks,15,646,2
+2444,past breaks,15,665,4
+2445,past breaks,15,709,2
+2446,past breaks,15,712,0
+2447,past breaks,15,774,0
+2448,past breaks,15,791,3
+2449,past breaks,15,796,1
+2450,past breaks,15,837,3
+2451,past breaks,15,843,0
+2452,past breaks,15,844,3
+2453,past breaks,15,845,2
+2454,past breaks,15,849,0
+2455,past breaks,15,876,0
+2456,past breaks,15,898,2
+2457,past breaks,15,916,2
+2458,past breaks,15,924,1
+2459,past breaks,15,938,3
+2460,past breaks,15,950,0
+2461,past breaks,15,951,2
+2462,past breaks,15,952,4
+2463,past breaks,15,956,3
+2464,past breaks,15,957,0
+2465,past breaks,15,965,0
+2466,past breaks,15,967,0
+2467,past breaks,15,968,3
+2468,past breaks,15,978,0
+2469,past breaks,15,980,2
+2470,past breaks,15,987,1
+2471,past breaks,15,988,2
+2472,past breaks,15,995,4
+2473,past breaks,15,996,3
+2474,past breaks,15,1009,2
+2475,past breaks,15,1023,2
+2476,past breaks,15,1034,0
+2477,past breaks,15,1057,0
+2478,past breaks,15,1058,0
+2479,past breaks,15,1059,4
+2480,past breaks,15,1072,0
+2481,past breaks,15,1073,0
+2482,past breaks,15,1110,0
+2483,past breaks,15,1111,0
+2484,past breaks,15,1121,2
+2485,past breaks,15,1132,3
+2486,past breaks,15,1142,4
+2487,past breaks,15,1157,2
+2488,past breaks,15,1158,1
+2489,past breaks,15,1179,2
+2490,past breaks,15,1189,0
+2491,past breaks,15,1190,1
+2492,past breaks,15,1192,1
+2493,past breaks,15,1211,0
+2494,past breaks,15,1221,0
+2495,past breaks,15,1222,1
+2496,past breaks,15,1223,0
+2497,past breaks,15,1237,0
+2498,past breaks,15,1240,4
+2499,past breaks,15,1251,3
+2500,past breaks,15,1256,3
+2501,past breaks,15,1262,3
+2502,past breaks,15,1267,4
+2503,past breaks,15,1270,4
+2504,past breaks,15,1284,1
+2505,past breaks,15,1305,1
+2506,past breaks,15,1310,4
+2507,past breaks,15,1314,1
+2508,past breaks,15,1319,2
+2509,past breaks,15,1322,3
+2510,past breaks,15,1323,2
+2511,past breaks,15,1324,2
+2512,past breaks,15,1328,4
+2513,past breaks,15,1333,0
+2514,past breaks,15,1347,0
+2515,past breaks,15,1350,0
+2516,past breaks,15,1352,0
+2517,past breaks,15,1359,1
+2518,past breaks,15,1360,1
+2519,past breaks,15,1361,1
+2520,past breaks,15,1365,3
+2521,past breaks,15,1377,2
+2522,past breaks,15,1381,1
+2523,past breaks,15,1386,0
+2524,past breaks,15,1393,2
+2525,past breaks,15,1396,2
+2526,past breaks,15,1428,0
+2527,past breaks,15,1431,0
+2528,past breaks,15,1477,1
+2529,past breaks,15,1478,0
+2530,past breaks,15,1488,0
+2531,past breaks,15,1503,3
+2532,past breaks,15,1514,0
+2533,past breaks,15,1515,1
+2534,past breaks,15,1533,0
+2535,past breaks,15,1537,4
+2536,past breaks,15,1543,0
+2537,past breaks,15,1549,3
+2538,past breaks,15,1550,0
+2539,past breaks,15,1552,1
+2540,past breaks,15,1560,1
+2541,past breaks,15,1564,2
+2542,past breaks,15,1568,3
+2543,past breaks,15,1569,2
+2544,past breaks,15,1655,2
+2545,past breaks,15,1667,2
+2546,past breaks,15,1671,4
+2547,past breaks,15,1702,0
+2548,past breaks,15,1717,3
+2549,past breaks,15,1720,2
+2550,past breaks,15,1744,1
+2551,past breaks,15,1748,3
+2552,past breaks,15,1749,2
+2553,past breaks,15,1754,1
+2554,past breaks,15,1756,2
+2555,past breaks,15,1757,0
+2556,past breaks,15,1770,3
+2557,past breaks,15,1772,0
+2558,past breaks,15,1780,3
+2559,past breaks,15,1781,1
+2560,past breaks,15,1792,4
+2561,past breaks,15,1794,3
+2562,past breaks,15,1802,1
+2563,past breaks,15,1834,0
+2564,past breaks,15,1840,0
+2565,past breaks,15,1843,3
+2566,past breaks,15,1893,4
+2567,past breaks,15,1954,0
+2568,past breaks,15,1989,3
+2569,past breaks,15,2071,2
+2570,past breaks,15,2088,1
+2571,past breaks,15,2090,2
+2572,past breaks,15,2093,4
+2573,past breaks,15,2177,2
+2574,past breaks,15,2221,2
+2575,past breaks,15,2250,1
+2576,past breaks,15,2257,1
+2577,past breaks,15,2258,0
+2578,past breaks,15,2263,2
+2579,past breaks,15,2291,0
+2580,past breaks,15,2294,1
+2581,past breaks,15,2422,3
+2582,past breaks,15,2434,2
+2583,past breaks,15,2435,4
+2584,past breaks,15,2442,3
+2585,past breaks,15,2447,0
+2586,past breaks,15,2448,3
+2587,past breaks,15,2465,0
+2588,past breaks,15,2468,3
+2589,past breaks,15,2472,2
+2590,past breaks,15,2474,4
+2591,past breaks,15,2495,3
+2592,past breaks,15,2499,0
+2593,past breaks,15,2504,1
+2594,past breaks,15,2507,3
+2595,past breaks,15,2510,4
+2596,past breaks,15,2517,2
+2597,past breaks,15,2524,2
+2598,past breaks,15,2528,3
+2599,past breaks,15,2535,4
+2600,past breaks,15,2550,4
+2601,past breaks,15,2554,2
+2602,past breaks,15,2556,3
+2603,past breaks,15,2557,2
+2604,past breaks,15,2558,2
+2605,past breaks,15,2559,3
+2606,past breaks,15,2568,0
+2607,past breaks,15,2569,3
+2608,past breaks,15,2570,0
+2609,past breaks,15,2571,3
+2610,past breaks,15,2573,1
+2611,past breaks,15,2574,4
+2612,past breaks,15,2576,1
+2613,past breaks,15,2584,4
+2614,past breaks,15,2585,0
+2615,past breaks,15,2587,2
+2616,past breaks,15,2590,4
+2617,past breaks,15,2593,1
+2618,past breaks,15,2594,3
+2619,past breaks,15,2705,2
+2620,past breaks,15,2717,0
+2621,past breaks,15,2768,4
+2622,past breaks,15,2784,0
+2623,past breaks,15,2807,2
+2624,past breaks,15,2876,0
+2625,past breaks,15,2986,1
+2626,past breaks,15,3041,2
+2627,past breaks,15,3042,3
+2628,past breaks,15,3051,0
+2629,past breaks,15,3079,1
+2630,past breaks,15,3126,1
+2631,past breaks,15,3136,1
+2632,past breaks,15,3148,0
+2633,past breaks,15,3150,2
+2634,past breaks,15,3155,3
+2635,past breaks,15,3965,3
+2636,past breaks,15,3973,2
+2637,past breaks,15,3974,1
+2638,past breaks,15,4063,4
+2639,past breaks,15,4088,0
+2640,past breaks,15,4116,4
+2641,past breaks,15,4121,1
+2642,past breaks,15,4123,3
+2643,past breaks,15,4135,2
+2644,past breaks,15,4148,2
+2645,past breaks,15,4149,1
+2646,past breaks,15,4159,4
+2647,past breaks,15,4167,3
+2648,past breaks,15,4173,0
+2649,past breaks,15,4174,0
+2650,past breaks,15,4175,4
+2651,past breaks,15,4185,2
+2652,past breaks,15,4186,1
+2653,past breaks,15,4187,3
+2654,past breaks,15,4191,2
+2655,past breaks,15,4193,2
+2656,past breaks,15,4196,0
+2657,past breaks,15,4197,0
+2658,past breaks,15,4198,0
+2659,past breaks,15,4199,2
+2660,past breaks,15,4200,3
+2661,past breaks,15,4203,2
+2662,past breaks,15,4213,3
+2663,past breaks,15,4222,1
+2664,past breaks,15,4227,2
+2665,past breaks,15,4228,3
+2666,past breaks,15,4229,3
+2667,past breaks,15,4259,3
+2668,past breaks,15,4260,0
+2669,past breaks,15,4265,1
+2670,past breaks,15,4270,4
+2671,past breaks,15,4279,3
+2672,past breaks,15,4295,2
+2673,past breaks,15,4313,3
+2674,past breaks,15,4314,0
+2675,past breaks,15,4317,2
+2676,past breaks,15,4320,1
+2677,past breaks,15,4323,4
+2678,past breaks,15,4341,1
+2679,past breaks,15,4342,1
+2680,past breaks,15,4344,2
+2681,past breaks,15,4346,4
+2682,past breaks,15,4356,1
+2683,past breaks,15,4368,3
+2684,past breaks,15,4403,3
+2685,past breaks,15,4554,2
+2686,past breaks,15,4556,3
+2687,past breaks,15,4580,2
+2688,past breaks,15,4582,3
+2689,past breaks,15,4590,2
+2690,past breaks,15,4594,2
+2691,past breaks,15,4597,1
+2692,past breaks,15,4610,4
+2693,past breaks,15,4650,4
+2694,past breaks,15,4689,3
+2695,past breaks,15,4707,4
+2696,past breaks,15,4709,0
+2697,past breaks,15,4712,4
+2698,past breaks,15,4726,4
+2699,past breaks,15,4728,0
+2700,past breaks,15,4732,1
+2701,past breaks,15,4733,0
+2702,past breaks,15,4734,0
+2703,past breaks,15,4781,3
+2704,past breaks,15,4817,2
+2705,past breaks,15,4818,0
+2706,past breaks,15,4868,0
+2707,past breaks,15,5008,4
+2708,past breaks,15,5015,2
+2709,past breaks,15,5024,0
+2710,past breaks,15,5193,4
+2711,past breaks,15,5195,2
+2712,past breaks,15,5196,1
+2713,past breaks,15,5234,3
+2714,past breaks,15,5240,0
+2715,past breaks,15,5241,1
+2716,past breaks,15,5242,0
+2717,past breaks,15,5243,0
+2718,past breaks,15,5249,2
+2719,past breaks,15,5262,1
+2720,past breaks,15,5278,2
+2721,past breaks,15,5287,0
+2722,past breaks,15,5290,4
+2723,past breaks,15,5298,1
+2724,past breaks,15,5299,1
+2725,past breaks,15,5320,1
+2726,past breaks,15,5322,1
+2727,past breaks,15,5324,3
+2728,past breaks,15,5328,1
+2729,past breaks,15,5329,0
+2730,likelihood,2,8,2
+2731,likelihood,2,9,0
+2732,likelihood,2,480,1
+2733,likelihood,2,563,0
+2734,likelihood,2,583,3
+2735,likelihood,2,610,3
+2736,likelihood,2,612,0
+2737,likelihood,2,898,2
+2738,likelihood,2,957,4
+2739,likelihood,2,965,0
+2740,likelihood,2,967,0
+2741,likelihood,2,985,4
+2742,likelihood,2,1057,2
+2743,likelihood,2,1110,2
+2744,likelihood,2,1111,3
+2745,likelihood,2,1189,0
+2746,likelihood,2,1347,4
+2747,likelihood,2,1386,1
+2748,likelihood,2,1431,3
+2749,likelihood,2,1478,1
+2750,likelihood,2,1525,2
+2751,likelihood,2,1702,1
+2752,likelihood,2,2088,0
+2753,likelihood,2,2263,0
+2754,likelihood,2,2423,3
+2755,likelihood,2,2468,4
+2756,likelihood,2,2504,0
+2757,likelihood,2,2585,3
+2758,likelihood,2,2587,3
+2759,likelihood,2,2768,1
+2760,likelihood,2,2807,0
+2761,likelihood,2,3041,3
+2762,likelihood,2,3051,3
+2763,likelihood,2,3079,1
+2764,likelihood,2,4135,3
+2765,likelihood,2,4173,2
+2766,likelihood,2,4187,1
+2767,likelihood,2,4193,0
+2768,likelihood,2,4203,0
+2769,likelihood,2,4259,1
+2770,likelihood,2,4270,3
+2771,likelihood,2,4342,4
+2772,likelihood,2,4580,0
+2773,likelihood,2,4631,3
+2774,likelihood,2,4709,3
+2775,likelihood,2,4726,0
+2776,likelihood,2,4728,0
+2777,likelihood,2,4738,2
+2778,likelihood,4,8,1
+2779,likelihood,4,9,0
+2780,likelihood,4,26,3
+2781,likelihood,4,72,3
+2782,likelihood,4,107,3
+2783,likelihood,4,111,4
+2784,likelihood,4,563,0
+2785,likelihood,4,583,2
+2786,likelihood,4,610,1
+2787,likelihood,4,612,1
+2788,likelihood,4,700,4
+2789,likelihood,4,898,0
+2790,likelihood,4,924,3
+2791,likelihood,4,956,4
+2792,likelihood,4,957,3
+2793,likelihood,4,965,0
+2794,likelihood,4,967,1
+2795,likelihood,4,968,4
+2796,likelihood,4,985,1
+2797,likelihood,4,988,4
+2798,likelihood,4,1057,1
+2799,likelihood,4,1072,4
+2800,likelihood,4,1110,1
+2801,likelihood,4,1111,1
+2802,likelihood,4,1158,3
+2803,likelihood,4,1189,0
+2804,likelihood,4,1211,2
+2805,likelihood,4,1286,3
+2806,likelihood,4,1347,2
+2807,likelihood,4,1360,4
+2808,likelihood,4,1386,0
+2809,likelihood,4,1393,3
+2810,likelihood,4,1416,4
+2811,likelihood,4,1431,1
+2812,likelihood,4,1478,0
+2813,likelihood,4,1497,3
+2814,likelihood,4,1499,4
+2815,likelihood,4,1525,2
+2816,likelihood,4,1702,1
+2817,likelihood,4,1756,3
+2818,likelihood,4,1794,2
+2819,likelihood,4,1840,4
+2820,likelihood,4,1846,3
+2821,likelihood,4,1847,0
+2822,likelihood,4,1954,4
+2823,likelihood,4,1955,4
+2824,likelihood,4,2088,0
+2825,likelihood,4,2093,3
+2826,likelihood,4,2177,4
+2827,likelihood,4,2250,4
+2828,likelihood,4,2263,0
+2829,likelihood,4,2423,2
+2830,likelihood,4,2468,1
+2831,likelihood,4,2504,0
+2832,likelihood,4,2568,4
+2833,likelihood,4,2573,4
+2834,likelihood,4,2576,4
+2835,likelihood,4,2585,1
+2836,likelihood,4,2587,1
+2837,likelihood,4,2768,0
+2838,likelihood,4,2807,0
+2839,likelihood,4,2876,4
+2840,likelihood,4,3041,2
+2841,likelihood,4,3042,4
+2842,likelihood,4,3051,2
+2843,likelihood,4,3079,1
+2844,likelihood,4,3126,3
+2845,likelihood,4,3974,4
+2846,likelihood,4,4088,3
+2847,likelihood,4,4135,1
+2848,likelihood,4,4173,0
+2849,likelihood,4,4179,2
+2850,likelihood,4,4187,1
+2851,likelihood,4,4193,0
+2852,likelihood,4,4198,3
+2853,likelihood,4,4203,0
+2854,likelihood,4,4213,3
+2855,likelihood,4,4259,1
+2856,likelihood,4,4260,3
+2857,likelihood,4,4270,1
+2858,likelihood,4,4295,2
+2859,likelihood,4,4342,2
+2860,likelihood,4,4554,4
+2861,likelihood,4,4556,3
+2862,likelihood,4,4578,3
+2863,likelihood,4,4580,0
+2864,likelihood,4,4631,2
+2865,likelihood,4,4709,2
+2866,likelihood,4,4726,0
+2867,likelihood,4,4728,0
+2868,likelihood,4,4738,1
+2869,likelihood,4,4867,4
+2870,likelihood,4,4868,4
+2871,likelihood,4,5287,4
+2872,likelihood,4,5291,3
+2873,likelihood,6,8,0
+2874,likelihood,6,9,0
+2875,likelihood,6,26,1
+2876,likelihood,6,68,2
+2877,likelihood,6,72,2
+2878,likelihood,6,107,2
+2879,likelihood,6,109,4
+2880,likelihood,6,111,2
+2881,likelihood,6,138,4
+2882,likelihood,6,386,4
+2883,likelihood,6,563,0
+2884,likelihood,6,583,4
+2885,likelihood,6,610,1
+2886,likelihood,6,700,4
+2887,likelihood,6,760,4
+2888,likelihood,6,845,3
+2889,likelihood,6,898,0
+2890,likelihood,6,924,2
+2891,likelihood,6,956,3
+2892,likelihood,6,957,2
+2893,likelihood,6,965,0
+2894,likelihood,6,967,0
+2895,likelihood,6,968,2
+2896,likelihood,6,985,1
+2897,likelihood,6,1057,1
+2898,likelihood,6,1072,3
+2899,likelihood,6,1110,0
+2900,likelihood,6,1111,1
+2901,likelihood,6,1189,0
+2902,likelihood,6,1211,2
+2903,likelihood,6,1250,3
+2904,likelihood,6,1251,3
+2905,likelihood,6,1286,2
+2906,likelihood,6,1314,3
+2907,likelihood,6,1322,4
+2908,likelihood,6,1323,4
+2909,likelihood,6,1332,3
+2910,likelihood,6,1347,1
+2911,likelihood,6,1359,4
+2912,likelihood,6,1360,2
+2913,likelihood,6,1367,3
+2914,likelihood,6,1386,0
+2915,likelihood,6,1393,2
+2916,likelihood,6,1398,2
+2917,likelihood,6,1431,0
+2918,likelihood,6,1478,0
+2919,likelihood,6,1488,3
+2920,likelihood,6,1497,2
+2921,likelihood,6,1499,2
+2922,likelihood,6,1525,3
+2923,likelihood,6,1533,3
+2924,likelihood,6,1543,3
+2925,likelihood,6,1702,0
+2926,likelihood,6,1754,3
+2927,likelihood,6,1756,2
+2928,likelihood,6,1757,3
+2929,likelihood,6,1794,1
+2930,likelihood,6,1840,3
+2931,likelihood,6,1846,2
+2932,likelihood,6,1847,1
+2933,likelihood,6,1954,3
+2934,likelihood,6,1955,3
+2935,likelihood,6,2088,0
+2936,likelihood,6,2093,2
+2937,likelihood,6,2177,3
+2938,likelihood,6,2250,3
+2939,likelihood,6,2263,0
+2940,likelihood,6,2423,2
+2941,likelihood,6,2450,3
+2942,likelihood,6,2463,4
+2943,likelihood,6,2468,1
+2944,likelihood,6,2504,0
+2945,likelihood,6,2556,4
+2946,likelihood,6,2558,4
+2947,likelihood,6,2568,2
+2948,likelihood,6,2573,3
+2949,likelihood,6,2576,3
+2950,likelihood,6,2585,1
+2951,likelihood,6,2587,1
+2952,likelihood,6,2768,0
+2953,likelihood,6,2807,1
+2954,likelihood,6,2876,3
+2955,likelihood,6,3041,1
+2956,likelihood,6,3042,3
+2957,likelihood,6,3051,2
+2958,likelihood,6,3079,0
+2959,likelihood,6,3125,4
+2960,likelihood,6,3126,2
+2961,likelihood,6,3951,1
+2962,likelihood,6,3974,2
+2963,likelihood,6,4023,0
+2964,likelihood,6,4088,2
+2965,likelihood,6,4121,4
+2966,likelihood,6,4135,1
+2967,likelihood,6,4139,4
+2968,likelihood,6,4173,0
+2969,likelihood,6,4175,3
+2970,likelihood,6,4179,1
+2971,likelihood,6,4187,0
+2972,likelihood,6,4193,0
+2973,likelihood,6,4198,2
+2974,likelihood,6,4203,0
+2975,likelihood,6,4213,2
+2976,likelihood,6,4259,0
+2977,likelihood,6,4260,2
+2978,likelihood,6,4270,1
+2979,likelihood,6,4295,1
+2980,likelihood,6,4313,4
+2981,likelihood,6,4314,4
+2982,likelihood,6,4342,1
+2983,likelihood,6,4344,4
+2984,likelihood,6,4554,2
+2985,likelihood,6,4556,2
+2986,likelihood,6,4580,0
+2987,likelihood,6,4707,4
+2988,likelihood,6,4709,2
+2989,likelihood,6,4726,0
+2990,likelihood,6,4728,0
+2991,likelihood,6,4733,3
+2992,likelihood,6,4738,0
+2993,likelihood,6,4867,3
+2994,likelihood,6,4868,3
+2995,likelihood,6,5287,2
+2996,likelihood,6,5299,2
+2997,likelihood,8.3,8,0
+2998,likelihood,8.3,9,0
+2999,likelihood,8.3,26,1
+3000,likelihood,8.3,68,1
+3001,likelihood,8.3,72,1
+3002,likelihood,8.3,107,1
+3003,likelihood,8.3,109,3
+3004,likelihood,8.3,111,2
+3005,likelihood,8.3,138,3
+3006,likelihood,8.3,386,3
+3007,likelihood,8.3,480,2
+3008,likelihood,8.3,563,0
+3009,likelihood,8.3,583,3
+3010,likelihood,8.3,610,0
+3011,likelihood,8.3,612,0
+3012,likelihood,8.3,650,4
+3013,likelihood,8.3,760,3
+3014,likelihood,8.3,845,2
+3015,likelihood,8.3,898,0
+3016,likelihood,8.3,924,1
+3017,likelihood,8.3,956,2
+3018,likelihood,8.3,957,1
+3019,likelihood,8.3,965,0
+3020,likelihood,8.3,967,0
+3021,likelihood,8.3,968,1
+3022,likelihood,8.3,985,0
+3023,likelihood,8.3,987,3
+3024,likelihood,8.3,988,4
+3025,likelihood,8.3,989,4
+3026,likelihood,8.3,1057,0
+3027,likelihood,8.3,1072,2
+3028,likelihood,8.3,1073,4
+3029,likelihood,8.3,1110,0
+3030,likelihood,8.3,1111,0
+3031,likelihood,8.3,1158,4
+3032,likelihood,8.3,1189,0
+3033,likelihood,8.3,1190,4
+3034,likelihood,8.3,1211,1
+3035,likelihood,8.3,1223,3
+3036,likelihood,8.3,1237,4
+3037,likelihood,8.3,1250,2
+3038,likelihood,8.3,1251,2
+3039,likelihood,8.3,1286,1
+3040,likelihood,8.3,1314,2
+3041,likelihood,8.3,1320,4
+3042,likelihood,8.3,1322,3
+3043,likelihood,8.3,1323,3
+3044,likelihood,8.3,1327,4
+3045,likelihood,8.3,1347,0
+3046,likelihood,8.3,1350,4
+3047,likelihood,8.3,1352,4
+3048,likelihood,8.3,1359,3
+3049,likelihood,8.3,1360,1
+3050,likelihood,8.3,1367,2
+3051,likelihood,8.3,1386,0
+3052,likelihood,8.3,1393,1
+3053,likelihood,8.3,1398,3
+3054,likelihood,8.3,1431,0
+3055,likelihood,8.3,1477,3
+3056,likelihood,8.3,1478,0
+3057,likelihood,8.3,1479,4
+3058,likelihood,8.3,1488,2
+3059,likelihood,8.3,1497,1
+3060,likelihood,8.3,1499,1
+3061,likelihood,8.3,1500,3
+3062,likelihood,8.3,1503,4
+3063,likelihood,8.3,1514,4
+3064,likelihood,8.3,1515,3
+3065,likelihood,8.3,1518,3
+3066,likelihood,8.3,1525,1
+3067,likelihood,8.3,1533,2
+3068,likelihood,8.3,1543,2
+3069,likelihood,8.3,1550,4
+3070,likelihood,8.3,1552,4
+3071,likelihood,8.3,1702,0
+3072,likelihood,8.3,1744,4
+3073,likelihood,8.3,1746,3
+3074,likelihood,8.3,1754,2
+3075,likelihood,8.3,1756,1
+3076,likelihood,8.3,1757,2
+3077,likelihood,8.3,1770,4
+3078,likelihood,8.3,1771,4
+3079,likelihood,8.3,1794,1
+3080,likelihood,8.3,1834,4
+3081,likelihood,8.3,1840,2
+3082,likelihood,8.3,1846,1
+3083,likelihood,8.3,1847,3
+3084,likelihood,8.3,1954,2
+3085,likelihood,8.3,1955,2
+3086,likelihood,8.3,2088,0
+3087,likelihood,8.3,2093,1
+3088,likelihood,8.3,2177,2
+3089,likelihood,8.3,2221,4
+3090,likelihood,8.3,2250,2
+3091,likelihood,8.3,2258,3
+3092,likelihood,8.3,2263,0
+3093,likelihood,8.3,2423,1
+3094,likelihood,8.3,2450,2
+3095,likelihood,8.3,2453,3
+3096,likelihood,8.3,2468,1
+3097,likelihood,8.3,2499,4
+3098,likelihood,8.3,2504,0
+3099,likelihood,8.3,2535,4
+3100,likelihood,8.3,2550,4
+3101,likelihood,8.3,2556,3
+3102,likelihood,8.3,2558,3
+3103,likelihood,8.3,2568,2
+3104,likelihood,8.3,2573,2
+3105,likelihood,8.3,2576,2
+3106,likelihood,8.3,2585,1
+3107,likelihood,8.3,2587,1
+3108,likelihood,8.3,2593,4
+3109,likelihood,8.3,2717,3
+3110,likelihood,8.3,2768,0
+3111,likelihood,8.3,2807,4
+3112,likelihood,8.3,2876,2
+3113,likelihood,8.3,3041,1
+3114,likelihood,8.3,3042,2
+3115,likelihood,8.3,3051,1
+3116,likelihood,8.3,3079,0
+3117,likelihood,8.3,3125,3
+3118,likelihood,8.3,3126,2
+3119,likelihood,8.3,3965,4
+3120,likelihood,8.3,3974,2
+3121,likelihood,8.3,4036,4
+3122,likelihood,8.3,4088,2
+3123,likelihood,8.3,4121,3
+3124,likelihood,8.3,4135,0
+3125,likelihood,8.3,4139,3
+3126,likelihood,8.3,4159,4
+3127,likelihood,8.3,4173,0
+3128,likelihood,8.3,4175,2
+3129,likelihood,8.3,4179,1
+3130,likelihood,8.3,4186,4
+3131,likelihood,8.3,4187,0
+3132,likelihood,8.3,4193,0
+3133,likelihood,8.3,4198,1
+3134,likelihood,8.3,4203,0
+3135,likelihood,8.3,4213,1
+3136,likelihood,8.3,4259,0
+3137,likelihood,8.3,4260,1
+3138,likelihood,8.3,4265,4
+3139,likelihood,8.3,4270,0
+3140,likelihood,8.3,4295,1
+3141,likelihood,8.3,4313,2
+3142,likelihood,8.3,4314,2
+3143,likelihood,8.3,4323,3
+3144,likelihood,8.3,4342,1
+3145,likelihood,8.3,4344,3
+3146,likelihood,8.3,4356,4
+3147,likelihood,8.3,4554,2
+3148,likelihood,8.3,4556,1
+3149,likelihood,8.3,4580,0
+3150,likelihood,8.3,4707,3
+3151,likelihood,8.3,4709,1
+3152,likelihood,8.3,4726,0
+3153,likelihood,8.3,4728,0
+3154,likelihood,8.3,4733,2
+3155,likelihood,8.3,4738,0
+3156,likelihood,8.3,4867,2
+3157,likelihood,8.3,4868,2
+3158,likelihood,8.3,5287,1
+3159,likelihood,8.3,5291,4
+3160,likelihood,8.3,5299,2
+3161,likelihood,10,8,0
+3162,likelihood,10,9,0
+3163,likelihood,10,20,4
+3164,likelihood,10,26,1
+3165,likelihood,10,37,4
+3166,likelihood,10,68,1
+3167,likelihood,10,72,1
+3168,likelihood,10,107,1
+3169,likelihood,10,108,4
+3170,likelihood,10,109,2
+3171,likelihood,10,111,1
+3172,likelihood,10,138,2
+3173,likelihood,10,386,2
+3174,likelihood,10,563,0
+3175,likelihood,10,583,2
+3176,likelihood,10,610,0
+3177,likelihood,10,615,3
+3178,likelihood,10,650,3
+3179,likelihood,10,760,2
+3180,likelihood,10,845,2
+3181,likelihood,10,849,4
+3182,likelihood,10,898,0
+3183,likelihood,10,924,1
+3184,likelihood,10,956,2
+3185,likelihood,10,957,1
+3186,likelihood,10,965,0
+3187,likelihood,10,967,0
+3188,likelihood,10,968,1
+3189,likelihood,10,985,0
+3190,likelihood,10,987,2
+3191,likelihood,10,988,1
+3192,likelihood,10,989,3
+3193,likelihood,10,1057,0
+3194,likelihood,10,1072,1
+3195,likelihood,10,1073,3
+3196,likelihood,10,1110,0
+3197,likelihood,10,1111,0
+3198,likelihood,10,1157,4
+3199,likelihood,10,1158,2
+3200,likelihood,10,1189,0
+3201,likelihood,10,1190,3
+3202,likelihood,10,1211,1
+3203,likelihood,10,1223,3
+3204,likelihood,10,1237,3
+3205,likelihood,10,1240,4
+3206,likelihood,10,1250,2
+3207,likelihood,10,1251,1
+3208,likelihood,10,1286,1
+3209,likelihood,10,1314,2
+3210,likelihood,10,1320,4
+3211,likelihood,10,1322,3
+3212,likelihood,10,1323,2
+3213,likelihood,10,1324,4
+3214,likelihood,10,1327,3
+3215,likelihood,10,1340,4
+3216,likelihood,10,1347,0
+3217,likelihood,10,1350,3
+3218,likelihood,10,1352,3
+3219,likelihood,10,1359,2
+3220,likelihood,10,1360,1
+3221,likelihood,10,1367,2
+3222,likelihood,10,1386,0
+3223,likelihood,10,1393,1
+3224,likelihood,10,1428,4
+3225,likelihood,10,1431,0
+3226,likelihood,10,1477,3
+3227,likelihood,10,1478,0
+3228,likelihood,10,1479,3
+3229,likelihood,10,1488,1
+3230,likelihood,10,1497,1
+3231,likelihood,10,1499,1
+3232,likelihood,10,1500,2
+3233,likelihood,10,1503,3
+3234,likelihood,10,1514,3
+3235,likelihood,10,1515,3
+3236,likelihood,10,1518,3
+3237,likelihood,10,1525,1
+3238,likelihood,10,1533,2
+3239,likelihood,10,1543,1
+3240,likelihood,10,1549,4
+3241,likelihood,10,1550,4
+3242,likelihood,10,1552,4
+3243,likelihood,10,1568,4
+3244,likelihood,10,1702,0
+3245,likelihood,10,1744,3
+3246,likelihood,10,1746,2
+3247,likelihood,10,1754,1
+3248,likelihood,10,1756,1
+3249,likelihood,10,1757,1
+3250,likelihood,10,1770,4
+3251,likelihood,10,1771,3
+3252,likelihood,10,1794,0
+3253,likelihood,10,1834,4
+3254,likelihood,10,1840,2
+3255,likelihood,10,1846,0
+3256,likelihood,10,1847,2
+3257,likelihood,10,1954,2
+3258,likelihood,10,1955,2
+3259,likelihood,10,2088,0
+3260,likelihood,10,2093,1
+3261,likelihood,10,2177,2
+3262,likelihood,10,2221,4
+3263,likelihood,10,2250,2
+3264,likelihood,10,2258,3
+3265,likelihood,10,2263,0
+3266,likelihood,10,2423,0
+3267,likelihood,10,2440,4
+3268,likelihood,10,2450,1
+3269,likelihood,10,2453,2
+3270,likelihood,10,2463,4
+3271,likelihood,10,2468,0
+3272,likelihood,10,2499,3
+3273,likelihood,10,2504,0
+3274,likelihood,10,2528,4
+3275,likelihood,10,2535,3
+3276,likelihood,10,2550,3
+3277,likelihood,10,2556,3
+3278,likelihood,10,2558,2
+3279,likelihood,10,2568,1
+3280,likelihood,10,2569,4
+3281,likelihood,10,2573,1
+3282,likelihood,10,2576,1
+3283,likelihood,10,2585,0
+3284,likelihood,10,2587,0
+3285,likelihood,10,2590,4
+3286,likelihood,10,2593,3
+3287,likelihood,10,2717,2
+3288,likelihood,10,2768,0
+3289,likelihood,10,2807,3
+3290,likelihood,10,2876,1
+3291,likelihood,10,3041,1
+3292,likelihood,10,3042,2
+3293,likelihood,10,3051,1
+3294,likelihood,10,3079,0
+3295,likelihood,10,3125,3
+3296,likelihood,10,3126,1
+3297,likelihood,10,3136,4
+3298,likelihood,10,3951,1
+3299,likelihood,10,3965,3
+3300,likelihood,10,3974,1
+3301,likelihood,10,4023,4
+3302,likelihood,10,4036,3
+3303,likelihood,10,4088,1
+3304,likelihood,10,4121,3
+3305,likelihood,10,4135,0
+3306,likelihood,10,4139,3
+3307,likelihood,10,4159,3
+3308,likelihood,10,4167,4
+3309,likelihood,10,4173,0
+3310,likelihood,10,4175,2
+3311,likelihood,10,4179,1
+3312,likelihood,10,4186,3
+3313,likelihood,10,4187,0
+3314,likelihood,10,4191,4
+3315,likelihood,10,4193,0
+3316,likelihood,10,4198,1
+3317,likelihood,10,4203,0
+3318,likelihood,10,4213,1
+3319,likelihood,10,4251,4
+3320,likelihood,10,4257,4
+3321,likelihood,10,4259,0
+3322,likelihood,10,4260,1
+3323,likelihood,10,4265,3
+3324,likelihood,10,4270,0
+3325,likelihood,10,4295,0
+3326,likelihood,10,4313,2
+3327,likelihood,10,4314,2
+3328,likelihood,10,4322,4
+3329,likelihood,10,4323,2
+3330,likelihood,10,4342,0
+3331,likelihood,10,4344,2
+3332,likelihood,10,4356,3
+3333,likelihood,10,4554,1
+3334,likelihood,10,4556,1
+3335,likelihood,10,4580,0
+3336,likelihood,10,4594,4
+3337,likelihood,10,4707,3
+3338,likelihood,10,4709,1
+3339,likelihood,10,4726,0
+3340,likelihood,10,4728,0
+3341,likelihood,10,4733,2
+3342,likelihood,10,4738,0
+3343,likelihood,10,4817,4
+3344,likelihood,10,4867,1
+3345,likelihood,10,4868,2
+3346,likelihood,10,5190,3
+3347,likelihood,10,5262,4
+3348,likelihood,10,5287,1
+3349,likelihood,10,5291,3
+3350,likelihood,10,5298,4
+3351,likelihood,10,5299,1
+3352,likelihood,10,5320,4
+3353,likelihood,12,8,0
+3354,likelihood,12,9,0
+3355,likelihood,12,20,3
+3356,likelihood,12,23,4
+3357,likelihood,12,26,0
+3358,likelihood,12,37,3
+3359,likelihood,12,59,4
+3360,likelihood,12,61,4
+3361,likelihood,12,68,1
+3362,likelihood,12,69,4
+3363,likelihood,12,72,1
+3364,likelihood,12,107,1
+3365,likelihood,12,108,3
+3366,likelihood,12,109,2
+3367,likelihood,12,111,1
+3368,likelihood,12,138,2
+3369,likelihood,12,139,4
+3370,likelihood,12,386,2
+3371,likelihood,12,436,3
+3372,likelihood,12,563,0
+3373,likelihood,12,583,1
+3374,likelihood,12,610,0
+3375,likelihood,12,612,0
+3376,likelihood,12,615,3
+3377,likelihood,12,646,4
+3378,likelihood,12,650,2
+3379,likelihood,12,700,2
+3380,likelihood,12,713,4
+3381,likelihood,12,760,2
+3382,likelihood,12,845,1
+3383,likelihood,12,849,3
+3384,likelihood,12,898,0
+3385,likelihood,12,924,1
+3386,likelihood,12,938,4
+3387,likelihood,12,956,1
+3388,likelihood,12,957,1
+3389,likelihood,12,965,0
+3390,likelihood,12,967,0
+3391,likelihood,12,968,1
+3392,likelihood,12,982,4
+3393,likelihood,12,985,0
+3394,likelihood,12,987,2
+3395,likelihood,12,988,2
+3396,likelihood,12,989,2
+3397,likelihood,12,1057,0
+3398,likelihood,12,1072,1
+3399,likelihood,12,1073,2
+3400,likelihood,12,1110,0
+3401,likelihood,12,1111,0
+3402,likelihood,12,1157,3
+3403,likelihood,12,1158,2
+3404,likelihood,12,1189,0
+3405,likelihood,12,1190,3
+3406,likelihood,12,1211,1
+3407,likelihood,12,1223,2
+3408,likelihood,12,1237,3
+3409,likelihood,12,1240,3
+3410,likelihood,12,1250,1
+3411,likelihood,12,1251,1
+3412,likelihood,12,1256,4
+3413,likelihood,12,1286,1
+3414,likelihood,12,1314,1
+3415,likelihood,12,1319,4
+3416,likelihood,12,1320,3
+3417,likelihood,12,1322,2
+3418,likelihood,12,1323,2
+3419,likelihood,12,1324,3
+3420,likelihood,12,1327,3
+3421,likelihood,12,1332,2
+3422,likelihood,12,1336,4
+3423,likelihood,12,1340,4
+3424,likelihood,12,1347,0
+3425,likelihood,12,1350,2
+3426,likelihood,12,1352,2
+3427,likelihood,12,1359,2
+3428,likelihood,12,1360,1
+3429,likelihood,12,1367,1
+3430,likelihood,12,1381,4
+3431,likelihood,12,1386,0
+3432,likelihood,12,1393,1
+3433,likelihood,12,1428,3
+3434,likelihood,12,1431,0
+3435,likelihood,12,1477,2
+3436,likelihood,12,1478,0
+3437,likelihood,12,1479,3
+3438,likelihood,12,1488,1
+3439,likelihood,12,1496,4
+3440,likelihood,12,1497,1
+3441,likelihood,12,1499,1
+3442,likelihood,12,1500,2
+3443,likelihood,12,1503,2
+3444,likelihood,12,1514,2
+3445,likelihood,12,1515,2
+3446,likelihood,12,1518,2
+3447,likelihood,12,1525,0
+3448,likelihood,12,1533,2
+3449,likelihood,12,1537,4
+3450,likelihood,12,1543,1
+3451,likelihood,12,1549,3
+3452,likelihood,12,1550,3
+3453,likelihood,12,1552,3
+3454,likelihood,12,1568,4
+3455,likelihood,12,1702,0
+3456,likelihood,12,1744,3
+3457,likelihood,12,1746,2
+3458,likelihood,12,1753,4
+3459,likelihood,12,1754,1
+3460,likelihood,12,1756,1
+3461,likelihood,12,1757,1
+3462,likelihood,12,1770,3
+3463,likelihood,12,1771,3
+3464,likelihood,12,1780,4
+3465,likelihood,12,1781,4
+3466,likelihood,12,1794,0
+3467,likelihood,12,1834,3
+3468,likelihood,12,1840,2
+3469,likelihood,12,1843,4
+3470,likelihood,12,1846,1
+3471,likelihood,12,1941,4
+3472,likelihood,12,1954,1
+3473,likelihood,12,1955,1
+3474,likelihood,12,2088,0
+3475,likelihood,12,2093,1
+3476,likelihood,12,2177,1
+3477,likelihood,12,2221,3
+3478,likelihood,12,2250,1
+3479,likelihood,12,2257,4
+3480,likelihood,12,2258,2
+3481,likelihood,12,2263,0
+3482,likelihood,12,2423,0
+3483,likelihood,12,2440,3
+3484,likelihood,12,2450,1
+3485,likelihood,12,2452,3
+3486,likelihood,12,2453,1
+3487,likelihood,12,2463,3
+3488,likelihood,12,2468,0
+3489,likelihood,12,2473,4
+3490,likelihood,12,2495,4
+3491,likelihood,12,2499,2
+3492,likelihood,12,2504,0
+3493,likelihood,12,2528,4
+3494,likelihood,12,2533,4
+3495,likelihood,12,2535,3
+3496,likelihood,12,2550,2
+3497,likelihood,12,2556,2
+3498,likelihood,12,2557,4
+3499,likelihood,12,2558,2
+3500,likelihood,12,2568,1
+3501,likelihood,12,2569,4
+3502,likelihood,12,2570,4
+3503,likelihood,12,2573,1
+3504,likelihood,12,2576,1
+3505,likelihood,12,2585,0
+3506,likelihood,12,2587,0
+3507,likelihood,12,2590,4
+3508,likelihood,12,2592,4
+3509,likelihood,12,2593,3
+3510,likelihood,12,2717,2
+3511,likelihood,12,2768,0
+3512,likelihood,12,2807,2
+3513,likelihood,12,2876,0
+3514,likelihood,12,3041,0
+3515,likelihood,12,3042,1
+3516,likelihood,12,3051,1
+3517,likelihood,12,3079,0
+3518,likelihood,12,3125,2
+3519,likelihood,12,3126,1
+3520,likelihood,12,3136,3
+3521,likelihood,12,3965,2
+3522,likelihood,12,3974,1
+3523,likelihood,12,4036,3
+3524,likelihood,12,4088,1
+3525,likelihood,12,4121,2
+3526,likelihood,12,4135,0
+3527,likelihood,12,4139,2
+3528,likelihood,12,4148,4
+3529,likelihood,12,4159,3
+3530,likelihood,12,4167,3
+3531,likelihood,12,4173,0
+3532,likelihood,12,4174,4
+3533,likelihood,12,4175,1
+3534,likelihood,12,4176,4
+3535,likelihood,12,4179,0
+3536,likelihood,12,4186,2
+3537,likelihood,12,4187,0
+3538,likelihood,12,4191,3
+3539,likelihood,12,4193,0
+3540,likelihood,12,4198,1
+3541,likelihood,12,4203,0
+3542,likelihood,12,4213,1
+3543,likelihood,12,4251,3
+3544,likelihood,12,4257,3
+3545,likelihood,12,4259,0
+3546,likelihood,12,4260,1
+3547,likelihood,12,4265,2
+3548,likelihood,12,4270,0
+3549,likelihood,12,4295,0
+3550,likelihood,12,4313,1
+3551,likelihood,12,4314,2
+3552,likelihood,12,4322,4
+3553,likelihood,12,4323,2
+3554,likelihood,12,4342,0
+3555,likelihood,12,4344,2
+3556,likelihood,12,4349,4
+3557,likelihood,12,4356,2
+3558,likelihood,12,4379,4
+3559,likelihood,12,4554,1
+3560,likelihood,12,4556,1
+3561,likelihood,12,4580,0
+3562,likelihood,12,4594,3
+3563,likelihood,12,4631,3
+3564,likelihood,12,4707,3
+3565,likelihood,12,4709,1
+3566,likelihood,12,4726,0
+3567,likelihood,12,4728,0
+3568,likelihood,12,4733,2
+3569,likelihood,12,4734,4
+3570,likelihood,12,4738,0
+3571,likelihood,12,4817,3
+3572,likelihood,12,4818,4
+3573,likelihood,12,4867,1
+3574,likelihood,12,4868,2
+3575,likelihood,12,5236,4
+3576,likelihood,12,5262,3
+3577,likelihood,12,5287,1
+3578,likelihood,12,5298,3
+3579,likelihood,12,5299,1
+3580,likelihood,12,5320,3
+3581,likelihood,12,5324,4
+3582,likelihood,15,8,0
+3583,likelihood,15,9,0
+3584,likelihood,15,12,4
+3585,likelihood,15,16,4
+3586,likelihood,15,20,2
+3587,likelihood,15,23,3
+3588,likelihood,15,26,0
+3589,likelihood,15,37,2
+3590,likelihood,15,59,3
+3591,likelihood,15,61,3
+3592,likelihood,15,68,1
+3593,likelihood,15,69,3
+3594,likelihood,15,72,0
+3595,likelihood,15,106,4
+3596,likelihood,15,107,1
+3597,likelihood,15,108,2
+3598,likelihood,15,109,1
+3599,likelihood,15,111,1
+3600,likelihood,15,112,3
+3601,likelihood,15,126,4
+3602,likelihood,15,138,1
+3603,likelihood,15,139,3
+3604,likelihood,15,386,1
+3605,likelihood,15,480,3
+3606,likelihood,15,563,0
+3607,likelihood,15,583,0
+3608,likelihood,15,610,0
+3609,likelihood,15,612,1
+3610,likelihood,15,615,2
+3611,likelihood,15,646,3
+3612,likelihood,15,650,2
+3613,likelihood,15,691,4
+3614,likelihood,15,712,4
+3615,likelihood,15,713,3
+3616,likelihood,15,760,1
+3617,likelihood,15,845,1
+3618,likelihood,15,849,2
+3619,likelihood,15,898,0
+3620,likelihood,15,924,0
+3621,likelihood,15,938,3
+3622,likelihood,15,952,4
+3623,likelihood,15,956,1
+3624,likelihood,15,957,1
+3625,likelihood,15,965,0
+3626,likelihood,15,967,3
+3627,likelihood,15,968,1
+3628,likelihood,15,982,3
+3629,likelihood,15,985,0
+3630,likelihood,15,987,2
+3631,likelihood,15,988,1
+3632,likelihood,15,989,2
+3633,likelihood,15,990,4
+3634,likelihood,15,1057,0
+3635,likelihood,15,1072,1
+3636,likelihood,15,1073,2
+3637,likelihood,15,1110,0
+3638,likelihood,15,1111,0
+3639,likelihood,15,1157,2
+3640,likelihood,15,1167,4
+3641,likelihood,15,1189,0
+3642,likelihood,15,1190,2
+3643,likelihood,15,1192,4
+3644,likelihood,15,1211,0
+3645,likelihood,15,1221,4
+3646,likelihood,15,1223,2
+3647,likelihood,15,1237,2
+3648,likelihood,15,1240,2
+3649,likelihood,15,1250,1
+3650,likelihood,15,1251,1
+3651,likelihood,15,1256,3
+3652,likelihood,15,1283,4
+3653,likelihood,15,1286,0
+3654,likelihood,15,1314,1
+3655,likelihood,15,1319,3
+3656,likelihood,15,1320,2
+3657,likelihood,15,1322,2
+3658,likelihood,15,1323,1
+3659,likelihood,15,1324,2
+3660,likelihood,15,1327,2
+3661,likelihood,15,1328,3
+3662,likelihood,15,1332,0
+3663,likelihood,15,1336,4
+3664,likelihood,15,1340,3
+3665,likelihood,15,1347,0
+3666,likelihood,15,1350,2
+3667,likelihood,15,1352,2
+3668,likelihood,15,1355,4
+3669,likelihood,15,1359,2
+3670,likelihood,15,1360,1
+3671,likelihood,15,1367,1
+3672,likelihood,15,1381,3
+3673,likelihood,15,1386,0
+3674,likelihood,15,1393,0
+3675,likelihood,15,1428,2
+3676,likelihood,15,1431,0
+3677,likelihood,15,1477,1
+3678,likelihood,15,1478,0
+3679,likelihood,15,1479,2
+3680,likelihood,15,1488,1
+3681,likelihood,15,1496,3
+3682,likelihood,15,1497,0
+3683,likelihood,15,1499,1
+3684,likelihood,15,1500,1
+3685,likelihood,15,1501,4
+3686,likelihood,15,1503,2
+3687,likelihood,15,1514,2
+3688,likelihood,15,1515,2
+3689,likelihood,15,1518,2
+3690,likelihood,15,1525,1
+3691,likelihood,15,1533,1
+3692,likelihood,15,1537,3
+3693,likelihood,15,1543,1
+3694,likelihood,15,1549,3
+3695,likelihood,15,1550,3
+3696,likelihood,15,1552,2
+3697,likelihood,15,1560,4
+3698,likelihood,15,1564,4
+3699,likelihood,15,1568,3
+3700,likelihood,15,1702,0
+3701,likelihood,15,1744,2
+3702,likelihood,15,1746,1
+3703,likelihood,15,1753,3
+3704,likelihood,15,1754,1
+3705,likelihood,15,1756,1
+3706,likelihood,15,1757,1
+3707,likelihood,15,1770,2
+3708,likelihood,15,1771,2
+3709,likelihood,15,1772,4
+3710,likelihood,15,1780,3
+3711,likelihood,15,1781,3
+3712,likelihood,15,1794,0
+3713,likelihood,15,1834,2
+3714,likelihood,15,1840,1
+3715,likelihood,15,1843,3
+3716,likelihood,15,1846,0
+3717,likelihood,15,1847,2
+3718,likelihood,15,1941,3
+3719,likelihood,15,1954,1
+3720,likelihood,15,1955,1
+3721,likelihood,15,2068,4
+3722,likelihood,15,2088,0
+3723,likelihood,15,2093,1
+3724,likelihood,15,2177,1
+3725,likelihood,15,2221,2
+3726,likelihood,15,2250,1
+3727,likelihood,15,2257,3
+3728,likelihood,15,2258,2
+3729,likelihood,15,2263,0
+3730,likelihood,15,2359,4
+3731,likelihood,15,2435,4
+3732,likelihood,15,2440,3
+3733,likelihood,15,2448,4
+3734,likelihood,15,2450,1
+3735,likelihood,15,2452,3
+3736,likelihood,15,2453,2
+3737,likelihood,15,2463,2
+3738,likelihood,15,2465,4
+3739,likelihood,15,2468,0
+3740,likelihood,15,2473,3
+3741,likelihood,15,2495,3
+3742,likelihood,15,2499,2
+3743,likelihood,15,2504,0
+3744,likelihood,15,2510,4
+3745,likelihood,15,2527,4
+3746,likelihood,15,2528,3
+3747,likelihood,15,2533,3
+3748,likelihood,15,2535,2
+3749,likelihood,15,2548,4
+3750,likelihood,15,2550,2
+3751,likelihood,15,2556,2
+3752,likelihood,15,2557,3
+3753,likelihood,15,2558,1
+3754,likelihood,15,2568,1
+3755,likelihood,15,2569,3
+3756,likelihood,15,2570,3
+3757,likelihood,15,2573,1
+3758,likelihood,15,2574,4
+3759,likelihood,15,2576,1
+3760,likelihood,15,2585,0
+3761,likelihood,15,2587,0
+3762,likelihood,15,2590,3
+3763,likelihood,15,2593,2
+3764,likelihood,15,2717,1
+3765,likelihood,15,2768,0
+3766,likelihood,15,2807,4
+3767,likelihood,15,2876,0
+3768,likelihood,15,3041,0
+3769,likelihood,15,3042,1
+3770,likelihood,15,3043,4
+3771,likelihood,15,3051,0
+3772,likelihood,15,3079,0
+3773,likelihood,15,3125,2
+3774,likelihood,15,3126,1
+3775,likelihood,15,3136,2
+3776,likelihood,15,3155,4
+3777,likelihood,15,3413,4
+3778,likelihood,15,3965,2
+3779,likelihood,15,3974,1
+3780,likelihood,15,4036,2
+3781,likelihood,15,4088,1
+3782,likelihood,15,4092,4
+3783,likelihood,15,4116,4
+3784,likelihood,15,4121,2
+3785,likelihood,15,4135,0
+3786,likelihood,15,4139,2
+3787,likelihood,15,4148,3
+3788,likelihood,15,4149,4
+3789,likelihood,15,4155,4
+3790,likelihood,15,4159,2
+3791,likelihood,15,4167,2
+3792,likelihood,15,4173,0
+3793,likelihood,15,4174,3
+3794,likelihood,15,4175,1
+3795,likelihood,15,4176,3
+3796,likelihood,15,4178,4
+3797,likelihood,15,4179,0
+3798,likelihood,15,4184,4
+3799,likelihood,15,4186,2
+3800,likelihood,15,4187,0
+3801,likelihood,15,4191,2
+3802,likelihood,15,4193,0
+3803,likelihood,15,4196,4
+3804,likelihood,15,4198,0
+3805,likelihood,15,4203,0
+3806,likelihood,15,4213,0
+3807,likelihood,15,4251,3
+3808,likelihood,15,4257,3
+3809,likelihood,15,4259,0
+3810,likelihood,15,4260,1
+3811,likelihood,15,4265,2
+3812,likelihood,15,4270,0
+3813,likelihood,15,4295,0
+3814,likelihood,15,4313,1
+3815,likelihood,15,4314,1
+3816,likelihood,15,4322,3
+3817,likelihood,15,4323,1
+3818,likelihood,15,4342,0
+3819,likelihood,15,4344,1
+3820,likelihood,15,4349,3
+3821,likelihood,15,4356,2
+3822,likelihood,15,4379,4
+3823,likelihood,15,4381,4
+3824,likelihood,15,4554,1
+3825,likelihood,15,4556,0
+3826,likelihood,15,4578,2
+3827,likelihood,15,4580,0
+3828,likelihood,15,4584,4
+3829,likelihood,15,4594,2
+3830,likelihood,15,4601,4
+3831,likelihood,15,4631,4
+3832,likelihood,15,4679,3
+3833,likelihood,15,4707,2
+3834,likelihood,15,4709,0
+3835,likelihood,15,4726,0
+3836,likelihood,15,4728,0
+3837,likelihood,15,4733,1
+3838,likelihood,15,4734,3
+3839,likelihood,15,4735,4
+3840,likelihood,15,4738,0
+3841,likelihood,15,4817,3
+3842,likelihood,15,4818,3
+3843,likelihood,15,4867,1
+3844,likelihood,15,4868,1
+3845,likelihood,15,5097,4
+3846,likelihood,15,5198,4
+3847,likelihood,15,5236,3
+3848,likelihood,15,5262,3
+3849,likelihood,15,5278,4
+3850,likelihood,15,5287,1
+3851,likelihood,15,5295,4
+3852,likelihood,15,5298,2
+3853,likelihood,15,5299,1
+3854,likelihood,15,5320,2
+3855,likelihood,15,5324,3
+3856,risk,2,386,2
+3857,risk,2,481,0
+3858,risk,2,560,1
+3859,risk,2,583,0
+3860,risk,2,612,0
+3861,risk,2,953,4
+3862,risk,2,967,3
+3863,risk,2,985,4
+3864,risk,2,1072,0
+3865,risk,2,1158,1
+3866,risk,2,1168,1
+3867,risk,2,1189,0
+3868,risk,2,1273,0
+3869,risk,2,1308,2
+3870,risk,2,1347,1
+3871,risk,2,1386,2
+3872,risk,2,1398,2
+3873,risk,2,1416,3
+3874,risk,2,1525,0
+3875,risk,2,1702,0
+3876,risk,2,1710,3
+3877,risk,2,1744,2
+3878,risk,2,1877,2
+3879,risk,2,1941,0
+3880,risk,2,1955,4
+3881,risk,2,1965,2
+3882,risk,2,2007,1
+3883,risk,2,2044,4
+3884,risk,2,2263,1
+3885,risk,2,2397,3
+3886,risk,2,2423,3
+3887,risk,2,2499,4
+3888,risk,2,2533,4
+3889,risk,2,2786,2
+3890,risk,2,2807,2
+3891,risk,2,2858,3
+3892,risk,2,2876,0
+3893,risk,2,2945,4
+3894,risk,2,3042,2
+3895,risk,2,3079,0
+3896,risk,2,3839,0
+3897,risk,2,3951,0
+3898,risk,2,4076,1
+3899,risk,2,4088,0
+3900,risk,2,4108,1
+3901,risk,2,4137,0
+3902,risk,2,4179,3
+3903,risk,2,4193,2
+3904,risk,2,4344,3
+3905,risk,2,4578,4
+3906,risk,2,4580,0
+3907,risk,2,4726,0
+3908,risk,2,4728,0
+3909,risk,2,4735,1
+3910,risk,2,4738,1
+3911,risk,2,5296,4
+3912,risk,4,26,3
+3913,risk,4,59,4
+3914,risk,4,134,4
+3915,risk,4,386,1
+3916,risk,4,481,0
+3917,risk,4,583,3
+3918,risk,4,612,1
+3919,risk,4,650,4
+3920,risk,4,898,3
+3921,risk,4,957,4
+3922,risk,4,985,1
+3923,risk,4,1072,0
+3924,risk,4,1073,2
+3925,risk,4,1110,4
+3926,risk,4,1157,2
+3927,risk,4,1168,0
+3928,risk,4,1189,0
+3929,risk,4,1273,0
+3930,risk,4,1308,2
+3931,risk,4,1314,3
+3932,risk,4,1323,4
+3933,risk,4,1347,0
+3934,risk,4,1386,1
+3935,risk,4,1398,0
+3936,risk,4,1478,4
+3937,risk,4,1525,1
+3938,risk,4,1529,3
+3939,risk,4,1702,0
+3940,risk,4,1710,2
+3941,risk,4,1744,1
+3942,risk,4,1746,2
+3943,risk,4,1754,3
+3944,risk,4,1877,3
+3945,risk,4,1941,0
+3946,risk,4,1955,2
+3947,risk,4,1965,2
+3948,risk,4,2007,1
+3949,risk,4,2044,3
+3950,risk,4,2068,3
+3951,risk,4,2263,1
+3952,risk,4,2397,2
+3953,risk,4,2499,2
+3954,risk,4,2533,1
+3955,risk,4,2768,2
+3956,risk,4,2786,1
+3957,risk,4,2807,2
+3958,risk,4,2858,2
+3959,risk,4,2876,0
+3960,risk,4,2945,3
+3961,risk,4,3042,1
+3962,risk,4,3079,0
+3963,risk,4,3839,0
+3964,risk,4,3951,1
+3965,risk,4,4036,3
+3966,risk,4,4076,0
+3967,risk,4,4088,0
+3968,risk,4,4108,0
+3969,risk,4,4135,4
+3970,risk,4,4137,0
+3971,risk,4,4139,4
+3972,risk,4,4145,4
+3973,risk,4,4179,1
+3974,risk,4,4193,0
+3975,risk,4,4213,2
+3976,risk,4,4323,4
+3977,risk,4,4342,2
+3978,risk,4,4344,2
+3979,risk,4,4356,3
+3980,risk,4,4578,3
+3981,risk,4,4580,0
+3982,risk,4,4726,0
+3983,risk,4,4728,0
+3984,risk,4,4735,0
+3985,risk,4,4738,0
+3986,risk,4,5296,1
+3987,risk,6,25,3
+3988,risk,6,26,1
+3989,risk,6,59,2
+3990,risk,6,77,3
+3991,risk,6,386,0
+3992,risk,6,436,2
+3993,risk,6,481,0
+3994,risk,6,560,4
+3995,risk,6,583,0
+3996,risk,6,612,0
+3997,risk,6,622,4
+3998,risk,6,650,3
+3999,risk,6,712,3
+4000,risk,6,898,2
+4001,risk,6,957,3
+4002,risk,6,967,2
+4003,risk,6,982,3
+4004,risk,6,985,0
+4005,risk,6,1072,0
+4006,risk,6,1073,1
+4007,risk,6,1110,3
+4008,risk,6,1111,4
+4009,risk,6,1157,1
+4010,risk,6,1158,1
+4011,risk,6,1168,0
+4012,risk,6,1189,0
+4013,risk,6,1237,4
+4014,risk,6,1250,3
+4015,risk,6,1251,4
+4016,risk,6,1273,0
+4017,risk,6,1308,1
+4018,risk,6,1310,4
+4019,risk,6,1314,2
+4020,risk,6,1317,3
+4021,risk,6,1322,4
+4022,risk,6,1323,2
+4023,risk,6,1327,3
+4024,risk,6,1333,4
+4025,risk,6,1347,0
+4026,risk,6,1386,0
+4027,risk,6,1393,4
+4028,risk,6,1398,0
+4029,risk,6,1416,2
+4030,risk,6,1478,2
+4031,risk,6,1525,0
+4032,risk,6,1528,3
+4033,risk,6,1529,2
+4034,risk,6,1702,0
+4035,risk,6,1710,1
+4036,risk,6,1744,0
+4037,risk,6,1746,1
+4038,risk,6,1754,2
+4039,risk,6,1757,3
+4040,risk,6,1771,4
+4041,risk,6,1877,2
+4042,risk,6,1891,3
+4043,risk,6,1941,0
+4044,risk,6,1955,2
+4045,risk,6,1965,1
+4046,risk,6,1986,3
+4047,risk,6,2007,0
+4048,risk,6,2042,3
+4049,risk,6,2044,2
+4050,risk,6,2068,2
+4051,risk,6,2088,4
+4052,risk,6,2263,0
+4053,risk,6,2397,1
+4054,risk,6,2406,4
+4055,risk,6,2423,2
+4056,risk,6,2453,4
+4057,risk,6,2495,4
+4058,risk,6,2499,1
+4059,risk,6,2533,1
+4060,risk,6,2554,4
+4061,risk,6,2768,2
+4062,risk,6,2785,4
+4063,risk,6,2786,1
+4064,risk,6,2807,1
+4065,risk,6,2858,1
+4066,risk,6,2876,0
+4067,risk,6,2945,3
+4068,risk,6,3041,4
+4069,risk,6,3042,1
+4070,risk,6,3079,0
+4071,risk,6,3757,3
+4072,risk,6,3839,0
+4073,risk,6,3951,0
+4074,risk,6,4036,2
+4075,risk,6,4076,0
+4076,risk,6,4088,0
+4077,risk,6,4108,0
+4078,risk,6,4135,2
+4079,risk,6,4137,0
+4080,risk,6,4139,3
+4081,risk,6,4145,3
+4082,risk,6,4179,1
+4083,risk,6,4193,0
+4084,risk,6,4213,1
+4085,risk,6,4270,4
+4086,risk,6,4322,4
+4087,risk,6,4323,3
+4088,risk,6,4342,1
+4089,risk,6,4344,1
+4090,risk,6,4349,4
+4091,risk,6,4356,2
+4092,risk,6,4578,0
+4093,risk,6,4580,0
+4094,risk,6,4631,1
+4095,risk,6,4707,4
+4096,risk,6,4712,4
+4097,risk,6,4726,0
+4098,risk,6,4728,0
+4099,risk,6,4735,0
+4100,risk,6,4738,0
+4101,risk,6,4817,3
+4102,risk,6,4818,2
+4103,risk,6,5059,4
+4104,risk,6,5296,1
+4105,risk,8.3,20,4
+4106,risk,8.3,25,2
+4107,risk,8.3,26,1
+4108,risk,8.3,41,4
+4109,risk,8.3,59,2
+4110,risk,8.3,77,2
+4111,risk,8.3,386,0
+4112,risk,8.3,481,0
+4113,risk,8.3,560,1
+4114,risk,8.3,564,3
+4115,risk,8.3,583,0
+4116,risk,8.3,611,3
+4117,risk,8.3,612,0
+4118,risk,8.3,622,3
+4119,risk,8.3,650,2
+4120,risk,8.3,712,2
+4121,risk,8.3,713,4
+4122,risk,8.3,760,4
+4123,risk,8.3,845,3
+4124,risk,8.3,849,4
+4125,risk,8.3,898,1
+4126,risk,8.3,919,4
+4127,risk,8.3,953,4
+4128,risk,8.3,957,2
+4129,risk,8.3,967,3
+4130,risk,8.3,980,4
+4131,risk,8.3,982,2
+4132,risk,8.3,985,0
+4133,risk,8.3,1071,4
+4134,risk,8.3,1072,0
+4135,risk,8.3,1073,1
+4136,risk,8.3,1110,2
+4137,risk,8.3,1111,3
+4138,risk,8.3,1157,1
+4139,risk,8.3,1158,2
+4140,risk,8.3,1168,0
+4141,risk,8.3,1189,0
+4142,risk,8.3,1211,4
+4143,risk,8.3,1237,4
+4144,risk,8.3,1250,2
+4145,risk,8.3,1251,3
+4146,risk,8.3,1273,0
+4147,risk,8.3,1286,3
+4148,risk,8.3,1292,4
+4149,risk,8.3,1308,0
+4150,risk,8.3,1314,1
+4151,risk,8.3,1317,2
+4152,risk,8.3,1322,3
+4153,risk,8.3,1323,2
+4154,risk,8.3,1327,2
+4155,risk,8.3,1333,3
+4156,risk,8.3,1347,0
+4157,risk,8.3,1359,4
+4158,risk,8.3,1386,0
+4159,risk,8.3,1393,3
+4160,risk,8.3,1398,0
+4161,risk,8.3,1416,3
+4162,risk,8.3,1478,1
+4163,risk,8.3,1525,0
+4164,risk,8.3,1528,2
+4165,risk,8.3,1529,1
+4166,risk,8.3,1537,3
+4167,risk,8.3,1544,4
+4168,risk,8.3,1547,4
+4169,risk,8.3,1702,0
+4170,risk,8.3,1710,1
+4171,risk,8.3,1744,0
+4172,risk,8.3,1746,1
+4173,risk,8.3,1754,2
+4174,risk,8.3,1757,2
+4175,risk,8.3,1771,3
+4176,risk,8.3,1772,3
+4177,risk,8.3,1779,4
+4178,risk,8.3,1792,4
+4179,risk,8.3,1840,4
+4180,risk,8.3,1877,2
+4181,risk,8.3,1891,2
+4182,risk,8.3,1941,0
+4183,risk,8.3,1955,1
+4184,risk,8.3,1965,1
+4185,risk,8.3,1986,3
+4186,risk,8.3,2007,2
+4187,risk,8.3,2042,3
+4188,risk,8.3,2044,1
+4189,risk,8.3,2068,1
+4190,risk,8.3,2088,3
+4191,risk,8.3,2250,4
+4192,risk,8.3,2257,4
+4193,risk,8.3,2263,0
+4194,risk,8.3,2397,1
+4195,risk,8.3,2406,2
+4196,risk,8.3,2423,2
+4197,risk,8.3,2448,3
+4198,risk,8.3,2453,3
+4199,risk,8.3,2495,3
+4200,risk,8.3,2499,0
+4201,risk,8.3,2504,4
+4202,risk,8.3,2533,0
+4203,risk,8.3,2554,3
+4204,risk,8.3,2556,4
+4205,risk,8.3,2576,4
+4206,risk,8.3,2577,4
+4207,risk,8.3,2585,4
+4208,risk,8.3,2768,1
+4209,risk,8.3,2786,0
+4210,risk,8.3,2807,4
+4211,risk,8.3,2858,1
+4212,risk,8.3,2876,0
+4213,risk,8.3,2945,2
+4214,risk,8.3,3041,3
+4215,risk,8.3,3042,0
+4216,risk,8.3,3079,0
+4217,risk,8.3,3125,4
+4218,risk,8.3,3839,0
+4219,risk,8.3,3951,0
+4220,risk,8.3,4036,1
+4221,risk,8.3,4076,0
+4222,risk,8.3,4088,0
+4223,risk,8.3,4108,0
+4224,risk,8.3,4135,1
+4225,risk,8.3,4137,0
+4226,risk,8.3,4139,2
+4227,risk,8.3,4145,2
+4228,risk,8.3,4175,3
+4229,risk,8.3,4179,0
+4230,risk,8.3,4186,4
+4231,risk,8.3,4193,0
+4232,risk,8.3,4213,1
+4233,risk,8.3,4251,4
+4234,risk,8.3,4264,4
+4235,risk,8.3,4268,4
+4236,risk,8.3,4270,2
+4237,risk,8.3,4313,3
+4238,risk,8.3,4322,3
+4239,risk,8.3,4323,2
+4240,risk,8.3,4342,1
+4241,risk,8.3,4344,1
+4242,risk,8.3,4349,2
+4243,risk,8.3,4356,1
+4244,risk,8.3,4578,1
+4245,risk,8.3,4580,0
+4246,risk,8.3,4629,4
+4247,risk,8.3,4679,4
+4248,risk,8.3,4707,3
+4249,risk,8.3,4712,3
+4250,risk,8.3,4726,0
+4251,risk,8.3,4728,0
+4252,risk,8.3,4735,0
+4253,risk,8.3,4738,0
+4254,risk,8.3,4817,2
+4255,risk,8.3,4818,2
+4256,risk,8.3,4993,4
+4257,risk,8.3,5059,3
+4258,risk,8.3,5287,4
+4259,risk,8.3,5291,3
+4260,risk,8.3,5296,0
+4261,risk,10,20,4
+4262,risk,10,25,1
+4263,risk,10,26,1
+4264,risk,10,41,3
+4265,risk,10,59,1
+4266,risk,10,77,2
+4267,risk,10,134,1
+4268,risk,10,386,0
+4269,risk,10,436,4
+4270,risk,10,481,0
+4271,risk,10,560,2
+4272,risk,10,564,2
+4273,risk,10,583,0
+4274,risk,10,611,3
+4275,risk,10,612,0
+4276,risk,10,622,2
+4277,risk,10,650,1
+4278,risk,10,712,2
+4279,risk,10,713,2
+4280,risk,10,760,4
+4281,risk,10,845,3
+4282,risk,10,849,3
+4283,risk,10,882,4
+4284,risk,10,898,1
+4285,risk,10,918,4
+4286,risk,10,919,3
+4287,risk,10,957,2
+4288,risk,10,967,3
+4289,risk,10,980,3
+4290,risk,10,982,2
+4291,risk,10,985,0
+4292,risk,10,1071,3
+4293,risk,10,1072,0
+4294,risk,10,1073,1
+4295,risk,10,1110,1
+4296,risk,10,1111,2
+4297,risk,10,1141,4
+4298,risk,10,1157,1
+4299,risk,10,1158,0
+4300,risk,10,1168,0
+4301,risk,10,1189,0
+4302,risk,10,1211,3
+4303,risk,10,1237,3
+4304,risk,10,1250,2
+4305,risk,10,1251,2
+4306,risk,10,1273,0
+4307,risk,10,1286,2
+4308,risk,10,1291,4
+4309,risk,10,1292,3
+4310,risk,10,1305,4
+4311,risk,10,1308,0
+4312,risk,10,1314,1
+4313,risk,10,1316,4
+4314,risk,10,1317,2
+4315,risk,10,1322,2
+4316,risk,10,1323,1
+4317,risk,10,1324,4
+4318,risk,10,1327,2
+4319,risk,10,1333,2
+4320,risk,10,1335,3
+4321,risk,10,1337,4
+4322,risk,10,1347,0
+4323,risk,10,1359,3
+4324,risk,10,1386,0
+4325,risk,10,1393,2
+4326,risk,10,1398,0
+4327,risk,10,1416,3
+4328,risk,10,1478,1
+4329,risk,10,1488,4
+4330,risk,10,1489,4
+4331,risk,10,1499,4
+4332,risk,10,1525,0
+4333,risk,10,1528,1
+4334,risk,10,1529,1
+4335,risk,10,1533,4
+4336,risk,10,1537,3
+4337,risk,10,1544,4
+4338,risk,10,1547,3
+4339,risk,10,1549,4
+4340,risk,10,1702,0
+4341,risk,10,1710,1
+4342,risk,10,1744,0
+4343,risk,10,1746,0
+4344,risk,10,1754,1
+4345,risk,10,1757,2
+4346,risk,10,1771,2
+4347,risk,10,1772,3
+4348,risk,10,1779,3
+4349,risk,10,1792,3
+4350,risk,10,1840,3
+4351,risk,10,1877,3
+4352,risk,10,1891,2
+4353,risk,10,1893,4
+4354,risk,10,1941,0
+4355,risk,10,1953,4
+4356,risk,10,1955,1
+4357,risk,10,1965,0
+4358,risk,10,1986,2
+4359,risk,10,2007,0
+4360,risk,10,2042,2
+4361,risk,10,2044,1
+4362,risk,10,2068,1
+4363,risk,10,2088,3
+4364,risk,10,2250,4
+4365,risk,10,2257,3
+4366,risk,10,2263,0
+4367,risk,10,2397,0
+4368,risk,10,2406,2
+4369,risk,10,2423,1
+4370,risk,10,2448,3
+4371,risk,10,2453,2
+4372,risk,10,2495,2
+4373,risk,10,2499,0
+4374,risk,10,2504,3
+4375,risk,10,2511,4
+4376,risk,10,2533,0
+4377,risk,10,2554,2
+4378,risk,10,2556,4
+4379,risk,10,2558,4
+4380,risk,10,2576,3
+4381,risk,10,2577,3
+4382,risk,10,2585,3
+4383,risk,10,2768,1
+4384,risk,10,2774,4
+4385,risk,10,2785,4
+4386,risk,10,2786,0
+4387,risk,10,2807,0
+4388,risk,10,2858,0
+4389,risk,10,2876,0
+4390,risk,10,2945,1
+4391,risk,10,2986,4
+4392,risk,10,2989,4
+4393,risk,10,3041,2
+4394,risk,10,3042,0
+4395,risk,10,3062,4
+4396,risk,10,3079,0
+4397,risk,10,3114,4
+4398,risk,10,3125,3
+4399,risk,10,3839,0
+4400,risk,10,3951,0
+4401,risk,10,4036,1
+4402,risk,10,4076,0
+4403,risk,10,4088,0
+4404,risk,10,4108,0
+4405,risk,10,4135,1
+4406,risk,10,4137,0
+4407,risk,10,4139,2
+4408,risk,10,4145,2
+4409,risk,10,4175,3
+4410,risk,10,4179,0
+4411,risk,10,4186,3
+4412,risk,10,4193,0
+4413,risk,10,4213,1
+4414,risk,10,4251,3
+4415,risk,10,4264,3
+4416,risk,10,4265,4
+4417,risk,10,4268,3
+4418,risk,10,4270,2
+4419,risk,10,4313,3
+4420,risk,10,4322,2
+4421,risk,10,4323,1
+4422,risk,10,4342,1
+4423,risk,10,4344,0
+4424,risk,10,4349,2
+4425,risk,10,4356,1
+4426,risk,10,4578,2
+4427,risk,10,4580,0
+4428,risk,10,4629,3
+4429,risk,10,4631,2
+4430,risk,10,4656,4
+4431,risk,10,4679,3
+4432,risk,10,4707,2
+4433,risk,10,4712,2
+4434,risk,10,4726,0
+4435,risk,10,4728,0
+4436,risk,10,4735,0
+4437,risk,10,4738,0
+4438,risk,10,4817,2
+4439,risk,10,4818,1
+4440,risk,10,4993,3
+4441,risk,10,5059,2
+4442,risk,10,5198,4
+4443,risk,10,5280,4
+4444,risk,10,5287,3
+4445,risk,10,5291,4
+4446,risk,10,5296,0
+4447,risk,10,5299,4
+4448,risk,12,20,3
+4449,risk,12,25,1
+4450,risk,12,26,0
+4451,risk,12,41,3
+4452,risk,12,42,4
+4453,risk,12,59,1
+4454,risk,12,77,1
+4455,risk,12,386,0
+4456,risk,12,481,0
+4457,risk,12,560,1
+4458,risk,12,564,2
+4459,risk,12,583,1
+4460,risk,12,611,2
+4461,risk,12,612,0
+4462,risk,12,615,4
+4463,risk,12,622,2
+4464,risk,12,650,1
+4465,risk,12,691,4
+4466,risk,12,712,1
+4467,risk,12,713,2
+4468,risk,12,760,3
+4469,risk,12,845,2
+4470,risk,12,849,3
+4471,risk,12,882,3
+4472,risk,12,898,1
+4473,risk,12,918,3
+4474,risk,12,919,2
+4475,risk,12,924,4
+4476,risk,12,938,4
+4477,risk,12,957,1
+4478,risk,12,965,4
+4479,risk,12,967,1
+4480,risk,12,968,4
+4481,risk,12,980,2
+4482,risk,12,982,1
+4483,risk,12,985,0
+4484,risk,12,1071,3
+4485,risk,12,1072,0
+4486,risk,12,1073,0
+4487,risk,12,1110,1
+4488,risk,12,1111,2
+4489,risk,12,1141,3
+4490,risk,12,1157,0
+4491,risk,12,1158,1
+4492,risk,12,1168,0
+4493,risk,12,1189,0
+4494,risk,12,1211,3
+4495,risk,12,1237,2
+4496,risk,12,1250,1
+4497,risk,12,1251,2
+4498,risk,12,1273,0
+4499,risk,12,1286,2
+4500,risk,12,1291,3
+4501,risk,12,1292,3
+4502,risk,12,1305,3
+4503,risk,12,1308,0
+4504,risk,12,1314,1
+4505,risk,12,1316,4
+4506,risk,12,1317,1
+4507,risk,12,1319,4
+4508,risk,12,1322,2
+4509,risk,12,1323,1
+4510,risk,12,1324,3
+4511,risk,12,1327,1
+4512,risk,12,1333,2
+4513,risk,12,1335,4
+4514,risk,12,1337,3
+4515,risk,12,1347,0
+4516,risk,12,1359,2
+4517,risk,12,1381,4
+4518,risk,12,1386,0
+4519,risk,12,1393,2
+4520,risk,12,1398,0
+4521,risk,12,1416,1
+4522,risk,12,1431,4
+4523,risk,12,1478,1
+4524,risk,12,1488,3
+4525,risk,12,1489,3
+4526,risk,12,1499,4
+4527,risk,12,1525,0
+4528,risk,12,1528,1
+4529,risk,12,1529,1
+4530,risk,12,1532,4
+4531,risk,12,1533,4
+4532,risk,12,1537,2
+4533,risk,12,1544,3
+4534,risk,12,1547,2
+4535,risk,12,1549,4
+4536,risk,12,1702,0
+4537,risk,12,1710,0
+4538,risk,12,1744,0
+4539,risk,12,1746,0
+4540,risk,12,1754,1
+4541,risk,12,1757,1
+4542,risk,12,1771,2
+4543,risk,12,1772,2
+4544,risk,12,1779,3
+4545,risk,12,1792,3
+4546,risk,12,1840,3
+4547,risk,12,1877,1
+4548,risk,12,1891,1
+4549,risk,12,1893,3
+4550,risk,12,1941,0
+4551,risk,12,1944,3
+4552,risk,12,1953,4
+4553,risk,12,1955,1
+4554,risk,12,1965,0
+4555,risk,12,1986,2
+4556,risk,12,2007,0
+4557,risk,12,2042,2
+4558,risk,12,2044,1
+4559,risk,12,2068,1
+4560,risk,12,2088,2
+4561,risk,12,2249,4
+4562,risk,12,2250,3
+4563,risk,12,2257,3
+4564,risk,12,2263,0
+4565,risk,12,2359,4
+4566,risk,12,2397,0
+4567,risk,12,2406,2
+4568,risk,12,2423,1
+4569,risk,12,2435,4
+4570,risk,12,2447,4
+4571,risk,12,2448,2
+4572,risk,12,2450,4
+4573,risk,12,2453,2
+4574,risk,12,2473,4
+4575,risk,12,2495,2
+4576,risk,12,2499,0
+4577,risk,12,2504,2
+4578,risk,12,2510,4
+4579,risk,12,2511,3
+4580,risk,12,2528,4
+4581,risk,12,2533,0
+4582,risk,12,2554,2
+4583,risk,12,2556,3
+4584,risk,12,2558,3
+4585,risk,12,2576,3
+4586,risk,12,2577,3
+4587,risk,12,2583,4
+4588,risk,12,2585,2
+4589,risk,12,2768,1
+4590,risk,12,2774,4
+4591,risk,12,2785,4
+4592,risk,12,2786,1
+4593,risk,12,2807,3
+4594,risk,12,2858,0
+4595,risk,12,2876,0
+4596,risk,12,2945,1
+4597,risk,12,2985,4
+4598,risk,12,2986,4
+4599,risk,12,2989,4
+4600,risk,12,3041,2
+4601,risk,12,3042,0
+4602,risk,12,3062,3
+4603,risk,12,3079,0
+4604,risk,12,3114,3
+4605,risk,12,3125,3
+4606,risk,12,3757,3
+4607,risk,12,3839,0
+4608,risk,12,3951,0
+4609,risk,12,3966,2
+4610,risk,12,4036,1
+4611,risk,12,4076,0
+4612,risk,12,4088,0
+4613,risk,12,4108,0
+4614,risk,12,4135,1
+4615,risk,12,4137,0
+4616,risk,12,4139,2
+4617,risk,12,4145,1
+4618,risk,12,4159,4
+4619,risk,12,4174,4
+4620,risk,12,4175,2
+4621,risk,12,4176,4
+4622,risk,12,4179,0
+4623,risk,12,4186,3
+4624,risk,12,4193,0
+4625,risk,12,4213,0
+4626,risk,12,4240,4
+4627,risk,12,4251,2
+4628,risk,12,4257,4
+4629,risk,12,4264,3
+4630,risk,12,4265,3
+4631,risk,12,4268,3
+4632,risk,12,4270,1
+4633,risk,12,4313,2
+4634,risk,12,4322,2
+4635,risk,12,4323,1
+4636,risk,12,4342,0
+4637,risk,12,4344,0
+4638,risk,12,4349,1
+4639,risk,12,4356,1
+4640,risk,12,4578,2
+4641,risk,12,4580,0
+4642,risk,12,4621,2
+4643,risk,12,4629,2
+4644,risk,12,4631,1
+4645,risk,12,4656,3
+4646,risk,12,4679,2
+4647,risk,12,4703,4
+4648,risk,12,4707,2
+4649,risk,12,4712,2
+4650,risk,12,4726,0
+4651,risk,12,4728,0
+4652,risk,12,4735,0
+4653,risk,12,4738,0
+4654,risk,12,4817,1
+4655,risk,12,4818,1
+4656,risk,12,4993,3
+4657,risk,12,5059,2
+4658,risk,12,5097,4
+4659,risk,12,5198,4
+4660,risk,12,5255,4
+4661,risk,12,5280,3
+4662,risk,12,5287,2
+4663,risk,12,5291,0
+4664,risk,12,5296,0
+4665,risk,12,5299,3
+4666,risk,15,8,4
+4667,risk,15,20,2
+4668,risk,15,25,1
+4669,risk,15,26,0
+4670,risk,15,41,2
+4671,risk,15,42,3
+4672,risk,15,43,4
+4673,risk,15,59,1
+4674,risk,15,68,4
+4675,risk,15,77,1
+4676,risk,15,101,4
+4677,risk,15,112,4
+4678,risk,15,134,4
+4679,risk,15,386,0
+4680,risk,15,480,4
+4681,risk,15,481,0
+4682,risk,15,560,1
+4683,risk,15,564,2
+4684,risk,15,583,2
+4685,risk,15,608,4
+4686,risk,15,609,4
+4687,risk,15,611,2
+4688,risk,15,612,0
+4689,risk,15,614,4
+4690,risk,15,615,3
+4691,risk,15,616,4
+4692,risk,15,622,1
+4693,risk,15,650,1
+4694,risk,15,691,3
+4695,risk,15,711,4
+4696,risk,15,712,1
+4697,risk,15,713,2
+4698,risk,15,760,2
+4699,risk,15,843,4
+4700,risk,15,845,2
+4701,risk,15,849,2
+4702,risk,15,882,3
+4703,risk,15,898,0
+4704,risk,15,918,2
+4705,risk,15,919,2
+4706,risk,15,924,4
+4707,risk,15,938,3
+4708,risk,15,952,4
+4709,risk,15,957,1
+4710,risk,15,965,3
+4711,risk,15,968,3
+4712,risk,15,980,2
+4713,risk,15,982,1
+4714,risk,15,985,0
+4715,risk,15,988,4
+4716,risk,15,1071,2
+4717,risk,15,1072,0
+4718,risk,15,1073,0
+4719,risk,15,1110,1
+4720,risk,15,1111,1
+4721,risk,15,1141,2
+4722,risk,15,1157,0
+4723,risk,15,1158,4
+4724,risk,15,1163,4
+4725,risk,15,1168,0
+4726,risk,15,1189,0
+4727,risk,15,1190,4
+4728,risk,15,1211,2
+4729,risk,15,1237,2
+4730,risk,15,1244,4
+4731,risk,15,1250,1
+4732,risk,15,1251,1
+4733,risk,15,1273,0
+4734,risk,15,1286,1
+4735,risk,15,1291,2
+4736,risk,15,1292,2
+4737,risk,15,1305,3
+4738,risk,15,1308,0
+4739,risk,15,1314,0
+4740,risk,15,1316,3
+4741,risk,15,1317,1
+4742,risk,15,1319,3
+4743,risk,15,1322,1
+4744,risk,15,1323,1
+4745,risk,15,1324,3
+4746,risk,15,1327,1
+4747,risk,15,1328,4
+4748,risk,15,1333,1
+4749,risk,15,1335,3
+4750,risk,15,1337,3
+4751,risk,15,1347,0
+4752,risk,15,1359,2
+4753,risk,15,1360,4
+4754,risk,15,1381,3
+4755,risk,15,1386,0
+4756,risk,15,1393,1
+4757,risk,15,1398,0
+4758,risk,15,1416,4
+4759,risk,15,1431,2
+4760,risk,15,1478,1
+4761,risk,15,1488,3
+4762,risk,15,1489,2
+4763,risk,15,1496,4
+4764,risk,15,1499,3
+4765,risk,15,1500,4
+4766,risk,15,1503,4
+4767,risk,15,1504,4
+4768,risk,15,1525,1
+4769,risk,15,1528,1
+4770,risk,15,1529,0
+4771,risk,15,1532,3
+4772,risk,15,1533,3
+4773,risk,15,1537,2
+4774,risk,15,1544,3
+4775,risk,15,1547,2
+4776,risk,15,1549,3
+4777,risk,15,1702,0
+4778,risk,15,1710,0
+4779,risk,15,1744,0
+4780,risk,15,1746,0
+4781,risk,15,1754,1
+4782,risk,15,1757,1
+4783,risk,15,1758,4
+4784,risk,15,1767,4
+4785,risk,15,1771,1
+4786,risk,15,1772,2
+4787,risk,15,1779,2
+4788,risk,15,1780,4
+4789,risk,15,1781,4
+4790,risk,15,1792,2
+4791,risk,15,1811,4
+4792,risk,15,1840,2
+4793,risk,15,1877,4
+4794,risk,15,1891,1
+4795,risk,15,1893,3
+4796,risk,15,1941,0
+4797,risk,15,1944,3
+4798,risk,15,1953,3
+4799,risk,15,1955,0
+4800,risk,15,1965,0
+4801,risk,15,1986,1
+4802,risk,15,2007,1
+4803,risk,15,2042,1
+4804,risk,15,2044,1
+4805,risk,15,2068,0
+4806,risk,15,2072,4
+4807,risk,15,2088,2
+4808,risk,15,2177,4
+4809,risk,15,2249,3
+4810,risk,15,2250,2
+4811,risk,15,2257,2
+4812,risk,15,2263,0
+4813,risk,15,2359,3
+4814,risk,15,2397,0
+4815,risk,15,2406,1
+4816,risk,15,2435,3
+4817,risk,15,2437,4
+4818,risk,15,2440,4
+4819,risk,15,2447,3
+4820,risk,15,2448,2
+4821,risk,15,2450,3
+4822,risk,15,2453,1
+4823,risk,15,2463,4
+4824,risk,15,2473,3
+4825,risk,15,2495,1
+4826,risk,15,2499,0
+4827,risk,15,2504,2
+4828,risk,15,2505,4
+4829,risk,15,2510,3
+4830,risk,15,2511,2
+4831,risk,15,2528,3
+4832,risk,15,2533,0
+4833,risk,15,2550,3
+4834,risk,15,2553,4
+4835,risk,15,2554,1
+4836,risk,15,2555,4
+4837,risk,15,2556,2
+4838,risk,15,2558,3
+4839,risk,15,2559,4
+4840,risk,15,2576,2
+4841,risk,15,2577,2
+4842,risk,15,2583,3
+4843,risk,15,2585,2
+4844,risk,15,2590,4
+4845,risk,15,2768,0
+4846,risk,15,2773,4
+4847,risk,15,2774,3
+4848,risk,15,2786,2
+4849,risk,15,2807,4
+4850,risk,15,2858,0
+4851,risk,15,2876,0
+4852,risk,15,2945,1
+4853,risk,15,2985,4
+4854,risk,15,2986,3
+4855,risk,15,2989,3
+4856,risk,15,3041,1
+4857,risk,15,3042,0
+4858,risk,15,3062,2
+4859,risk,15,3079,0
+4860,risk,15,3114,3
+4861,risk,15,3125,2
+4862,risk,15,3155,4
+4863,risk,15,3839,0
+4864,risk,15,3951,1
+4865,risk,15,3965,4
+4866,risk,15,4036,1
+4867,risk,15,4058,4
+4868,risk,15,4076,0
+4869,risk,15,4088,0
+4870,risk,15,4091,4
+4871,risk,15,4108,0
+4872,risk,15,4135,1
+4873,risk,15,4137,0
+4874,risk,15,4139,1
+4875,risk,15,4145,1
+4876,risk,15,4159,3
+4877,risk,15,4174,3
+4878,risk,15,4175,2
+4879,risk,15,4176,3
+4880,risk,15,4178,4
+4881,risk,15,4179,0
+4882,risk,15,4184,4
+4883,risk,15,4186,2
+4884,risk,15,4193,0
+4885,risk,15,4213,0
+4886,risk,15,4240,3
+4887,risk,15,4251,2
+4888,risk,15,4257,3
+4889,risk,15,4264,2
+4890,risk,15,4265,2
+4891,risk,15,4268,2
+4892,risk,15,4270,1
+4893,risk,15,4313,1
+4894,risk,15,4314,4
+4895,risk,15,4322,1
+4896,risk,15,4323,1
+4897,risk,15,4342,0
+4898,risk,15,4344,0
+4899,risk,15,4349,1
+4900,risk,15,4356,0
+4901,risk,15,4578,3
+4902,risk,15,4580,0
+4903,risk,15,4629,2
+4904,risk,15,4631,3
+4905,risk,15,4656,2
+4906,risk,15,4679,1
+4907,risk,15,4703,3
+4908,risk,15,4707,1
+4909,risk,15,4708,4
+4910,risk,15,4709,4
+4911,risk,15,4712,2
+4912,risk,15,4726,0
+4913,risk,15,4728,0
+4914,risk,15,4735,0
+4915,risk,15,4737,4
+4916,risk,15,4738,0
+4917,risk,15,4817,1
+4918,risk,15,4818,1
+4919,risk,15,4993,2
+4920,risk,15,5059,1
+4921,risk,15,5097,3
+4922,risk,15,5100,4
+4923,risk,15,5198,3
+4924,risk,15,5255,3
+4925,risk,15,5280,3
+4926,risk,15,5287,2
+4927,risk,15,5291,2
+4928,risk,15,5296,0
+4929,risk,15,5299,3

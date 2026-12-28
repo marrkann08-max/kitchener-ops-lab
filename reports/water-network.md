@@ -14,18 +14,18 @@ The median segment is 112 m of main with 7 customers; the 95th percentile holds 
 
 | | zone | customers out | on the segment itself | hydrants out | m of main out |
 |---|---:|---:|---:|---:|---:|
-| Ottawa St S | KIT 5 | 4,500 | 0 | 230 | 53,232 |
-| C_Pky Wat Onramp | KIT 5 | 4,500 | 0 | 230 | 53,166 |
-| Fischer Hallman Rd | KIT 5 | 4,500 | 7 | 230 | 52,630 |
-| Fischer Hallman Rd | KIT 5 | 2,579 | 0 | 172 | 25,379 |
-| Fischer Hallman Rd | KIT 5 | 2,579 | 0 | 172 | 24,780 |
-| Fischer Hallman Rd | KIT 5 | 2,578 | 0 | 171 | 24,245 |
-| Templewood Dr | KIT 4 | 736 | 14 | 65 | 10,355 |
-| Marl Meadow Dr | KIT 4 | 722 | 20 | 64 | 10,232 |
-| Marl Meadow Dr | KIT 4 | 702 | 22 | 64 | 10,123 |
-| Marl Meadow Dr | KIT 4 | 618 | 20 | 58 | 9,440 |
+| 1 | KIT 5 | 4,500 | 0 | 230 | 53,232 |
+| 2 | KIT 5 | 4,500 | 0 | 230 | 53,166 |
+| 3 | KIT 5 | 4,500 | 7 | 230 | 52,630 |
+| 4 | KIT 5 | 2,579 | 0 | 172 | 25,379 |
+| 5 | KIT 5 | 2,579 | 0 | 172 | 24,780 |
+| 6 | KIT 5 | 2,578 | 0 | 171 | 24,245 |
+| 7 | KIT 4 | 736 | 14 | 65 | 10,355 |
+| 8 | KIT 4 | 722 | 20 | 64 | 10,232 |
+| 9 | KIT 4 | 702 | 22 | 64 | 10,123 |
+| 10 | KIT 4 | 618 | 20 | 58 | 9,440 |
 
-The largest figures come from mains that carry a whole area of zone KIT 5: nearly none of their customers are on the segment itself. Which side keeps water depends on where the zone's supply enters, which is not published, so read these as single points of failure rather than exact counts.
+The largest figures come from mains that carry a whole area of zone KIT 5: nearly none of their customers are on the segment itself. Which side keeps water depends on where the zone's supply enters, which is not published, so read these as single points of failure rather than exact counts. For that reason the segments are not named here: `kops network` writes the named list, and every pipe's and segment's consequence of failure, to `data/restricted/`, which is not committed, for the City to use.
 
 ### Valves that matter most
 
