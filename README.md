@@ -1,11 +1,36 @@
+<img src="docs/logo.svg" width="88" align="left" alt="" style="margin-right: 16px">
+
 # Kitchener Operations Lab
 
 [![CI](https://github.com/marrkann08-max/kitchener-ops-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/marrkann08-max/kitchener-ops-lab/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/marrkann08-max/kitchener-ops-lab)](https://github.com/marrkann08-max/kitchener-ops-lab/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 **Forecasting, risk and benchmarking models for City of Kitchener operations, built only on public open data.**
 
-**[See the results page →](https://marrkann08-max.github.io/kitchener-ops-lab/)** (charts for all three models; the full write-ups are in [reports/](reports/), and [a two-page brief](https://marrkann08-max.github.io/kitchener-ops-lab/brief.html) ([PDF](reports/brief.pdf)) sums up the findings)
+**[Results page](https://marrkann08-max.github.io/kitchener-ops-lab/)** · [Two-page brief (PDF)](https://github.com/marrkann08-max/kitchener-ops-lab/raw/main/reports/brief.pdf) · [Model cards](MODEL_CARDS.md) · [Pilot proposal](PILOT_PROPOSAL.md) · [Full reports](reports/)
+
+[![The results page: call forecast, staffing gap, water main risk, renewal planner and energy benchmarks](docs/screenshot.png)](https://marrkann08-max.github.io/kitchener-ops-lab/)
+
+### Three findings
+
+- **Phone service slipped in 2022 while calls barely changed.** A call-by-call simulation of the queue puts the staffing shortfall since then at about 0.19 agents, under two agent-hours a day, where the textbook Erlang C formula says 0.68.
+- **About half of the next three years' water main breaks fall on a tenth of the pipe**, when pipes are ranked by the break model; ranking by age finds about a quarter. Over 20 simulated years at the same budget, renewing by that ranking means 22% fewer breaks than replacing the oldest pipes first.
+- **Ranked City buildings use about 25,700 GJ a year more than their peer medians**, once weather and building type are accounted for: a shortlist for energy audits, not a promised saving.
+
+### Try it in five minutes
+
+```sh
+git clone https://github.com/marrkann08-max/kitchener-ops-lab.git && cd kitchener-ops-lab
+python -m venv .venv && . .venv/bin/activate      # Windows: .venv\Scripts\activate
+pip install -e .
+kops fetch --snapshot v0.1.0   # the exact data the published results used (17 MB)
+kops reproduce --quick         # rebuild the reports, site and headline figures (about 5 minutes)
+```
+
+**Built with** Python, pandas, scikit-learn and SciPy (including its linear-programming solver), a discrete-event simulation of the phone queue, plain JavaScript charts, and GitHub Actions and Pages.
+
+---
 
 Kitchener's [Digital Kitchener 2.0](https://www.kitchener.ca/digitalkitchener) strategy (2026–2030) sets goals that this project takes as its questions:
 
@@ -183,6 +208,7 @@ kops headlines  # the figures the README and brief quote, computed from reports/
 pytest          # tests use fakes and synthetic data, never the live servers
 
 kops reproduce --fetch   # all of the above in order (about 4 to 5 hours); stops if the data differs from the manifest
+kops reproduce --quick   # the same, but reusing the slow demand steps' committed tables (about 5 minutes)
 ```
 
 City sources change, so to rebuild from exactly the data a release used, take its snapshot instead of the live sources:
