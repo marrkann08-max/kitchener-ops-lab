@@ -46,6 +46,15 @@ def compare(series: dict[str, pd.Series], horizons=(1, 7), log: Callable[[str], 
     return pd.DataFrame(rows)
 
 
+def tuning_gaps(sel: pd.DataFrame) -> list[float]:
+    """Per series and horizon: test WAPE of the validation pick minus the reported config's, in points."""
+    gap = []
+    for _, g in sel.groupby(["series", "horizon"]):
+        g = g.set_index("config")
+        gap.append((g.loc[g["validation_wape"].idxmin(), "test_wape"] - g.loc[USED, "test_wape"]) * 100)
+    return gap
+
+
 def section(sel: pd.DataFrame) -> list[str]:
     """Report words: which config validation picks for each run, and what that does to the test score."""
     lines = ["| series | horizon | picked on validation | its test WAPE | used config's test WAPE |",
@@ -57,10 +66,7 @@ def section(sel: pd.DataFrame) -> list[str]:
         agree += pick == USED
         lines.append(f"| {name} | {h}-day | {pick} | {g.loc[pick, 'test_wape']:.1%} | {g.loc[USED, 'test_wape']:.1%} |")
     n = sel.groupby(["series", "horizon"]).ngroups
-    gap = []
-    for _, g in sel.groupby(["series", "horizon"]):
-        g = g.set_index("config")
-        gap.append((g.loc[g["validation_wape"].idxmin(), "test_wape"] - g.loc[USED, "test_wape"]) * 100)
+    gap = tuning_gaps(sel)
     verdict = (f"Validation picks the settings the report uses in {agree} of {n} runs. Where it picks something else, "
                f"its test error is {min(gap):+.1f} to {max(gap):+.1f} points from the reported one (negative means "
                "the validation pick does better), so tuning on the test period moved the headline scores by at most "

@@ -20,6 +20,7 @@ QUOTED_IN = {
     "energy above peers": ["README.md"],
     "call forecast error, day and week": ["reports/brief.md"],
     "call forecast weekly error": ["README.md"],
+    "tuning effect on demand scores": ["README.md", "reports/demand-forecast.md"],
 }
 FIGURES = headlines.compute(ROOT / "reports" / "data")
 

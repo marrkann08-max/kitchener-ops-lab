@@ -10,6 +10,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from .demand.selection import tuning_gaps
 from .outputs import TABLE_DIR
 
 REFERENCE_BUDGET_M = 8.3
@@ -40,6 +41,8 @@ def compute(folder: Path = TABLE_DIR) -> dict[str, str]:
     model = next(m for m in calls["methods"] if m["method"] == "Gradient boosting")
     h["call forecast error, day and week"] = f"off by {model['wape']:.0%} a day and {calls['weekly_wape']:.0%} a week"
     h["call forecast weekly error"] = f"**{calls['weekly_wape']:.1%}**"
+    gaps = tuning_gaps(pd.read_csv(folder / "demand_config_selection.csv"))
+    h["tuning effect on demand scores"] = f"at most {max(abs(g) for g in gaps):.1f} points"
 
     sim = pd.read_csv(folder / "calls_simulation_yearly.csv", index_col=0)
     gap = sim["gap_corrected"] if "gap_corrected" in sim else sim["gap_agents"]
