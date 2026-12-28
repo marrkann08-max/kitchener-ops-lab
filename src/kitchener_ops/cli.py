@@ -124,6 +124,45 @@ def cmd_select(args) -> int:
     return 0
 
 
+def _water():
+    from .data import store
+    from .risk.network import main_breaks, pipes
+
+    P = pipes(store.load("water_mains"))
+    return P, main_breaks(store.load("water_main_breaks"), P["pipe_id"])
+
+
+def cmd_freeze(args) -> int:
+    """Fix today's break forecast for the next three years, to be scored on breaks published later."""
+    from .risk import frozen
+
+    P, B = _water()
+    try:
+        rec = frozen.freeze(P, B, force=args.force)
+    except FileExistsError as e:
+        print(f"kops freeze: {e} (use --force only to start a new test on purpose)")
+        return 1
+    frozen.REPORT.write_text(frozen.report(rec), encoding="utf-8")
+    print(f"Froze {rec['pipes']:,} pipes for {rec['window_start']} to {rec['window_end']}; "
+          f"SHA-256 {rec['forecast_sha256'][:16]}... recorded in {frozen.RECORD}")
+    return 0
+
+
+def cmd_score_frozen(args) -> int:
+    """Score the frozen forecast on breaks published since it was made."""
+    import json
+
+    from .risk import frozen
+
+    _, B = _water()
+    scores, status = frozen.score(B)
+    rec = json.loads(frozen.RECORD.read_text(encoding="utf-8"))
+    frozen.REPORT.write_text(frozen.report(rec, scores, status), encoding="utf-8")
+    print(scores.to_string(index=False) if status["breaks_since"] else "No breaks published for the window yet.")
+    print(f"Wrote {frozen.REPORT}")
+    return 0
+
+
 def cmd_risk(args) -> int:
     from .risk.report import write_report
 
@@ -220,6 +259,11 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("risk", help="backtest the water main break model and write the risk report").set_defaults(func=cmd_risk)
     sub.add_parser("benchmark", help="compare the break model with a Poisson GLM, logistic regression and a random forest"
                    ).set_defaults(func=cmd_benchmark)
+    fr = sub.add_parser("freeze", help="fix today's water main break forecast, to be scored on breaks published later")
+    fr.add_argument("--force", action="store_true", help="replace an existing frozen forecast (starts a new test)")
+    fr.set_defaults(func=cmd_freeze)
+    sub.add_parser("score-frozen", help="score the frozen forecast on breaks published since it was made"
+                   ).set_defaults(func=cmd_score_frozen)
     sim = sub.add_parser("simulate", help="simulate the phone queue call by call and save its staffing reading "
                          "(about 45 minutes)")
     sim.add_argument("--checks-only", action="store_true",
