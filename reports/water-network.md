@@ -15,8 +15,8 @@ The median segment is 112 m of main with 7 customers; the 95th percentile holds 
 | | zone | customers out | on the segment itself | hydrants out | m of main out |
 |---|---:|---:|---:|---:|---:|
 | Ottawa St S | KIT 5 | 4,500 | 0 | 230 | 53,232 |
-| Fischer Hallman Rd | KIT 5 | 4,500 | 7 | 230 | 52,630 |
 | C_Pky Wat Onramp | KIT 5 | 4,500 | 0 | 230 | 53,166 |
+| Fischer Hallman Rd | KIT 5 | 4,500 | 7 | 230 | 52,630 |
 | Fischer Hallman Rd | KIT 5 | 2,579 | 0 | 172 | 25,379 |
 | Fischer Hallman Rd | KIT 5 | 2,579 | 0 | 172 | 24,780 |
 | Fischer Hallman Rd | KIT 5 | 2,578 | 0 | 171 | 24,245 |
@@ -53,7 +53,7 @@ With no renewal, a year has a 37% chance of missing the target on average, and 5
 
 | | breaks over 20 y | customer outages | chance a year misses target | breaks per 100 km, year 20 |
 |---|---:|---:|---:|---:|
-| oldest | 1,341 | 32,777 | 20% | 6.9 |
+| oldest | 1,341 | 32,786 | 20% | 6.9 |
 | past breaks | 1,146 | 28,138 | 8% | 5.4 |
 | likelihood | 1,045 | 25,537 | 5% | 4.6 |
 | risk | 1,116 | 23,109 | 7% | 5.1 |

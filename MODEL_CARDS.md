@@ -92,7 +92,7 @@ This is an *inverse* estimate. It reads staffing from outcomes, and it does not 
 
 | Rule | Breaks over 20 years | Customer outages | Chance a year misses target |
 | --- | ---: | ---: | ---: |
-| Oldest first | 1,341 | 32,777 | 20% |
+| Oldest first | 1,341 | 32,786 | 20% |
 | Break model | 1,045 | 25,537 | 5% |
 | Risk per dollar | 1,116 | 23,109 | 7% |
 
