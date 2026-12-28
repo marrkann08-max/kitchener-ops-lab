@@ -174,20 +174,25 @@
     function draw() {
       host.querySelectorAll("svg").forEach((s) => s.remove());
       const W = Math.max(host.clientWidth, 280);
-      const band = 32, bar = 18;
-      const labelW = Math.min(opts.labelWidth || 200, W * 0.45);
+      // on a narrow screen each label sits on its own line above its bar, so long names are not cut off
+      const stacked = W < 480;
+      const band = stacked ? 44 : 32, bar = 18, lift = stacked ? 20 : 0;
+      const labelW = stacked ? 0 : Math.min(opts.labelWidth || 200, W * 0.45);
+      const maxChars = Math.max(12, Math.floor((stacked ? W - 8 : labelW - 8) / 6.6));
       const m = { t: 4, r: 64, b: 4, l: labelW };
       const H = m.t + m.b + band * rows.length;
       const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img", "aria-label": opts.label });
       host.appendChild(svg);
       const max = opts.max || niceMax(Math.max(...rows.map((r) => r.value)));
       const xs = (v) => m.l + (v / max) * (W - m.l - m.r);
-      svgEl("line", { x1: m.l, x2: m.l, y1: m.t, y2: H - m.b, stroke: css("--axis"), "stroke-width": 1 }, svg);
+      if (!stacked) svgEl("line", { x1: m.l, x2: m.l, y1: m.t, y2: H - m.b, stroke: css("--axis"), "stroke-width": 1 }, svg);
       rows.forEach((r, i) => {
-        const y = m.t + i * band + (band - bar) / 2;
+        const y = stacked ? m.t + i * band + lift : m.t + i * band + (band - bar) / 2;
         const x1 = xs(Math.max(r.value, 0)), w = Math.max(x1 - m.l, 0), rr = Math.min(4, w);
-        const label = svgEl("text", { x: m.l - 8, y: y + bar / 2 + 4, "text-anchor": "end", class: "cat" }, svg);
-        label.textContent = r.label.length > 34 ? r.label.slice(0, 33) + "…" : r.label;
+        const label = stacked
+          ? svgEl("text", { x: 0, y: y - 6, class: "cat" }, svg)
+          : svgEl("text", { x: m.l - 8, y: y + bar / 2 + 4, "text-anchor": "end", class: "cat" }, svg);
+        label.textContent = r.label.length > maxChars ? r.label.slice(0, maxChars - 1) + "…" : r.label;
         // square at the baseline, 4px rounded at the data end
         const d = `M${m.l},${y}H${m.l + w - rr}Q${m.l + w},${y} ${m.l + w},${y + rr}V${y + bar - rr}Q${m.l + w},${y + bar} ${m.l + w - rr},${y + bar}H${m.l}Z`;
         svgEl("path", { d, fill: css(r.colorVar || "--series-1") }, svg);
