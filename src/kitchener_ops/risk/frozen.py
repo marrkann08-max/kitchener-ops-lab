@@ -63,6 +63,7 @@ def freeze(pipes: pd.DataFrame, breaks: pd.DataFrame, path: Path = FORECAST, rec
         "frozen_on": dt.date.today().isoformat(),
         "breaks_known_through": (start - pd.Timedelta(days=1)).date().isoformat(),
         "window_start": start.date().isoformat(), "window_end": end.date().isoformat(),
+        "scored_from": scored_from(dt.date.today().isoformat(), start).date().isoformat(),
         "pipes": int(len(out)), "km": round(float(out["length_m"].sum()) / 1000, 1),
         "expected_breaks": {"gbm_expected": round(float(out["gbm_expected"].sum()), 1),
                             "glm_expected": round(float(out["glm_expected"].sum()), 1)},
@@ -71,6 +72,15 @@ def freeze(pipes: pd.DataFrame, breaks: pd.DataFrame, path: Path = FORECAST, rec
     record.parent.mkdir(parents=True, exist_ok=True)
     record.write_text(json.dumps(rec, indent=2) + "\n", encoding="utf-8")
     return rec
+
+
+def scored_from(frozen_on: str, window_start) -> pd.Timestamp:
+    """Breaks count only from the day after the record was made public, never from the window's start.
+
+    The window starts the day after the last known break, which can be weeks before the forecast is
+    committed; breaks in that gap had already happened when it was frozen, so they are left out.
+    """
+    return max(pd.Timestamp(window_start), pd.Timestamp(frozen_on) + pd.Timedelta(days=1))
 
 
 def score(breaks: pd.DataFrame, path: Path = FORECAST, record: Path = RECORD,
@@ -82,16 +92,19 @@ def score(breaks: pd.DataFrame, path: Path = FORECAST, record: Path = RECORD,
     if _sha256(path) != rec["forecast_sha256"]:
         raise ValueError(f"{path} does not match the checksum recorded on {rec['frozen_on']}: it has been changed")
     fc = pd.read_csv(path)
-    start, end = pd.Timestamp(rec["window_start"]), pd.Timestamp(rec["window_end"])
+    window = (pd.Timestamp(rec["window_end"]) - pd.Timestamp(rec["window_start"])).days + 1
+    start = pd.Timestamp(rec.get("scored_from") or scored_from(rec["frozen_on"], rec["window_start"]))
+    end = pd.Timestamp(rec["window_end"])
     dates = breaks["date"].dt.tz_localize(None) if breaks["date"].dt.tz is not None else breaks["date"]
     since = breaks[(dates >= start) & (dates < end + pd.Timedelta(days=1))]
     counts = since["pipe_id"].dropna().astype("int64").value_counts()
     fc["future_breaks"] = fc["pipe_id"].map(counts).fillna(0)
     last = min(dates.max(), end) if len(dates) else start
-    elapsed = max((last - start).days + 1, 0) / ((end - start).days + 1)
+    elapsed = max((last - start).days + 1, 0) / window  # expected breaks are for the whole window
     rows = [{"ranking": label, "capture_10pct": capture(fc, col, (0.10,))[0.10]} for col, label in RANKINGS.items()]
     status = {"breaks_since": int(fc["future_breaks"].sum()), "breaks_off_list": int(len(since) - fc["future_breaks"].sum()),
               "data_through": last.date().isoformat() if len(dates) else None, "share_of_window": elapsed,
+              "scored_from": start.date().isoformat(),
               "expected_so_far": {k: v * elapsed for k, v in rec["expected_breaks"].items()}}
     return pd.DataFrame(rows), status
 
@@ -117,7 +130,10 @@ def report(rec: dict, scores: pd.DataFrame | None = None, status: dict | None = 
         f"`{rec['forecast_sha256']}`",
         "",
         f"Expected breaks over the window: {rec['expected_breaks']['gbm_expected']:,.0f} (break model) and "
-        f"{rec['expected_breaks']['glm_expected']:,.0f} (readable GLM).",
+        f"{rec['expected_breaks']['glm_expected']:,.0f} (readable GLM). "
+        f"Only breaks dated from {rec.get('scored_from') or scored_from(rec['frozen_on'], rec['window_start']).date()} "
+        "count: the day after the record was committed, so no break that had already happened when the forecast was "
+        "frozen can help it.",
         "",
         "## Score so far",
         "",
@@ -127,7 +143,7 @@ def report(rec: dict, scores: pd.DataFrame | None = None, status: dict | None = 
                   "and `kops score-frozen` as the City adds them.", ""]
         return "\n".join(lines)
     lines += [
-        f"Breaks published through {status['data_through']}: {status['breaks_since']:,} on forecast pipes "
+        f"Breaks from {status['scored_from']} through {status['data_through']}: {status['breaks_since']:,} on forecast pipes "
         f"({status['share_of_window']:.0%} of the window), against "
         f"{status['expected_so_far']['gbm_expected']:,.0f} expected by the break model and "
         f"{status['expected_so_far']['glm_expected']:,.0f} by the readable GLM for that share. "
