@@ -1,5 +1,6 @@
 {
   "buildings_city_owned": {
+    "canonical_sha256": "89dfd9961312d5518dec752851af3ecd6534a205d240e036db39784d8da3ebbd",
     "columns": 18,
     "content_sha256": "3d6775789de2a3be12109fa59439e2d557e369b2f5f0fdfc9b95d20dac4d6c56",
     "licence": "Open Government Licence - The Corporation of the City of Kitchener",
@@ -12,6 +13,7 @@
     "url": "https://services1.arcgis.com/qAo1OsXi67t7XgmS/arcgis/rest/services/Buildings_City_Owned/FeatureServer"
   },
   "contact_centre_requests": {
+    "canonical_sha256": "4e5b972d91cdeed390a40122fde9bc814f041b3d64046850f1b3b2698a45336e",
     "columns": 13,
     "content_sha256": "2132d6a14b3c344b1d3eee8e3350ed9cd347e01c10c4865b53e3732403de2fc0",
     "licence": "Open Government Licence - The Corporation of the City of Kitchener",
@@ -24,6 +26,7 @@
     "url": "https://services1.arcgis.com/qAo1OsXi67t7XgmS/arcgis/rest/services/Corporate_Contact_Centre_Requests/FeatureServer"
   },
   "facility_energy": {
+    "canonical_sha256": "4166abe0d02f5ebcf7a66311f1ddd6ae9626fe45ca0a5ee98775660e795e87f2",
     "columns": 17,
     "content_sha256": "415b0901faf8eb292f0f36952ca073a76169dcbc3f3b24a54e851ae8bf9d656b",
     "licence": "Open Government Licence - Ontario",
@@ -36,6 +39,7 @@
     "url": "https://data.ontario.ca/dataset/energy-use-and-greenhouse-gas-emissions-for-the-broader-public-sector"
   },
   "facility_energy_2011_2020": {
+    "canonical_sha256": "83206f1c58b994bc14d4e0e74b7a0f4e6f8920d6cabcf5b0f5344654e65234b9",
     "columns": 8,
     "content_sha256": "c8f388f43b69fe0a3de9b9c1977a3fca3006dbdeaf778efd7c7ce6744dfaf516",
     "licence": "Open Government Licence - Ontario",
@@ -48,6 +52,7 @@
     "url": "https://data.ontario.ca/dataset/energy-use-and-greenhouse-gas-emissions-for-the-broader-public-sector"
   },
   "ontario_climate_monthly": {
+    "canonical_sha256": "efdef80f0128611b4a2c7593b097414c1f9bf3e798d3fa9dfc8c95253c8ae7ae",
     "columns": 9,
     "content_sha256": "3f58026b0826221da1b692ad6cf4caccadca846efc11a9ed8650ff882eecf841",
     "licence": "Environment and Climate Change Canada Data Licence Agreement",
@@ -60,6 +65,7 @@
     "url": "https://api.weather.gc.ca/collections/climate-monthly"
   },
   "ontario_municipal_energy": {
+    "canonical_sha256": "3423885ff29ac7ea2027974b0127cb7af04a5f6afc9b3e37b251994b275b99f6",
     "columns": 17,
     "content_sha256": "fe5303b1b21750a6024ace6b302f5b250bd8a73377fdfa4ba081be38302ed1d1",
     "licence": "Open Government Licence - Ontario",
@@ -72,6 +78,7 @@
     "url": "https://data.ontario.ca/dataset/energy-use-and-greenhouse-gas-emissions-for-the-broader-public-sector"
   },
   "ontario_places": {
+    "canonical_sha256": "510ac9f4e0b9b29bfc8d594c2b600f2a3d34965a4fb00441abadcc848ce8a3fb",
     "columns": 4,
     "content_sha256": "614781ea2b0d53fe76ddb530e920994b6ce44d91dfa82b12262ba2c22809c2ac",
     "licence": "Open Government Licence - Canada",
@@ -84,6 +91,7 @@
     "url": "https://geogratis.gc.ca/services/geoname/en/geonames.json"
   },
   "phone_queue_metrics": {
+    "canonical_sha256": "732a16e9fe8bae96843efa686e211fd6dc51abf3c546cc042550825c7281f546",
     "columns": 19,
     "content_sha256": "4277199b333df6639f899dc20d6dc42f8efc5f9333b6443916bd3fcf81e100f3",
     "licence": "Open Government Licence - The Corporation of the City of Kitchener",
@@ -96,6 +104,7 @@
     "url": "https://app2.kitchener.ca/appdocs/opendata/DBADataSets/PHONE_QUEUE_METRICS.csv"
   },
   "roads": {
+    "canonical_sha256": "bb4f327572d55d0e8c9ce147126227b0176a05afe63f6f7eb1dc3741c7ced70a",
     "columns": 71,
     "content_sha256": "0909c46bd8320ff61cb406c9f581ffc887afbda71f6c938b41262c6c8e43a267",
     "licence": "Open Government Licence - The Corporation of the City of Kitchener",
@@ -108,6 +117,7 @@
     "url": "https://services1.arcgis.com/qAo1OsXi67t7XgmS/arcgis/rest/services/Roads/FeatureServer"
   },
   "traffic_collisions": {
+    "canonical_sha256": "662b4f21b9347f3321fb8197936bd2e2e97a0e1ed6117b8a08ccd3e79bdbdb98",
     "columns": 39,
     "content_sha256": "dded2b436ee5a08468916f972b3e338ca472fca222d8010d0e609f54850f43dd",
     "licence": "Open Government Licence - The Corporation of the City of Kitchener",
@@ -120,6 +130,7 @@
     "url": "https://services1.arcgis.com/qAo1OsXi67t7XgmS/arcgis/rest/services/Traffic_Collisions/FeatureServer"
   },
   "water_hydrants": {
+    "canonical_sha256": "5091a99de4231043efbb647ef1135daed14791a8d7161ef985e7da473a9952ff",
     "columns": 34,
     "content_sha256": "128a36fc5b43b9b03eda4d1762d39ce37b538b06f9b9cd668c750cadf4b04188",
     "licence": "Open Government Licence - The Corporation of the City of Kitchener",
@@ -132,6 +143,7 @@
     "url": "https://services1.arcgis.com/qAo1OsXi67t7XgmS/arcgis/rest/services/Water_Hydrant/FeatureServer"
   },
   "water_main_breaks": {
+    "canonical_sha256": "f9edd86e3f5e8f6141c5187907eb5cdb88446fcefd709a26da3cee4058f6df76",
     "columns": 36,
     "content_sha256": "e3a8f4533792a343992e0c488163a0c225ca5be4b0ec029940a2596eefa55902",
     "licence": "Open Government Licence - The Corporation of the City of Kitchener",
@@ -144,6 +156,7 @@
     "url": "https://services1.arcgis.com/qAo1OsXi67t7XgmS/arcgis/rest/services/Water_Main_Breaks/FeatureServer"
   },
   "water_mains": {
+    "canonical_sha256": "6162af5f27ae9e15c86be9139b6966c0a279084dec47553ef931212286223633",
     "columns": 32,
     "content_sha256": "1e0ce36288d81740f3ee6000d242f97731969907f097be1616a30ed65f1339cb",
     "licence": "Open Government Licence - The Corporation of the City of Kitchener",
@@ -156,6 +169,7 @@
     "url": "https://services1.arcgis.com/qAo1OsXi67t7XgmS/arcgis/rest/services/Water_Mains/FeatureServer"
   },
   "water_service_pipes": {
+    "canonical_sha256": "34e3244d1b522ad58c96fe8764c1e65bbe2b4fc16b483e3b0ed66446a7e35656",
     "columns": 25,
     "content_sha256": "3572c7898adc7485e10078346417e4badb365dedf1085ee4b4799a389a202aac",
     "licence": "Open Government Licence - The Corporation of the City of Kitchener",
@@ -168,6 +182,7 @@
     "url": "https://services1.arcgis.com/qAo1OsXi67t7XgmS/arcgis/rest/services/Water_Service_Pipes/FeatureServer"
   },
   "water_valves": {
+    "canonical_sha256": "3be9450024f8b8e6578604ecf6d6c5e6015ed6b978d3d27b227f5a146d7518a2",
     "columns": 45,
     "content_sha256": "cb6ef4ac27d7df018422aaa4d053a7839b3645c2565368c957dea7fbde3ba55b",
     "licence": "Open Government Licence - The Corporation of the City of Kitchener",
@@ -180,6 +195,7 @@
     "url": "https://services1.arcgis.com/qAo1OsXi67t7XgmS/arcgis/rest/services/Water_Valve/FeatureServer"
   },
   "weather_daily": {
+    "canonical_sha256": "d7cfff9616e0e10dea6681757d0415e28766e7381e16c86e312f3f6e2a7c9c17",
     "columns": 33,
     "content_sha256": "fc6d6aecc8f7b15aa5a2e4f075c6c9a869645464ba0763eb64051e303aebdbc6",
     "licence": "Environment and Climate Change Canada Data Licence Agreement",
@@ -192,6 +208,7 @@
     "url": "https://api.weather.gc.ca/collections/climate-daily"
   },
   "weather_hourly": {
+    "canonical_sha256": "a7f861fcef3a5a67b2ef34d683b9729b51a364f5451247052e46f80b71b0a677",
     "columns": 39,
     "content_sha256": "30a6d65e8b2a911a8787e7807db4e7067f6151da858c168808292a197f290d33",
     "licence": "Environment and Climate Change Canada Data Licence Agreement",
