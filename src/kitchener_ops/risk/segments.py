@@ -31,6 +31,17 @@ SNAP_M = 0.1
 TEE_M = 0.5
 
 
+def ranked(df: pd.DataFrame, keys: list[str], ascending: list[bool] | bool = False, decimals: int = 6) -> pd.DataFrame:
+    """``df`` sorted on ``keys`` rounded to ``decimals``, stable, so the order is the same on every platform.
+
+    Customer counts are shares of a pipe's services, so two segments that serve the same customers
+    can differ in the last bits depending on the order numpy summed them in; unrounded, those
+    near-ties flip between library versions. Put an identifier last in ``keys`` to settle exact ties.
+    """
+    rounded = df[keys].reset_index(drop=True).apply(lambda c: c.round(decimals) if pd.api.types.is_float_dtype(c) else c)
+    return df.iloc[rounded.sort_values(keys, ascending=ascending, kind="stable").index]
+
+
 def _paths(geometry: str) -> np.ndarray:
     pts = [p for part in json.loads(geometry)["paths"] for p in part]
     x, y = to_metres(np.array([p[0] for p in pts]), np.array([p[1] for p in pts]))
@@ -147,7 +158,7 @@ class Isolation:
             z = (pd.DataFrame({"seg": seg_edge.to_numpy(), "zone": edge_zone.astype(str).to_numpy(),
                                "len": weights["length_m"].to_numpy()})
                  .groupby(["seg", "zone"])["len"].sum().reset_index()
-                 .sort_values("len").drop_duplicates("seg", keep="last").set_index("seg")["zone"])
+                 .sort_values(["seg", "len", "zone"], kind="stable").drop_duplicates("seg", keep="last").set_index("seg")["zone"])
             label = z.reindex(range(S)).to_numpy()
             same = (label[pairs[:, 0]] == label[pairs[:, 1]]) | pd.isna(label[pairs[:, 0]]) | pd.isna(label[pairs[:, 1]])
             pairs = pairs[same]
@@ -218,7 +229,10 @@ def pipe_consequence(edges: pd.DataFrame, seg_edge: pd.Series, cons: pd.DataFram
     per_edge = cons.loc[seg_edge.to_numpy()].reset_index().assign(pipe_id=edges["pipe_id"].to_numpy())
     per_edge["criticality"] = pd.to_numeric(edges["CRITICALITY"], errors="coerce").to_numpy()
     per_edge["diameter_mm"] = pd.to_numeric(edges["PIPE_SIZE_MM"], errors="coerce").to_numpy()
-    return per_edge.sort_values("customers_out").groupby("pipe_id").last()
+    # Worst = most customers, then most hydrants, then most main shut off; stable so any tie left is
+    # settled by network order, the same on every numpy.
+    worst = ["customers_out", "hydrants_out", "length_m_out"]
+    return ranked(per_edge, worst, ascending=True).groupby("pipe_id").last()
 
 
 def valve_failure(seg_edge: pd.Series, links: pd.DataFrame, cons: pd.DataFrame, weights: pd.DataFrame,
@@ -239,4 +253,5 @@ def valve_failure(seg_edge: pd.Series, links: pd.DataFrame, cons: pd.DataFrame, 
         stuck = max(tot[k], normal)
         rows.append({"valve_id": vid, "segment_a": a, "segment_b": b, "customers_if_stuck": stuck,
                      "extra_customers": stuck - normal})
-    return pd.DataFrame(rows).sort_values("extra_customers", ascending=False, ignore_index=True)
+    return ranked(pd.DataFrame(rows), ["extra_customers", "customers_if_stuck", "valve_id"],
+                  ascending=[False, False, True]).reset_index(drop=True)

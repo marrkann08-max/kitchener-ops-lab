@@ -99,7 +99,7 @@ def risk_section(u: pd.DataFrame) -> list[str]:
     budget_km = 0.10 * r["km"].sum()
 
     def top(col):
-        s = r.sort_values(col, ascending=False)
+        s = G.ranked(r, [col, "segment"], ascending=[False, True])
         return set(s.loc[s["km"].cumsum() <= budget_km, "segment"])
 
     a, b = top("per_km"), top("risk_per_km")
@@ -224,7 +224,7 @@ def build_report(mains, raw_breaks, valves, services, hydrants, log: Callable[[s
                                 .reindex(edges["pipe_id"]).to_numpy()})
                   .assign(street=lambda d: d["road"].map(streets)).dropna(subset=["street"])
                   .groupby("segment")["street"].agg(lambda s: s.mode().iat[0]))
-    worst = cons.sort_values("customers_out", ascending=False).head(10)
+    worst = G.ranked(cons, ["customers_out", "hydrants_out", "length_m_out"]).head(10)
     seg_zone = pd.Series(zone.astype(str).to_numpy()).groupby(se.to_numpy()).agg(lambda z: z.mode().iat[0])
     worst_tbl = worst.assign(street=seg_street.reindex(worst.index).fillna("(unnamed)"),
                              pressure_zone=seg_zone.reindex(worst.index).fillna("")).set_index("street")[

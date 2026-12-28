@@ -158,3 +158,13 @@ def test_road_names_prefer_the_roads_layer():
                            "BREAK_TYPE": "MAIN"})
     names = road_names(roads, breaks)
     assert names["R11"] == "King St W"
+
+
+def test_ranked_settles_near_ties_by_the_last_key_whatever_the_input_order():
+    df = pd.DataFrame({"extra": [30.0, 30.0 + 1e-10, 30.0 - 1e-10, 31.0], "valve_id": [7, 3, 5, 1]},
+                      index=[10, 10, 11, 12])  # repeated labels must not matter either
+    want = [1, 3, 5, 7]
+    for perm in ([0, 1, 2, 3], [3, 2, 1, 0], [2, 0, 3, 1]):
+        got = G.ranked(df.iloc[perm], ["extra", "valve_id"], ascending=[False, True])
+        assert got["valve_id"].tolist() == want
+    assert G.ranked(df, ["extra", "valve_id"], ascending=[False, True], decimals=12)["valve_id"].tolist() == [1, 3, 7, 5]
