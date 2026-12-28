@@ -40,5 +40,7 @@ def test_readme_lists_every_source():
     text = (ROOT / "README.md").read_text(encoding="utf-8")
     words = {15: "Fifteen", 16: "Sixteen", 17: "Seventeen", 18: "Eighteen", 19: "Nineteen", 20: "Twenty"}
     assert f"{words[len(SOURCES)]} public sources" in text
-    table = text.split(f"{words[len(SOURCES)]} public sources", 1)[1].split("\n\n", 2)[1]
-    assert len([r for r in table.splitlines() if r.startswith("|")]) - 2 == len(SOURCES)
+    after = text.split(f"{words[len(SOURCES)]} public sources", 1)[1].splitlines()
+    start = next(i for i, line in enumerate(after) if line.startswith("|"))
+    end = next(i for i in range(start, len(after)) if not after[i].startswith("|"))
+    assert end - start - 2 == len(SOURCES)

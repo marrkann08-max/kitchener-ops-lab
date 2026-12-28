@@ -130,7 +130,8 @@ Across five test windows from 2012 to 2026, the model beats ranking by past brea
 The break model says which mains are likely to break. Asset management needs two more things: what a break shuts off, and what to renew first with a fixed budget.
 
 - **The network as crews see it.** The City's 8,404 valves, each tied to its main, turn 16,487 pipe sections into 6,930 segments that can be shut off on their own. For each one, the graph gives the customers, hydrants and metres of main that lose water while it is closed, including pipes cut off beyond it. A median break shuts off 7 customers; mains carrying a whole area of zone KIT 5 shut off up to 4,500.
-- **Valves worth exercising first.** If the worst single valve sticks, an outage grows by about 4,200 customers, and 31 valves would each add 100 or more. Which valves they are is written to a local file for the City, not published, since it is a list of the network's weak points.
+- **Valves worth exercising first.** If the worst single valve sticks, an outage grows by about 4,200 customers, and 31 valves would each add 100 or more.
+- **Weak points stay off the public record.** Which valves, segments and pipes those are, and each one's exact consequence of failure, is a map of the network's single points of failure. `kops network` writes it to `data/restricted/` (not committed) for the City; the published tables, report and renewal map give sizes, zones and customer bands only, and a test fails if a public table ever ties an exact consequence to a place or an asset id.
 - **Against the City's criticality score.** The City's 0–10 score follows pipe size (AUC 0.92 for the top classes) rather than customers shut off: it measures a main's hydraulic role. This graph measures the other half, customers out of water during a repair, which the AMP tracks as connection-days lost to breaks.
 - **Renewal order matters more than renewal money.** A 20-year simulation (break rates growing with age at rates fitted within install cohorts, renewal at the AMP's $1,515 a metre, winter swings fitted to 21 years of totals) compares priority rules. At $8.3M a year, ranking by the break model has 22% fewer breaks than oldest-first (1,045 against 1,341); at $4M a year it beats oldest-first at $10M. Ranking by risk per dollar has 10% fewer customer outages for 7% more breaks.
 - **The chance of missing the AMP's target** of 9.0 breaks per 100 km in a given year is 37% with no renewal, 20% with oldest-first at $8.3M, and 5% ranking by the break model.
@@ -149,6 +150,9 @@ Yearly energy for about 85 City facilities, 2021–2025, restated at normal weat
 ## Data
 
 Seventeen public sources, downloaded with one command and checked by [an automated report](reports/data-quality.md).
+
+<details>
+<summary>The seventeen sources, their publishers, rows and dates</summary>
 
 | Source | Publisher | Rows | Covers |
 | --- | --- | ---: | --- |
@@ -169,6 +173,8 @@ Seventeen public sources, downloaded with one command and checked by [an automat
 | Hourly weather, Kitchener-Waterloo airport | Environment and Climate Change Canada | 146,192 | Apr 2010 – today |
 | Monthly climate, every Ontario station (heating degree days for the provincial energy panel) | Environment and Climate Change Canada | 12,640 | 2020 onward |
 | Canadian Geographical Names (locating the cities in the energy file) | Natural Resources Canada | 1,085 | current |
+
+</details>
 
 ### What the data already shows
 
@@ -227,11 +233,16 @@ Downloads are cached in `data/raw/`. `data/manifest.json` is committed: it recor
 
 ## How the pipeline is built
 
+<details>
+<summary>Paging, weather stitching, backtest guards, energy columns, phone records</summary>
+
 - **ArcGIS layers** are read page by page in object-ID order, then the row count is checked against the server's total, so a dropped page fails loudly instead of silently shrinking the data.
 - **Weather** comes from three airport stations that replaced one another (1970, 2002, 2010). Their records are stitched into one daily series, preferring the newest station where they overlap.
 - **What the backtests guard against, and what they don't.** Each demand forecast is issued `horizon` days before its day: its features, its model's training targets and its interval's calibration errors all end on that issue date, and a test changes all later data and checks the forecast does not move. Pipe features use only breaks before each snapshot date, and pipe models are trained only on windows that closed before the test window. Two limits remain: the demand model's settings were first tuned while looking at test years (`kops select` finds that moved scores by at most 1.4 points), and the pipe inventory lists only mains that survive today (bounded above).
 - **Energy** comes from Ontario's yearly public-sector reports, under stable column names, because the source column names change between years. Kitchener's facilities are benchmarked on their own and against every other municipality's.
 - **Phone queue** records in the City's file run together with no line breaks. They are parsed by pattern; exact duplicates are collapsed and the three dates with conflicting copies are dropped.
+
+</details>
 
 ## Disclaimer
 
