@@ -3,6 +3,7 @@
   "breaks_known_through": "2026-12-08",
   "window_start": "2026-12-09",
   "window_end": "2029-12-08",
+  "scored_from": "2026-12-28",
   "pipes": 16234,
   "km": 940.5,
   "expected_breaks": {

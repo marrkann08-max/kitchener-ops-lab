@@ -8,7 +8,7 @@ The per-pipe forecast is a ranking of the network's weak points, so it is kept i
 
 `570280cac814a53df6cf5cb09094e3745a79851203837da860382082e578f689`
 
-Expected breaks over the window: 195 (break model) and 260 (readable GLM).
+Expected breaks over the window: 195 (break model) and 260 (readable GLM). Only breaks dated from 2026-12-28 count: the day after the record was committed, so no break that had already happened when the forecast was frozen can help it.
 
 ## Score so far
 
