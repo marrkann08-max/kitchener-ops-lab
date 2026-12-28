@@ -6,7 +6,7 @@
 
 **Forecasting, risk and benchmarking models for City of Kitchener operations, built only on public open data.**
 
-**[Results page](https://marrkann08-max.github.io/kitchener-ops-lab/)** · [Two-page brief (PDF)](https://github.com/marrkann08-max/kitchener-ops-lab/raw/main/reports/brief.pdf) · [Model cards](MODEL_CARDS.md) · [Pilot proposal](PILOT_PROPOSAL.md) · [Full reports](reports/)
+**[Results page](https://marrkann08-max.github.io/kitchener-ops-lab/)** · [Two-page brief (PDF)](https://github.com/marrkann08-max/kitchener-ops-lab/raw/main/reports/brief.pdf) · [Model cards](MODEL_CARDS.md) · [Full reports](reports/)
 
 <a href="https://marrkann08-max.github.io/kitchener-ops-lab/#overview"><img src="docs/video-thumb.jpg" width="49%" alt="Play the one-minute overview video"></a>
 <a href="https://marrkann08-max.github.io/kitchener-ops-lab/"><img src="docs/screenshot-wide.png" width="49%" alt="The results page: call forecast, staffing gap, water main risk, renewal planner and energy benchmarks"></a>
