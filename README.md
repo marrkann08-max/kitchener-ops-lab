@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/marrkann08-max/kitchener-ops-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/marrkann08-max/kitchener-ops-lab/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/marrkann08-max/kitchener-ops-lab)](https://github.com/marrkann08-max/kitchener-ops-lab/releases)
+[![PyPI](https://img.shields.io/pypi/v/kitchener-ops)](https://pypi.org/project/kitchener-ops/)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)](https://pypi.org/project/kitchener-ops/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/marrkann08-max/kitchener-ops-lab/blob/main/LICENSE)
 
 **Forecasting, risk and benchmarking models for City of Kitchener operations, built only on public open data.**
@@ -22,6 +24,9 @@
 ### Try it in five minutes
 
 ```sh
+pip install kitchener-ops        # the package alone, from PyPI
+
+# or the full project, to rebuild every result:
 git clone https://github.com/marrkann08-max/kitchener-ops-lab.git && cd kitchener-ops-lab
 python -m venv .venv && . .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -e .
