@@ -70,6 +70,15 @@ def network_section(edges, nodes, valves, links, cons, pc, w) -> list[str]:
 RESTRICTED = Path("data/restricted")  # not committed: asset-level weak points stay with whoever runs the model
 
 
+PLAN_YEARS = 5  # years of each plan the site's map shows
+CUSTOMER_BANDS = ([-1, 9.5, 99.5, 999.5, float("inf")], ["under 10", "10 to 99", "100 to 999", "1,000 or more"])
+
+
+def customer_band(customers: pd.Series) -> pd.Series:
+    """Customers out per break as a band: enough to compare segments, not a list of exact weak points."""
+    return pd.cut(customers, CUSTOMER_BANDS[0], labels=CUSTOMER_BANDS[1]).astype(str)
+
+
 def valve_section(vf: pd.DataFrame, valves: pd.DataFrame, n_customers: float) -> list[str]:
     bad = vf[vf["extra_customers"] >= 100]
     bands = pd.cut(vf["extra_customers"], [-1, 0, 99, 299, 999, float("inf")],
@@ -226,8 +235,11 @@ def build_report(mains, raw_breaks, valves, services, hydrants, log: Callable[[s
                   .groupby("segment")["street"].agg(lambda s: s.mode().iat[0]))
     worst = G.ranked(cons, ["customers_out", "hydrants_out", "length_m_out"]).head(10)
     seg_zone = pd.Series(zone.astype(str).to_numpy()).groupby(se.to_numpy()).agg(lambda z: z.mode().iat[0])
-    worst_tbl = worst.assign(street=seg_street.reindex(worst.index).fillna("(unnamed)"),
-                             pressure_zone=seg_zone.reindex(worst.index).fillna("")).set_index("street")[
+    worst_named = worst.assign(street=seg_street.reindex(worst.index).fillna("(unnamed)"),
+                               pressure_zone=seg_zone.reindex(worst.index).fillna(""))
+    # Public: how large the worst shutdowns are and in which zone, not where they are. The named list is
+    # a map of single points of failure, so it goes to RESTRICTED with the other asset-level tables.
+    worst_tbl = worst_named.assign(rank=range(1, len(worst_named) + 1)).set_index("rank")[
         ["pressure_zone", "customers_out", "own_customers", "hydrants_out", "length_m_out"]]
     out = [
         "# Water network: what a break shuts off, and what renewal order buys",
@@ -244,7 +256,9 @@ def build_report(mains, raw_breaks, valves, services, hydrants, log: Callable[[s
         "",
         f"The largest figures come from mains that carry a whole area of zone {worst_tbl['pressure_zone'].iat[0]}: "
         "nearly none of their customers are on the segment itself. Which side keeps water depends on where the zone's "
-        "supply enters, which is not published, so read these as single points of failure rather than exact counts.",
+        "supply enters, which is not published, so read these as single points of failure rather than exact counts. "
+        "For that reason the segments are not named here: `kops network` writes the named list, and every pipe's and "
+        f"segment's consequence of failure, to `{RESTRICTED.as_posix()}/`, which is not committed, for the City to use.",
         "",
         *valve_section(vf, placed, w["customers"].sum()),
         *risk_section(u),
@@ -267,13 +281,21 @@ def build_report(mains, raw_breaks, valves, services, hydrants, log: Callable[[s
     lines = pd.DataFrame({"segment": road, "x0": edges["x0"] - ox, "y0": edges["y0"] - oy,
                           "x1": edges["x1"] - ox, "y1": edges["y1"] - oy}).round(0).dropna(subset=["segment"])
     u = u.assign(street=u["segment"].map(streets).fillna(""))
+    real = cons[cons["own_length_m"] > 0]
     tables = {
-        "network_segments": cons,
-        # Public: outage sizes only. The valve and segment identifiers go to RESTRICTED (see write_report).
+        # Public tables carry sizes, bands and plans; anything tying an exact consequence of failure to a
+        # place or an asset id goes to RESTRICTED (see write_report).
+        "network_summary": pd.DataFrame({"segments": [len(real)], "median_customers": [real["own_customers"].median()]}),
         "network_valves": vf.head(500)[["customers_if_stuck", "extra_customers"]].reset_index(drop=True),
+        "renewal_candidates": u.drop(columns="customers_per_break").assign(
+            customers_band=customer_band(u["customers_per_break"])),
+        "renewal_plans": R.first_years(u, budgets, PLAN_YEARS),
         "restricted/network_valves": vf,
-        "network_pipe_consequence": pc[["customers_out", "hydrants_out", "length_m_out", "criticality", "diameter_mm"]],
-        "renewal_candidates": u,
+        "restricted/network_segments": cons,
+        "restricted/network_worst_segments": worst_named,
+        "restricted/network_pipe_consequence": pc[["customers_out", "hydrants_out", "length_m_out", "criticality",
+                                                    "diameter_mm"]],
+        "restricted/renewal_candidates": u,
         "renewal_budget_curve": curve,
         "network_map_lines": lines.astype({c: "int64" for c in ("x0", "y0", "x1", "y1")}),
     }

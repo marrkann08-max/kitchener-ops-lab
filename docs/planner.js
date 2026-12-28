@@ -109,7 +109,7 @@
     const seg = nearest(e.clientX - r.left, e.clientY - r.top);
     if (seg < 0) { tip.style.opacity = 0; return; }
     const rows = [["Renewed in year", year.get(seg) + 1], ["Length", num(S.km[seg] * 1000) + " m"],
-      ["Expected breaks a year", num(S.rate[seg], 2)], ["Customers out per break", num(S.customers[seg])],
+      ["Expected breaks a year", num(S.rate[seg], 2)], ["Customers out per break", S.customers[seg] || "–"],
       ["Installed", S.installed[seg] || "–"], ["Cost", "$" + num(S.cost[seg] / 1e6, 2) + "M"]];
     tip.innerHTML = `<div class="t">${esc(S.street[seg] || "Unnamed street")}</div>` +
       rows.map(([k, v]) => `<div class="row"><b>${esc(v)}</b><span>${esc(k)}</span></div>`).join("");

@@ -81,3 +81,22 @@ def test_a_week_missing_a_published_day_is_left_out_of_weekly_error(tmp_path):
     assert [w["week"] for w in data["weekly"]] == ["2024-01-08", "2024-01-15", "2024-01-22"]
     weeks = demand.drop(demand.index[:7]).iloc[:21]
     assert data["weekly_wape"] == abs(weeks["mean"] - weeks["actual"]).sum() / weeks["actual"].sum()
+
+
+def test_planner_map_uses_the_published_plans_and_customer_bands(tmp_path):
+    from kitchener_ops.site import NETWORK_RULES
+
+    pd.DataFrame({"segment": ["a", "b"], "renewable": [True, True], "km": [1.0, 2.0], "rate": [0.5, 0.2],
+                  "installed": [1960.0, np.nan], "cost": [1e6, 2e6], "street": ["King St", ""],
+                  "customers_band": ["100 to 999", "under 10"]}).to_csv(tmp_path / "renewal_candidates.csv")
+    pd.DataFrame({"segment": ["a", "b"], "x0": [0, 5], "y0": [0, 5], "x1": [5, 9], "y1": [5, 9]}).to_csv(
+        tmp_path / "network_map_lines.csv", index=False)
+    curve = pd.DataFrame([{"budget_m": b, "strategy": r, "chance_over_target": 0.1, "breaks": 1.0,
+                           "customer_outages": 10.0, "km_renewed": 1.0} for b in (0.0, 2.0) for r in NETWORK_RULES])
+    curve.to_csv(tmp_path / "renewal_budget_curve.csv")
+    pd.DataFrame({"strategy": ["risk", "risk", "oldest"], "budget_m": [2.0, 2.0, 2.0], "candidate": [0, 1, 0],
+                  "year": [0, 9, 2]}).to_csv(tmp_path / "renewal_plans.csv", index=False)
+    m = site.map_data(tmp_path)
+    assert m["segments"]["customers"] == ["100 to 999", "under 10"]
+    assert m["plans"]["risk"] == [[], [[0, 0]]]  # year 9 is past the map's five years
+    assert m["plans"]["oldest"] == [[], [[0, 2]]] and m["plans"]["likelihood"] == [[], []]

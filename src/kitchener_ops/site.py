@@ -6,6 +6,7 @@ import json
 import math
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 from .demand.metrics import interval_scores, point_scores
@@ -101,9 +102,8 @@ def network_data(folder: Path = TABLE_DIR) -> dict | None:
     if not (folder / "renewal_budget_curve.csv").exists():
         return None
     curve = load_table("renewal_budget_curve", folder)
-    segs = load_table("network_segments", folder)
+    summary = load_table("network_summary", folder).iloc[0]
     valves = load_table("network_valves", folder)
-    real = segs[segs["own_length_m"] > 0]
     budgets = sorted(curve["budget_m"].unique())
     piv = curve.pivot(index="budget_m", columns="strategy", values="chance_over_target").reindex(budgets)
     brk = curve.pivot(index="budget_m", columns="strategy", values="breaks").reindex(budgets)
@@ -112,8 +112,8 @@ def network_data(folder: Path = TABLE_DIR) -> dict | None:
         "budgets": [_clean(float(b)) for b in budgets],
         "series": [{"key": k, "name": v, "values": [_clean(float(x)) for x in piv[k]],
                     "breaks": [_clean(float(x)) for x in brk[k]]} for k, v in NETWORK_RULES.items()],
-        "segments": int(len(real)),
-        "median_customers": _clean(float(real["own_customers"].median())),
+        "segments": int(summary["segments"]),
+        "median_customers": _clean(float(summary["median_customers"])),
         "valves_100": int((valves["extra_customers"] >= 100).sum()),
         "reference_budget": _clean(float(ref)),
         "none": _clean(float(piv.iloc[0].mean())),
@@ -155,11 +155,9 @@ PLAN_YEARS = 5
 def map_data(folder: Path = TABLE_DIR) -> dict | None:
     """Pipe lines, renewal candidates and the first years of every rule's plan at every budget, for the planner map.
 
-    Plans come from the same ``greedy_plan`` the network report simulates, so the map and the
-    numbers beside it agree.
+    Plans are the ones the network report simulated (``renewal_plans``), so the map and the numbers
+    beside it agree; they were ranked on exact customer counts, which the public tables give only as bands.
     """
-    from .risk.renewal import greedy_plan
-
     if not (folder / "network_map_lines.csv").exists():
         return None
     u = load_table("renewal_candidates", folder)
@@ -168,12 +166,11 @@ def map_data(folder: Path = TABLE_DIR) -> dict | None:
     idx = {seg: i for i, seg in reversed(list(enumerate(u["segment"])))}  # first row per segment
     lines = lines[lines["segment"].isin(idx)]
     budgets = sorted(curve["budget_m"].unique())
-    plans = {}
-    for rule in NETWORK_RULES:
-        plans[rule] = []
-        for b in budgets:
-            plan = greedy_plan(u, rule, b * 1e6, PLAN_YEARS) if b > 0 else [-1] * len(u)
-            plans[rule].append([[int(j), int(y)] for j, y in enumerate(plan) if y >= 0])
+    planned = load_table("renewal_plans", folder)
+    planned = planned[planned["year"] < PLAN_YEARS]
+    plans = {rule: [[[int(j), int(y)] for j, y in planned.loc[(planned["strategy"] == rule)
+                                                           & np.isclose(planned["budget_m"], b), ["candidate", "year"]]
+                     .itertuples(index=False)] for b in budgets] for rule in NETWORK_RULES}
     piv = {k: curve.pivot(index="budget_m", columns="strategy", values=k).reindex(budgets)
            for k in ("chance_over_target", "breaks", "customer_outages", "km_renewed")}
     return {
@@ -181,7 +178,7 @@ def map_data(folder: Path = TABLE_DIR) -> dict | None:
         "rules": [{"key": k, "name": v} for k, v in NETWORK_RULES.items()],
         "segments": {"street": u["street"].fillna("").tolist(), "km": [_clean(float(v)) for v in u["km"]],
                      "rate": [_clean(float(v)) for v in u["rate"]],
-                     "customers": [_clean(float(v)) for v in u["customers_per_break"]],
+                     "customers": u["customers_band"].fillna("").tolist(),
                      "installed": [None if pd.isna(v) else int(v) for v in u["installed"]],
                      "renewable": [bool(v) for v in u["renewable"]], "cost": [_clean(float(v)) for v in u["cost"]]},
         "lines": [v for row in zip(lines["segment"].map(idx), lines["x0"], lines["y0"], lines["x1"], lines["y1"])

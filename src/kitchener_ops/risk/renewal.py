@@ -158,6 +158,17 @@ def greedy_plan(u: pd.DataFrame, strategy: str, budget: float, years: int = HORI
     return plan
 
 
+def first_years(u: pd.DataFrame, budgets, years: int) -> pd.DataFrame:
+    """Every strategy's plan for its first ``years`` at every budget: candidate row and renewal year.
+
+    Built where the exact customer counts are available, so the published map can show the risk
+    rule's plan without publishing the counts it ranks on.
+    """
+    rows = [(strategy, b / 1e6, j, y) for strategy in STRATEGIES for b in budgets if b > 0
+            for j, y in enumerate(greedy_plan(u, strategy, b, years)) if y >= 0]
+    return pd.DataFrame(rows, columns=["strategy", "budget_m", "candidate", "year"])
+
+
 def calibration(u: pd.DataFrame, breaks: pd.DataFrame, last_year: int, years: int = 5) -> float:
     """Ratio of breaks per year actually recorded on today's pipes over the last full ``years`` to the model's rate."""
     b = breaks[breaks["pipe_id"].notna() & breaks["date"].dt.year.between(last_year - years + 1, last_year)]
