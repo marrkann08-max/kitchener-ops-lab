@@ -47,7 +47,7 @@ ignore = ["B905"]
 
 [tool.hatch.build.targets.sdist]
 # Code, tests and the result tables the tests check; the site (docs/) and data are not packaged.
-include = ["src", "tests", "reports", "data/manifest.json", "README.md", "MODEL_CARDS.md", "LICENSE", "CHANGELOG.md", "CITATION.cff",
+include = ["src", "tests", "reports", "data/manifest.json", "README.md", "MODEL_CARDS.md", "PILOT_PROPOSAL.md", "LICENSE", "CHANGELOG.md", "CITATION.cff",
            "requirements.lock"]
 
 [tool.coverage.run]
