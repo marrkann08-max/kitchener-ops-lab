@@ -75,6 +75,27 @@ Chance that a year misses the target, by budget ($M a year) and rule:
 
 **How close is a simple rule to the best plan?** The linear relaxation of the full multi-year programme (every segment, every year, the budget each year) bounds what any plan could avoid. At $8.3M, ranking by the break model reaches 99.94% of that bound for breaks and ranking by risk per dollar 99.95% for customer outages. Without crew, corridor or road-work constraints, ordering by benefit per dollar is all but optimal; those constraints are where a solver would earn its keep.
 
+### How much the conclusions depend on the assumptions
+
+The simulation rests on fitted growth rates, one cost per metre, a calibration factor and a guess at how renewed mains behave. Each was pushed both ways and the comparison rerun at $8.3M a year over 20 years. Scoring the plans on the model's own rates would grade the model against itself, so in the last two rows the plans still use the model's rates but are scored in worlds where age matters more than the model thinks: each segment's true rate per km is half or all the model's rates reassigned oldest-first. In the last row oldest-first is right by construction:
+
+| | breaks, oldest first | breaks, break model | fewer breaks | risk rule: fewer outages | chance a year misses target, oldest first | same, break model |
+|---|---:|---:|---:|---:|---:|---:|
+| as published | 1,341 | 1,045 | 22% | 10% | 20% | 5% |
+| break rates grow half as fast | 1,233 | 971 | 21% | 9% | 13% | 4% |
+| break rates grow 1.5 times as fast | 1,469 | 1,127 | 23% | 10% | 30% | 7% |
+| one growth rate for every material | 1,426 | 1,110 | 22% | 10% | 26% | 7% |
+| renewal costs 30% less | 1,225 | 916 | 25% | 10% | 12% | 3% |
+| renewal costs 30% more | 1,403 | 1,128 | 20% | 9% | 24% | 7% |
+| starting break rates 20% lower | 1,074 | 837 | 22% | 9% | 5% | 1% |
+| starting break rates 20% higher | 1,607 | 1,252 | 22% | 10% | 40% | 14% |
+| renewed mains break 3 times the new-PVC rate | 1,355 | 1,059 | 22% | 8% | 21% | 5% |
+| year-to-year swings 1.5 times wider | 1,341 | 1,045 | 22% | 10% | 25% | 10% |
+| true risk half the model's, half by age | 1,212 | 1,175 | 3% | 7% | 11% | 9% |
+| true risk follows age alone | 1,082 | 1,308 | -21% | 6% | 6% | 17% |
+
+With the model's rates as the truth, ranking by the break model beats oldest-first under every change tested, by 20% to 25% fewer breaks (22% as published). The smallest lead is when renewal costs 30% more. If half of the true risk follows age instead, the model's plan still has 3% fewer breaks; only in a world where risk follows age alone does oldest-first win (21% more breaks for the model's plan). So the benefit rests on the model ranking pipes better than age does. The backtests are the evidence that it does (it catches about half of breaks in its riskiest tenth, age about a quarter), and the frozen forecast is the clean test. Ranking by risk per dollar cuts customer outages by 8% to 10% against the break model. The absolute numbers of breaks move a lot with the assumptions, so the simulation supports choosing a ranking rule more firmly than it supports any single forecast of breaks.
+
 ## Limitations
 
 - No hydraulics: the graph knows which pipes connect, not how much water they carry, so it cannot see a trunk main's role in keeping pressure up elsewhere. The City's criticality score covers that.

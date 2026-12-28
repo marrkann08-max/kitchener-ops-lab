@@ -123,6 +123,53 @@ def risk_section(u: pd.DataFrame) -> list[str]:
     ]
 
 
+def sensitivity_section(sens: pd.DataFrame) -> list[str]:
+    model_world = sens[~sens["assumption"].isin([label for label, _ in R.AGE_WORLDS])]
+    base, rest = model_world.iloc[0], model_world.iloc[1:]
+    lo, hi = model_world["fewer_breaks"].min(), model_world["fewer_breaks"].max()
+    always = bool((model_world["fewer_breaks"] > 0).all())
+    risk_lo, risk_hi = model_world["fewer_outages_risk"].min(), model_world["fewer_outages_risk"].max()
+    worst = rest.loc[rest["fewer_breaks"].idxmin()]
+    half, age = (sens.set_index("assumption").at[label, "fewer_breaks"] for label, _ in R.AGE_WORLDS)
+    table = sens.set_index("assumption")[["breaks_oldest", "breaks_model", "fewer_breaks", "fewer_outages_risk",
+                                          "miss_target_oldest", "miss_target_model"]].rename(columns={
+        "breaks_oldest": "breaks, oldest first", "breaks_model": "breaks, break model",
+        "fewer_breaks": "fewer breaks", "fewer_outages_risk": "risk rule: fewer outages",
+        "miss_target_oldest": "chance a year misses target, oldest first",
+        "miss_target_model": "same, break model"})
+    table.index.name = None
+    return [
+        "### How much the conclusions depend on the assumptions",
+        "",
+        f"The simulation rests on fitted growth rates, one cost per metre, a calibration factor and a guess at how "
+        f"renewed mains behave. Each was pushed both ways and the comparison rerun at ${REFERENCE_BUDGET / 1e6:.1f}M a "
+        "year over 20 years. Scoring the plans on the model's own rates would grade the model against itself, so in "
+        "the last two rows the plans still use the model's rates but are scored in worlds where age matters more than "
+        "the model thinks: each segment's true rate per km is half or all the model's rates reassigned oldest-first. "
+        "In the last row oldest-first is right by construction:",
+        "",
+        *_md(table, {"breaks, oldest first": ",.0f", "breaks, break model": ",.0f", "fewer breaks": ".0%",
+                     "risk rule: fewer outages": ".0%", "chance a year misses target, oldest first": ".0%",
+                     "same, break model": ".0%"}),
+        "",
+        (f"With the model's rates as the truth, ranking by the break model beats oldest-first under every change tested, "
+         f"by {lo:.0%} to {hi:.0%} fewer "
+         f"breaks ({base['fewer_breaks']:.0%} as published). " if always else
+         f"With the model's rates as the truth, ranking by the break model does not beat oldest-first under every "
+         f"change: {lo:.0%} to {hi:.0%}. ")
+        + f"The smallest lead is when {worst['assumption']}. "
+        f"If half of the true risk follows age instead, the model's plan still has {half:.0%} fewer breaks; only in a "
+        f"world where risk follows age alone does oldest-first win ({-age:.0%} more breaks for the model's plan). So the "
+        "benefit rests on the model ranking pipes better than age does. The backtests are the evidence that it does (it "
+        "catches about half of breaks in its riskiest tenth, age about a quarter), and the frozen forecast is the clean "
+        "test. "
+        f"Ranking by risk per dollar cuts customer outages by {risk_lo:.0%} to {risk_hi:.0%} against the break model. "
+        "The absolute numbers of breaks move a lot with the assumptions, so the simulation supports choosing a "
+        "ranking rule more firmly than it supports any single forecast of breaks.",
+        "",
+    ]
+
+
 def renewal_section(u: pd.DataFrame, curve: pd.DataFrame, info: dict) -> list[str]:
     c = curve.set_index(["budget_m", "strategy"])
     ref = round(REFERENCE_BUDGET / 1e6, 1)
@@ -221,6 +268,8 @@ def build_report(mains, raw_breaks, valves, services, hydrants, log: Callable[[s
     budgets = sorted(set(BUDGETS) | {round(REFERENCE_BUDGET / 1e5) * 1e5})
     curve = R.budget_curve(u, budgets, network_km, cv)
     ref = round(REFERENCE_BUDGET / 1e5) * 1e5
+    log("sensitivity")
+    sens = R.sensitivity(u, ref, network_km, cv)
     log("LP bound")
     gap_b = R.plan_benefit(u, R.greedy_plan(u, "likelihood", ref)) / R.lp_bound(u, ref)
     gap_o = (R.plan_benefit(u, R.greedy_plan(u, "risk", ref), objective="customer_outages")
@@ -263,6 +312,7 @@ def build_report(mains, raw_breaks, valves, services, hydrants, log: Callable[[s
         *valve_section(vf, placed, w["customers"].sum()),
         *risk_section(u),
         *renewal_section(u, curve, info),
+        *sensitivity_section(sens),
         "## Limitations",
         "",
         "- No hydraulics: the graph knows which pipes connect, not how much water they carry, so it cannot see a "
@@ -297,6 +347,7 @@ def build_report(mains, raw_breaks, valves, services, hydrants, log: Callable[[s
                                                     "diameter_mm"]],
         "restricted/renewal_candidates": u,
         "renewal_budget_curve": curve,
+        "renewal_sensitivity": sens,
         "network_map_lines": lines.astype({c: "int64" for c in ("x0", "y0", "x1", "y1")}),
     }
     return "\n".join(out), tables
