@@ -48,8 +48,14 @@ def cmd_verify(args) -> int:
 # simulation tables, the site reads every report's tables, and the headlines read the final tables.
 REPRODUCE_ORDER = ("check", "select", "simulate", "forecast", "risk", "benchmark", "network", "energy", "brief", "site",
                    "headlines")
+# --quick leaves out the slow demand steps (about 4 hours together) and reuses their committed result tables.
+SLOW = ("select", "simulate", "forecast")
 READS = {"forecast": ("select", "simulate"), "site": ("forecast", "risk", "network", "energy", "simulate"),
          "headlines": ("network", "simulate", "forecast")}
+
+
+def reproduce_steps(quick: bool = False) -> tuple[str, ...]:
+    return tuple(name for name in REPRODUCE_ORDER if not (quick and name in SLOW))
 
 
 def cmd_reproduce(args) -> int:
@@ -62,7 +68,9 @@ def cmd_reproduce(args) -> int:
     steps = {"check": cmd_check, "select": cmd_select, "simulate": lambda a: cmd_simulate(argparse.Namespace(
         checks_only=False)), "forecast": cmd_forecast, "risk": cmd_risk, "benchmark": cmd_benchmark,
         "network": cmd_network, "energy": cmd_energy, "brief": cmd_brief, "site": cmd_site, "headlines": cmd_headlines}
-    steps = [(name, steps[name]) for name in REPRODUCE_ORDER]
+    steps = [(name, steps[name]) for name in reproduce_steps(args.quick)]
+    if args.quick:
+        print(f"kops reproduce --quick: skipping {', '.join(SLOW)}; their result tables in reports/data are reused")
     for name, step in steps:
         print(f"== kops {name}")
         if step(args):
@@ -201,6 +209,8 @@ def main(argv: list[str] | None = None) -> int:
     r = sub.add_parser("reproduce", help="verify the data, then rebuild every report and the site (about 4 to 5 hours)")
     r.add_argument("--fetch", action="store_true", help="download any missing sources first")
     r.add_argument("--allow-changed", action="store_true", help="go on even if the data differs from the manifest")
+    r.add_argument("--quick", action="store_true",
+                   help="skip the slow demand steps (select, simulate, forecast) and reuse their tables: about 5 minutes")
     r.set_defaults(func=cmd_reproduce)
     sub.add_parser("check", help="write the data quality report").set_defaults(func=cmd_check)
     sub.add_parser("headlines", help="print the headline figures the README and brief quote, from reports/data"
