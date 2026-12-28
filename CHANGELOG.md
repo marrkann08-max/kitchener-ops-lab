@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- **Staffing planner** on the results page: enter a day's calls, handle time and service target, and see the workload floor, the Erlang C staffing and an estimate calibrated on the City's queue simulation. Its Erlang C is tested against the Python model.
+- **`kops reproduce --quick`** rebuilds every report, the site and the headline figures in about 5 minutes, reusing the committed tables of the three slow demand steps.
+- **[PILOT_PROPOSAL.md](PILOT_PROPOSAL.md)**: a 90-day plan for testing the models on the City's own records.
+- A logo drawn from Kitchener's water mains, a section menu on the results page, and a shorter README first screen.
+- The results page now scores weekly error on complete weeks with every day published, as the report does (calls: 5.5%).
+
 ## 0.1.0 (2026-12-27)
 
 First release. The GitHub release carries the package, a snapshot of the exact data the published results were built from (`kops fetch --snapshot v0.1.0`), and the two-page brief.
