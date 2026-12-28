@@ -7,20 +7,20 @@ from kitchener_ops import headlines
 
 ROOT = Path(__file__).resolve().parents[1]
 QUOTED_IN = {
-    "breaks fewer than oldest-first": ["README.md", "reports/brief.md", "MODEL_CARDS.md"],
-    "breaks, model against oldest-first": ["README.md", "reports/brief.md"],
+    "breaks fewer than oldest-first": ["README.md", "RESULTS.md", "reports/brief.md", "MODEL_CARDS.md"],
+    "breaks, model against oldest-first": ["RESULTS.md", "reports/brief.md"],
     "chance a year misses the target": ["reports/brief.md"],
-    "risk rule trade-off": ["README.md", "reports/brief.md", "MODEL_CARDS.md"],
+    "risk rule trade-off": ["RESULTS.md", "reports/brief.md", "MODEL_CARDS.md"],
     "simulated drop in agents": ["reports/brief.md"],
-    "simulated shortfall since 2022": ["README.md", "reports/brief.md", "MODEL_CARDS.md"],
-    "simulated margin before 2022": ["README.md"],
-    "Erlang C shortfall since 2022": ["README.md", "reports/brief.md"],
+    "simulated shortfall since 2022": ["README.md", "RESULTS.md", "reports/brief.md", "MODEL_CARDS.md"],
+    "simulated margin before 2022": ["RESULTS.md"],
+    "Erlang C shortfall since 2022": ["README.md", "RESULTS.md", "reports/brief.md"],
     "Erlang C against the simulation": ["reports/brief.md"],
-    "simulated drop, exact": ["README.md", "MODEL_CARDS.md"],
-    "energy above peers": ["README.md"],
+    "simulated drop, exact": ["RESULTS.md", "MODEL_CARDS.md"],
+    "energy above peers": ["RESULTS.md"],
     "call forecast error, day and week": ["reports/brief.md"],
-    "call forecast weekly error": ["README.md"],
-    "tuning effect on demand scores": ["README.md", "reports/demand-forecast.md"],
+    "call forecast weekly error": ["RESULTS.md"],
+    "tuning effect on demand scores": ["RESULTS.md", "reports/demand-forecast.md"],
 }
 FIGURES = headlines.compute(ROOT / "reports" / "data")
 
