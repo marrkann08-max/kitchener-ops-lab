@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 (2026-12-27)
 
 - **Staffing planner** on the results page: enter a day's calls, handle time and service target, and see the workload floor, the Erlang C staffing and an estimate calibrated on the City's queue simulation. Its Erlang C is tested against the Python model.
 - **`kops reproduce --quick`** rebuilds every report, the site and the headline figures in about 5 minutes, reusing the committed tables of the three slow demand steps.

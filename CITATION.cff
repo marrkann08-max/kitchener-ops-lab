@@ -15,7 +15,7 @@ type: software
 license: MIT
 repository-code: "https://github.com/marrkann08-max/kitchener-ops-lab"
 url: "https://marrkann08-max.github.io/kitchener-ops-lab/"
-version: 0.1.0
+version: 0.2.0
 date-released: 2026-12-27
 keywords:
   - open data

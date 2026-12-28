@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "kitchener-ops"
-version = "0.1.0"
+version = "0.2.0"
 description = "Forecasting, risk and benchmarking models for City of Kitchener operations, built on public open data."
 readme = "README.md"
 license = "MIT"
