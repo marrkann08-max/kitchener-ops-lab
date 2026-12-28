@@ -110,6 +110,9 @@
   .planner-stat span { color: var(--text-secondary); }
   .planner-stat b { font-variant-numeric: tabular-nums; font-size: 18px; }
   .planner-side tr.on td { font-weight: 600; }
+  .overview { margin: 20px 0 4px; }
+  .overview video { display: block; width: 100%; max-width: 760px; height: auto; aspect-ratio: 16 / 9;
+                    border-radius: 12px; background: #06110e; border: 1px solid var(--border, rgba(127,127,127,.25)); }
 </style>
 </head>
 <body>
@@ -123,9 +126,17 @@
       <a href="brief.html">Two-page brief</a>
       <a href="https://github.com/marrkann08-max/kitchener-ops-lab/raw/main/reports/brief.pdf">Brief (PDF)</a>
       <a href="https://github.com/marrkann08-max/kitchener-ops-lab/tree/main/reports">Full reports</a>
+      <a href="#overview">Video (1 min)</a>
       <button class="theme" id="theme" type="button" aria-label="Switch colour theme">Theme: auto</button>
     </div>
   </header>
+
+  <section id="overview" class="overview" aria-label="One-minute overview video">
+    <video controls preload="none" playsinline poster="video-poster.jpg" width="1280" height="720">
+      <source src="video.mp4" type="video/mp4">
+      <a href="video.mp4">Download the one-minute overview (MP4)</a>
+    </video>
+  </section>
 
   <nav class="sections" aria-label="Sections">
     <a href="#calls">Calls</a><a href="#staffing">Staffing planner</a><a href="#demand">Service requests</a>
