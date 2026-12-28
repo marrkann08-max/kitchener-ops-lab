@@ -100,10 +100,12 @@ This is an *inverse* estimate. It reads staffing from outcomes, and it does not 
 
 - Ranking by the break model has 22% fewer breaks than oldest-first.
 - Ranking by risk per dollar has 10% fewer customer outages for 7% more breaks.
+- **Sensitivity** ([water-network.md](reports/water-network.md#how-much-the-conclusions-depend-on-the-assumptions)). With growth rates halved or raised by half, one growth rate for every material, costs ±30%, starting rates ±20%, renewed mains breaking three times as often and wider yearly swings, the break model's ranking keeps 20% to 25% fewer breaks than oldest-first.
+- The lead depends on the ranking being right. Scored in a world where half the true risk follows age, the model's plan still has 3% fewer breaks; where risk follows age alone, oldest-first wins. The backtests (the model catches about half of breaks in its riskiest tenth, age about a quarter) and the frozen forecast are the evidence on which world Kitchener is in.
 
 **Limits.**
-- Every result is an expected value from the break model.
-- The age growth rates are fitted, not known.
+- Every result is an expected value from the break model, so how good the plan is depends on how good its ranking is (above).
+- The age growth rates are fitted, not known; the sensitivity table shows how much that matters.
 - Cost is one average per metre.
 - There are no hydraulics: the model knows which pipes connect, not how much water they carry.
 - Supply points are assumed.

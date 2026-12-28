@@ -41,6 +41,11 @@ def compute(folder: Path = TABLE_DIR) -> dict[str, str]:
     model = next(m for m in calls["methods"] if m["method"] == "Gradient boosting")
     h["call forecast error, day and week"] = f"off by {model['wape']:.0%} a day and {calls['weekly_wape']:.0%} a week"
     h["call forecast weekly error"] = f"**{calls['weekly_wape']:.1%}**"
+    sens = pd.read_csv(folder / "renewal_sensitivity.csv", index_col=0).set_index("assumption")
+    params = sens.drop(index=[a for a in sens.index if a.startswith("true risk")])["fewer_breaks"]
+    h["renewal lead across assumptions"] = f"{params.min():.0%} to {params.max():.0%} fewer breaks"
+    half = sens.loc[sens.index.str.startswith("true risk half"), "fewer_breaks"].iat[0]
+    h["renewal lead if half the risk follows age"] = f"the model's plan still has {half:.0%} fewer breaks"
     eff = pd.read_csv(folder / "risk_glm_effects.csv", index_col=0).set_index("change")["rate_ratio"]
     h["cast iron against PVC"] = f"about {eff['cast iron instead of PVC']:.1f} times as often as PVC"
     bench = pd.read_csv(folder / "risk_benchmark_scores.csv", index_col=0).groupby("model")["capture_10pct"].mean()
