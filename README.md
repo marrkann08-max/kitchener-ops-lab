@@ -121,6 +121,8 @@ kops select     # re-pick the demand model settings on validation years (slow: a
 kops simulate   # call-by-call queue simulation and its bias checks (about 45 minutes)
 kops risk       # backtest the break risk model (about 1 minute), rewrite reports/water-main-risk.md
 kops benchmark  # compare it with a Poisson GLM, logistic regression and a random forest (seconds)
+kops freeze     # fix today's break forecast for the next 3 years (done once: 2026-12-27)
+kops score-frozen  # score that forecast on breaks the City has published since
 kops network    # valve segments and the 20-year renewal simulation (about 2 minutes), rewrite reports/water-network.md
 kops energy     # benchmark facility energy (seconds), rewrite reports/facility-energy.md
 kops brief      # render reports/brief.md as docs/brief.html

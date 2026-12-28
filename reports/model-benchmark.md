@@ -37,7 +37,7 @@ Gradient boosting catches the most on average (49.9%), but the learned models ar
 
 ## A model engineers can read
 
-The full GLM above also carries install year, which across snapshots is nearly the same as age, and several overlapping break counts. Near-copies split one effect between them, so its single coefficients mislead: older pipe came out as *less* likely to break. The readable GLM keeps one term for each idea (age, size, length, the pipe's own breaks, its breaks per km, breaks nearby) plus material, pressure zone and owner. It catches 48.9% of breaks in the riskiest 10% of length on average, against 49.9% for gradient boosting. Its inputs were chosen for readability after these windows had been scored, so the clean test of it is the frozen forecast in [water-main-risk.md](water-main-risk.md), scored on breaks not yet recorded.
+The full GLM above also carries install year, which across snapshots is nearly the same as age, and several overlapping break counts. Near-copies split one effect between them, so its single coefficients mislead: older pipe came out as *less* likely to break. The readable GLM keeps one term for each idea (age, size, length, the pipe's own breaks, its breaks per km, breaks nearby) plus material, pressure zone and owner. It catches 48.9% of breaks in the riskiest 10% of length on average, against 49.9% for gradient boosting. Its inputs were chosen for readability after these windows had been scored, so the clean test of it is the [frozen forecast](frozen-forecast.md), scored on breaks not yet recorded.
 
 Fitted on every snapshot whose window has closed (2006–2023), each row is how much the expected break rate per km changes with one input, the others held fixed (above 1 means more breaks):
 

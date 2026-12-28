@@ -177,7 +177,7 @@ def effects_section(effects: pd.DataFrame, mean: pd.DataFrame, train_years: str)
         "length, the pipe's own breaks, its breaks per km, breaks nearby) plus material, pressure zone and owner. "
         f"It catches {rd:.1%} of breaks in the riskiest 10% of length on average, against {gbm:.1%} for gradient "
         "boosting. Its inputs were chosen for readability after these windows had been scored, so the clean test of "
-        "it is the frozen forecast in [water-main-risk.md](water-main-risk.md), scored on breaks not yet recorded.",
+        "it is the [frozen forecast](frozen-forecast.md), scored on breaks not yet recorded.",
         "",
         f"Fitted on every snapshot whose window has closed ({train_years}), each row is how much the expected break "
         "rate per km changes with one input, the others held fixed (above 1 means more breaks):",
