@@ -1,15 +1,15 @@
-<h1><img src="docs/logo.svg" width="46" height="46" align="absmiddle" alt="">&nbsp;Kitchener Operations Lab</h1>
+<h1><img src="https://raw.githubusercontent.com/marrkann08-max/kitchener-ops-lab/main/docs/logo.svg" width="46" height="46" align="absmiddle" alt="">&nbsp;Kitchener Operations Lab</h1>
 
 [![CI](https://github.com/marrkann08-max/kitchener-ops-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/marrkann08-max/kitchener-ops-lab/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/marrkann08-max/kitchener-ops-lab)](https://github.com/marrkann08-max/kitchener-ops-lab/releases)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/marrkann08-max/kitchener-ops-lab/blob/main/LICENSE)
 
 **Forecasting, risk and benchmarking models for City of Kitchener operations, built only on public open data.**
 
-**[Results page](https://marrkann08-max.github.io/kitchener-ops-lab/)** · [Detailed results](RESULTS.md) · [Two-page brief (PDF)](https://github.com/marrkann08-max/kitchener-ops-lab/raw/main/reports/brief.pdf) · [Model cards](MODEL_CARDS.md) · [Full reports](reports/)
+**[Results page](https://marrkann08-max.github.io/kitchener-ops-lab/)** · [Detailed results](https://github.com/marrkann08-max/kitchener-ops-lab/blob/main/RESULTS.md) · [Two-page brief (PDF)](https://github.com/marrkann08-max/kitchener-ops-lab/raw/main/reports/brief.pdf) · [Model cards](https://github.com/marrkann08-max/kitchener-ops-lab/blob/main/MODEL_CARDS.md) · [Full reports](https://github.com/marrkann08-max/kitchener-ops-lab/tree/main/reports/)
 
-<a href="https://marrkann08-max.github.io/kitchener-ops-lab/#overview"><img src="docs/video-thumb.jpg" width="49%" alt="Play the one-minute overview video"></a>
-<a href="https://marrkann08-max.github.io/kitchener-ops-lab/"><img src="docs/screenshot-wide.png" width="49%" alt="The results page: call forecast, staffing gap, water main risk, renewal planner and energy benchmarks"></a>
+<a href="https://marrkann08-max.github.io/kitchener-ops-lab/#overview"><img src="https://raw.githubusercontent.com/marrkann08-max/kitchener-ops-lab/main/docs/video-thumb.jpg" width="49%" alt="Play the one-minute overview video"></a>
+<a href="https://marrkann08-max.github.io/kitchener-ops-lab/"><img src="https://raw.githubusercontent.com/marrkann08-max/kitchener-ops-lab/main/docs/screenshot-wide.png" width="49%" alt="The results page: call forecast, staffing gap, water main risk, renewal planner and energy benchmarks"></a>
 
 <sub>Left: the one-minute overview, plays on the results page. Right: the results page.</sub>
 
@@ -45,15 +45,15 @@ Kitchener's [Digital Kitchener 2.0](https://www.kitchener.ca/digitalkitchener) s
 
 ## What each model is for
 
-Each model supports one decision that stays with City staff. The [model cards](MODEL_CARDS.md) give the purpose, evidence, limits and human check for each.
+Each model supports one decision that stays with City staff. The [model cards](https://github.com/marrkann08-max/kitchener-ops-lab/blob/main/MODEL_CARDS.md) give the purpose, evidence, limits and human check for each.
 
 | Model | Decision it supports | Evidence | Report |
 | --- | --- | --- | --- |
-| Call demand forecast | How many calls to staff for tomorrow and next week | 33% less daily error than the best simple rule, on days it was not trained on | [demand](reports/demand-forecast.md) |
-| Queue simulation | Whether a service drop is a staffing gap, and roughly how big | Checked on synthetic days with known staffing; corrected for its own bias | [demand](reports/demand-forecast.md#a-call-by-call-simulation-of-the-queue) |
-| Water main break model | Which pipes go on the inspection and renewal shortlist | Riskiest 10% of length holds about half of the next 3 years' breaks, in all 5 test windows | [break risk](reports/water-main-risk.md), [benchmark](reports/model-benchmark.md) |
-| Renewal simulation | Which ranking rule and budget to plan around | 22% fewer breaks than oldest-first over 20 years, at the same money | [network](reports/water-network.md) |
-| Facility energy benchmark | Which buildings to audit first | Weather-normalized, with peers in Kitchener and across Ontario | [energy](reports/facility-energy.md) |
+| Call demand forecast | How many calls to staff for tomorrow and next week | 33% less daily error than the best simple rule, on days it was not trained on | [demand](https://github.com/marrkann08-max/kitchener-ops-lab/blob/main/reports/demand-forecast.md) |
+| Queue simulation | Whether a service drop is a staffing gap, and roughly how big | Checked on synthetic days with known staffing; corrected for its own bias | [demand](https://github.com/marrkann08-max/kitchener-ops-lab/blob/main/reports/demand-forecast.md#a-call-by-call-simulation-of-the-queue) |
+| Water main break model | Which pipes go on the inspection and renewal shortlist | Riskiest 10% of length holds about half of the next 3 years' breaks, in all 5 test windows | [break risk](https://github.com/marrkann08-max/kitchener-ops-lab/blob/main/reports/water-main-risk.md), [benchmark](https://github.com/marrkann08-max/kitchener-ops-lab/blob/main/reports/model-benchmark.md) |
+| Renewal simulation | Which ranking rule and budget to plan around | 22% fewer breaks than oldest-first over 20 years, at the same money | [network](https://github.com/marrkann08-max/kitchener-ops-lab/blob/main/reports/water-network.md) |
+| Facility energy benchmark | Which buildings to audit first | Weather-normalized, with peers in Kitchener and across Ontario | [energy](https://github.com/marrkann08-max/kitchener-ops-lab/blob/main/reports/facility-energy.md) |
 
 ```mermaid
 flowchart LR
@@ -67,11 +67,11 @@ flowchart LR
     E -.->|tests check every<br/>quoted figure| F
 ```
 
-**[Detailed results →](RESULTS.md)** calls and staffing, service requests, water main risk, the water network and renewal planning, and facility energy, with every figure checked against the result tables.
+**[Detailed results →](https://github.com/marrkann08-max/kitchener-ops-lab/blob/main/RESULTS.md)** calls and staffing, service requests, water main risk, the water network and renewal planning, and facility energy, with every figure checked against the result tables.
 
 ## Data
 
-Seventeen public sources, downloaded with one command and checked by [an automated report](reports/data-quality.md).
+Seventeen public sources, downloaded with one command and checked by [an automated report](https://github.com/marrkann08-max/kitchener-ops-lab/blob/main/reports/data-quality.md).
 
 <details>
 <summary>The seventeen sources, their publishers, rows and dates</summary>
@@ -145,7 +145,7 @@ kops reproduce
 
 Each [release](https://github.com/marrkann08-max/kitchener-ops-lab/releases) carries the package, that data snapshot (with an attribution file for each source's licence) and the brief as a PDF.
 
-`requirements.lock` pins the exact package versions the published results were built with (`pip install -r requirements.lock`); CI runs the tests on it, on Python 3.11 to 3.14, and on the oldest versions `pyproject.toml` allows. A weekly [Reproduce](.github/workflows/reproduce.yml) workflow reruns `kops reproduce --quick` from the v0.1.0 snapshot on a clean machine (every step but the three slow demand steps, whose tables it reuses) and fails if a result table moves (`python scripts/compare_outputs.py` does the same check locally).
+`requirements.lock` pins the exact package versions the published results were built with (`pip install -r requirements.lock`); CI runs the tests on it, on Python 3.11 to 3.14, and on the oldest versions `pyproject.toml` allows. A weekly [Reproduce](https://github.com/marrkann08-max/kitchener-ops-lab/blob/main/.github/workflows/reproduce.yml) workflow reruns `kops reproduce --quick` from the v0.1.0 snapshot on a clean machine (every step but the three slow demand steps, whose tables it reuses) and fails if a result table moves (`python scripts/compare_outputs.py` does the same check locally).
 
 Downloads are cached in `data/raw/`. `data/manifest.json` is committed: it records each source's URL, licence, download time, row count, file checksum and a checksum of the table's column names and values. `kops verify` passes a file whose bytes match, or whose values match when another pyarrow or pandas wrote or read it; CI checks this on the oldest supported versions as well as the newest. City sources change, so `kops verify` says whether your copy matches the one the reports were built from. `kops fetch --force` refreshes them. `tests/test_headlines.py` fails if a figure quoted in the README or brief no longer matches the result tables.
 
@@ -155,7 +155,7 @@ This is an independent project. It is not affiliated with or endorsed by the Cit
 
 ## Licences and attribution
 
-Code: [MIT](LICENSE). Data stays under each source's licence:
+Code: [MIT](https://github.com/marrkann08-max/kitchener-ops-lab/blob/main/LICENSE). Data stays under each source's licence:
 
 - Contains information licensed under the [Open Government Licence – The Corporation of the City of Kitchener](https://www.kitchener.ca/council-and-city-administration/data-and-maps/open-data-licence/).
 - Contains information licensed under the [Open Government Licence – Ontario](https://www.ontario.ca/page/open-government-licence-ontario).
@@ -164,4 +164,4 @@ Code: [MIT](LICENSE). Data stays under each source's licence:
 
 Columns that name City staff (editor usernames and free-text notes) are dropped on download and are not in the snapshots.
 
-To cite this project, see [CITATION.cff](CITATION.cff).
+To cite this project, see [CITATION.cff](https://github.com/marrkann08-max/kitchener-ops-lab/blob/main/CITATION.cff).
