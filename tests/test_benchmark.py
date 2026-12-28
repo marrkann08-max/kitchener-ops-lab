@@ -32,3 +32,14 @@ def test_test_snapshots_are_filled_with_training_medians():
     test3.loc[test3.index[0], "age_years"] = float("nan")
     c = BM.fit_predict("Poisson GLM", train, test3)
     assert b[0] == c[0]  # the missing value is filled the same way whatever the other test pipes hold
+
+
+def test_readable_glm_effects_read_as_multipliers_and_render():
+    pipes, breaks = synthetic_network()
+    train = snapshots(pipes, breaks, ["2008-01-01", "2011-01-01", "2014-01-01"])
+    eff = BM.glm_effects(train).set_index("change")["rate_ratio"]
+    assert eff["cast iron instead of PVC"] > 3  # simulated at 25 times the rate per km
+    assert len([c for c in eff.index if "instead of" not in c]) == len(BM.READABLE)
+    scores, cal = BM.run(pipes, breaks, test_cutoffs=(2017, 2020))
+    text = BM.build_report(scores, cal, BM.glm_effects(train), "2008–2014")
+    assert "## A model engineers can read" in text and "cast iron breaks about" in text
