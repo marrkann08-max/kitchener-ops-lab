@@ -6,6 +6,7 @@
 - **`kops reproduce --quick`** rebuilds every report, the site and the headline figures in about 5 minutes, reusing the committed tables of the three slow demand steps.
 - **[PILOT_PROPOSAL.md](PILOT_PROPOSAL.md)**: a 90-day plan for testing the models on the City's own records.
 - A logo drawn from Kitchener's water mains, a section menu on the results page, and a shorter README first screen.
+- **Fixed:** `kops verify` reported every source as changed under pandas 2.2, because the content checksum used pandas' type names and text forms. It now passes a file whose bytes match the manifest, and otherwise compares a checksum of column names and plain values that is the same under every supported pandas (checked: 17 of 17 sources under pandas 2.2.3, numpy 1.26 and pyarrow 15, including files rewritten by that pyarrow). Older manifests still verify. A new CI job runs the tests on the oldest supported versions.
 - The results page now scores weekly error on complete weeks with every day published, as the report does (calls: 5.5%).
 
 ## 0.1.0 (2026-12-27)
