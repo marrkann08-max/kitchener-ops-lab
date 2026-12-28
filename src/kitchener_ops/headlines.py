@@ -41,6 +41,10 @@ def compute(folder: Path = TABLE_DIR) -> dict[str, str]:
     model = next(m for m in calls["methods"] if m["method"] == "Gradient boosting")
     h["call forecast error, day and week"] = f"off by {model['wape']:.0%} a day and {calls['weekly_wape']:.0%} a week"
     h["call forecast weekly error"] = f"**{calls['weekly_wape']:.1%}**"
+    eff = pd.read_csv(folder / "risk_glm_effects.csv", index_col=0).set_index("change")["rate_ratio"]
+    h["cast iron against PVC"] = f"about {eff['cast iron instead of PVC']:.1f} times as often as PVC"
+    bench = pd.read_csv(folder / "risk_benchmark_scores.csv", index_col=0).groupby("model")["capture_10pct"].mean()
+    h["readable GLM capture"] = f"readable GLM catches {bench['readable GLM']:.1%}"
     gaps = tuning_gaps(pd.read_csv(folder / "demand_config_selection.csv"))
     h["tuning effect on demand scores"] = f"at most {max(abs(g) for g in gaps):.1f} points"
 

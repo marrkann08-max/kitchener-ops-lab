@@ -67,6 +67,8 @@ This is an *inverse* estimate. It reads staffing from outcomes, and it does not 
 
 **Model.** Gradient boosting (scikit-learn) with a Poisson loss. Inputs are material, age, diameter and length, plus past breaks on the pipe and nearby. It was compared with a Poisson GLM, logistic regression and a random forest ([model-benchmark.md](reports/model-benchmark.md)). The GLM is within a point of it and is easier to explain.
 
+**Recommended starting point: the readable GLM.** A Poisson GLM with one input per idea (age, diameter, length, the pipe's own breaks, breaks per km, breaks nearby, material, pressure zone, owner): the readable GLM catches 48.9% of breaks in the riskiest 10% of length, against 49.9% for gradient boosting. Every effect can be read and challenged: cast iron breaks about 9.5 times as often as PVC of the same age, size and history, and each decade of age adds about 8%. Its inputs were chosen after the backtest windows had been scored, so both models are frozen in a dated forecast and will be scored on breaks recorded after it ([water-main-risk.md](reports/water-main-risk.md)). Gradient boosting stays as the challenger.
+
 **Data.** 16,234 pipes (940 km) and 2,964 breaks from 1985 to December 2026.
 
 **Evaluation.** Yearly snapshots from 2006 onwards. Features use only breaks before the snapshot date, and each test window uses a model trained only on windows that had already closed.
