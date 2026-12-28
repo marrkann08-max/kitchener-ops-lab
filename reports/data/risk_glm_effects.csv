@@ -1,0 +1,13 @@
+,input,change,rate_ratio
+0,pipe,10 years older,1.07756
+1,pipe,100 mm wider,0.776058
+2,pipe,twice as long,0.937268
+3,pipe,twice the past breaks (1 + count),1.22287
+4,pipe,twice the past breaks per km (1 + rate),1.19906
+5,pipe,twice the breaks within 300 m in 10 years (1 + count),1.26858
+6,material,cast iron instead of PVC,9.46628
+7,material,ductile iron instead of PVC,5.55929
+8,material,asbestos cement instead of PVC,4.78337
+9,material,polyethylene instead of PVC,3.2243
+10,material,CPP (City code) instead of PVC,3.05741
+11,material,PVCO (City code) instead of PVC,1.99845
