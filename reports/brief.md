@@ -39,10 +39,4 @@ The queue data has no staffing figures, so I worked back from calls, handle time
 
 **What would make it real.** Monthly meter data per facility would separate weather from schedules and show which buildings respond most to cold.
 
-## Asks
-
-1. **Feedback on which of the three would be most useful to the Innovation Lab**, and who owns that question at the City.
-2. **For the contact centre:** interval call data and staffing for a past period, even anonymized or aggregated. This would confirm or overturn the reading above.
-3. **For water:** past condition scores, and the abandoned mains the inventory schema already has a status for, with their removal dates. Older backtests carry up to ±10 points of doubt without them.
-
 *Sources: City of Kitchener open data (Open Government Licence – The Corporation of the City of Kitchener), Ontario Broader Public Sector energy reporting (Open Government Licence – Ontario), Environment and Climate Change Canada weather data, and the City of Kitchener Asset Management Plan, Proposed Levels of Service (2025).*
