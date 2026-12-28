@@ -1,0 +1,14 @@
+{
+  "frozen_on": "2026-12-27",
+  "breaks_known_through": "2026-12-08",
+  "window_start": "2026-12-09",
+  "window_end": "2029-12-08",
+  "pipes": 16234,
+  "km": 940.5,
+  "expected_breaks": {
+    "gbm_expected": 194.8,
+    "glm_expected": 259.6
+  },
+  "forecast_file": "data/restricted/frozen_forecast.csv",
+  "forecast_sha256": "570280cac814a53df6cf5cb09094e3745a79851203837da860382082e578f689"
+}
