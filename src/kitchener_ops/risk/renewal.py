@@ -215,13 +215,72 @@ def lp_bound(u: pd.DataFrame, budget: float, years: int = HORIZON, objective: st
     return float(-res.fun)
 
 
-def budget_curve(u: pd.DataFrame, budgets, network_km: float, cv: float, years: int = HORIZON) -> pd.DataFrame:
-    """Every strategy at every budget: breaks and outages to the horizon, and the yearly chance of missing the target."""
+def _weighted_median(x: pd.Series, w: pd.Series) -> float:
+    order = np.argsort(x.to_numpy(), kind="stable")
+    cum = np.cumsum(w.to_numpy()[order])
+    return float(x.to_numpy()[order][np.searchsorted(cum, cum[-1] / 2)])
+
+
+# Each assumption pushed both ways: (label, change to the candidates, factor on the year-to-year spread).
+SENSITIVITY = (
+    ("as published", lambda u: u, 1.0),
+    ("break rates grow half as fast", lambda u: u.assign(growth=u["growth"] * 0.5), 1.0),
+    ("break rates grow 1.5 times as fast", lambda u: u.assign(growth=u["growth"] * 1.5), 1.0),
+    ("one growth rate for every material", lambda u: u.assign(growth=_weighted_median(u["growth"], u["km"])), 1.0),
+    ("renewal costs 30% less", lambda u: u.assign(cost=u["cost"] * 0.7), 1.0),
+    ("renewal costs 30% more", lambda u: u.assign(cost=u["cost"] * 1.3), 1.0),
+    ("starting break rates 20% lower", lambda u: u.assign(rate=u["rate"] * 0.8), 1.0),
+    ("starting break rates 20% higher", lambda u: u.assign(rate=u["rate"] * 1.2), 1.0),
+    ("renewed mains break 3 times the new-PVC rate", lambda u: u.assign(new_rate=u["new_rate"] * 3), 1.0),
+    ("year-to-year swings 1.5 times wider", lambda u: u, 1.5),
+)
+# Scoring plans on the model's own rates grades the model against itself, and random errors around
+# those rates average out over hundreds of segments. The fair test is a systematic error: worlds where
+# age matters more than the model thinks. Each segment's true rate per km is a mix of the model's and
+# the model's rates reassigned by age (the oldest segment gets the highest), rescaled so the network's
+# total is unchanged; at weight 1, oldest-first is right by construction.
+AGE_WORLDS = (("true risk half the model's, half by age", 0.5), ("true risk follows age alone", 1.0))
+
+
+def _age_world(u: pd.DataFrame, weight: float) -> pd.DataFrame:
+    per_km = (u["rate"] / u["km"].clip(lower=0.05)).to_numpy()
+    by_age = np.empty_like(per_km)
+    oldest_first = np.argsort(np.nan_to_num(u["installed"].to_numpy(), nan=9999), kind="stable")
+    by_age[oldest_first] = np.sort(per_km)[::-1]
+    rate = ((1 - weight) * per_km + weight * by_age) * u["km"].clip(lower=0.05).to_numpy()
+    return u.assign(rate=rate * u["rate"].sum() / rate.sum())  # same network total as the model
+
+
+def sensitivity(u: pd.DataFrame, budget: float, network_km: float, cv: float, years: int = HORIZON) -> pd.DataFrame:
+    """The renewal comparison at one budget, rerun with each assumption in SENSITIVITY changed."""
+    cases = [(label, budget_curve(change(u.copy()), [budget], network_km, cv * f, years))
+             for label, change, f in SENSITIVITY]
+    for label, weight in AGE_WORLDS:
+        cases.append((label, budget_curve(u, [budget], network_km, cv, years, truth=_age_world(u, weight))))
+    rows = []
+    for label, c in cases:
+        c = c.set_index("strategy")
+        old, lik, risk = c.loc["oldest"], c.loc["likelihood"], c.loc["risk"]
+        rows.append({"assumption": label, "breaks_oldest": old["breaks"], "breaks_model": lik["breaks"],
+                     "fewer_breaks": 1 - lik["breaks"] / old["breaks"],
+                     "fewer_outages_risk": 1 - risk["customer_outages"] / lik["customer_outages"],
+                     "more_breaks_risk": risk["breaks"] / lik["breaks"] - 1,
+                     "miss_target_oldest": old["chance_over_target"], "miss_target_model": lik["chance_over_target"]})
+    return pd.DataFrame(rows)
+
+
+def budget_curve(u: pd.DataFrame, budgets, network_km: float, cv: float, years: int = HORIZON,
+                 truth: pd.DataFrame | None = None) -> pd.DataFrame:
+    """Every strategy at every budget: breaks and outages to the horizon, and the yearly chance of missing the target.
+
+    Plans are made from ``u``; with ``truth``, they are scored on its rates instead, as when the model's rates
+    are wrong.
+    """
     rows = []
     for b in budgets:
         for s in STRATEGIES:
             plan = greedy_plan(u, s, b, years) if b > 0 else np.full(len(u), -1)
-            p = simulate(u, plan, years)
+            p = simulate(u if truth is None else truth, plan, years)
             ex = exceed_probability(p["breaks"].to_numpy(), network_km, cv)
             rows.append({"budget_m": b / 1e6, "strategy": s, "breaks": p["breaks"].sum(),
                          "customer_outages": p["customer_outages"].sum(), "km_renewed": p["km_renewed"].iloc[-1],

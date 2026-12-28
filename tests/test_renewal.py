@@ -78,3 +78,23 @@ def test_round_sig_keeps_small_keys_and_settles_noise():
     assert r[0] == r[1] and r[0] == pytest.approx(3.2e-7)
     assert r[2] == 0 and np.isnan(r[3]) and r[4] == -2.5
     assert R.round_sig([1.0, 1.0 + 1e-6])[0] != R.round_sig([1.0, 1.0 + 1e-6])[1]
+
+
+def test_sensitivity_reruns_every_case_and_age_worlds_keep_the_total():
+    u = units()
+    sens = R.sensitivity(u, 2e6, network_km=5.0, cv=0.1, years=5)
+    assert len(sens) == len(R.SENSITIVITY) + len(R.AGE_WORLDS)
+    assert sens["fewer_breaks"].notna().all()
+    for _, w in R.AGE_WORLDS:
+        assert R._age_world(u, w)["rate"].sum() == pytest.approx(u["rate"].sum())
+    aged = R._age_world(u, 1.0)
+    per_km = aged["rate"] / aged["km"]
+    assert per_km.idxmax() == u["installed"].idxmin()  # oldest segment carries the highest rate
+
+
+def test_plans_can_be_scored_on_rates_they_did_not_see():
+    u = units()
+    truth = u.assign(rate=u["rate"] * 2)
+    a = R.budget_curve(u, [1e6], 5.0, 0.1, years=3).set_index("strategy")
+    b = R.budget_curve(u, [1e6], 5.0, 0.1, years=3, truth=truth).set_index("strategy")
+    assert (b["breaks"] > a["breaks"]).all()
