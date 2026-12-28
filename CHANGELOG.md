@@ -4,7 +4,6 @@
 
 - **Staffing planner** on the results page: enter a day's calls, handle time and service target, and see the workload floor, the Erlang C staffing and an estimate calibrated on the City's queue simulation. Its Erlang C is tested against the Python model.
 - **`kops reproduce --quick`** rebuilds every report, the site and the headline figures in about 5 minutes, reusing the committed tables of the three slow demand steps.
-- **[PILOT_PROPOSAL.md](PILOT_PROPOSAL.md)**: a 90-day plan for testing the models on the City's own records.
 - A logo drawn from Kitchener's water mains, a section menu on the results page, and a shorter README first screen.
 - **Asset-level consequence data is no longer published.** The per-pipe and per-segment consequence tables, the full renewal candidate table and the named list of segments whose closure shuts off the most customers now go to `data/restricted/` with the valve list. The report keeps the sizes and zones; the renewal map shows a customer band instead of an exact count and draws the plans the report simulated (computed before rounding, so they now match it exactly). A test fails if any public table ties an exact consequence to a place or asset id.
 - The one-minute overview video is on the results page and in the README; reference sections of the README fold away.
