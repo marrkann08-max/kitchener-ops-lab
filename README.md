@@ -1,6 +1,4 @@
-<img src="docs/logo.svg" width="88" align="left" alt="" style="margin-right: 16px">
-
-# Kitchener Operations Lab
+<h1><img src="docs/logo.svg" width="46" height="46" align="absmiddle" alt="">&nbsp;Kitchener Operations Lab</h1>
 
 [![CI](https://github.com/marrkann08-max/kitchener-ops-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/marrkann08-max/kitchener-ops-lab/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/marrkann08-max/kitchener-ops-lab)](https://github.com/marrkann08-max/kitchener-ops-lab/releases)
@@ -10,7 +8,10 @@
 
 **[Results page](https://marrkann08-max.github.io/kitchener-ops-lab/)** · [Two-page brief (PDF)](https://github.com/marrkann08-max/kitchener-ops-lab/raw/main/reports/brief.pdf) · [Model cards](MODEL_CARDS.md) · [Pilot proposal](PILOT_PROPOSAL.md) · [Full reports](reports/)
 
-[![The results page: call forecast, staffing gap, water main risk, renewal planner and energy benchmarks](docs/screenshot.png)](https://marrkann08-max.github.io/kitchener-ops-lab/)
+<a href="https://marrkann08-max.github.io/kitchener-ops-lab/#overview"><img src="docs/video-thumb.jpg" width="49%" alt="Play the one-minute overview video"></a>
+<a href="https://marrkann08-max.github.io/kitchener-ops-lab/"><img src="docs/screenshot-wide.png" width="49%" alt="The results page: call forecast, staffing gap, water main risk, renewal planner and energy benchmarks"></a>
+
+<sub>Left: the one-minute overview, plays on the results page. Right: the results page.</sub>
 
 ### Three findings
 
