@@ -61,3 +61,20 @@ def test_year_spread_is_zero_for_poisson_counts():
     rng = np.random.default_rng(1)
     dates = [pd.Timestamp(f"{y}-06-01") for y in range(1990, 2030) for _ in range(rng.poisson(200))]
     assert R.year_spread(pd.DataFrame({"date": dates}), 1990, 2029) < 0.05
+
+
+def test_ties_that_differ_only_in_the_last_bits_go_in_segment_order():
+    """Two mains laid the same year can average to 1965.0 and 1965.0000000000002 depending on how
+    numpy summed their lengths; the plan must not depend on which."""
+    u = units().assign(installed=[1960.0, 1960.0, 1990.0, 1950.0], cost=[1e6, 1e6, 1e6, 1e6])
+    noisy = u.assign(installed=[1960.0 + 2e-13, 1960.0, 1990.0, 1950.0])
+    for frame in (u, noisy):
+        assert R.greedy_plan(frame, "oldest", 1e6, 1).tolist() == [0, -1, -1, -1]
+
+
+def test_round_sig_keeps_small_keys_and_settles_noise():
+    x = np.array([3.2e-7, 3.2e-7 * (1 + 1e-14), 0.0, np.nan, -2.5])
+    r = R.round_sig(x)
+    assert r[0] == r[1] and r[0] == pytest.approx(3.2e-7)
+    assert r[2] == 0 and np.isnan(r[3]) and r[4] == -2.5
+    assert R.round_sig([1.0, 1.0 + 1e-6])[0] != R.round_sig([1.0, 1.0 + 1e-6])[1]

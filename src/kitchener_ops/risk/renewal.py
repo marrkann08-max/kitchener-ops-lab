@@ -119,6 +119,16 @@ def _benefit(u: pd.DataFrame, years: int, objective: str) -> np.ndarray:
     return np.hstack([tail[:, 1:], np.zeros((len(u), 1))])
 
 
+def round_sig(x, digits: int = 10) -> np.ndarray:
+    """Round to ``digits`` significant figures, so last-bit differences between platforms do not
+    reorder candidates whose priorities are equal in every meaningful digit."""
+    x = np.asarray(x, dtype=float)
+    finite = np.isfinite(x) & (x != 0)
+    mag = np.floor(np.log10(np.abs(np.where(finite, x, 1.0))))
+    scale = 10.0 ** (digits - 1 - mag)
+    return np.where(finite, np.round(x * scale) / scale, x)
+
+
 def greedy_plan(u: pd.DataFrame, strategy: str, budget: float, years: int = HORIZON) -> np.ndarray:
     """Renewal year per candidate, filling each year's budget in the strategy's priority order."""
     plan = np.full(len(u), -1)
@@ -137,7 +147,7 @@ def greedy_plan(u: pd.DataFrame, strategy: str, budget: float, years: int = HORI
         else:
             raise ValueError(strategy)
         left = budget
-        for j in np.argsort(-key, kind="stable"):
+        for j in np.argsort(-round_sig(key), kind="stable"):  # ties: road segment order
             if plan[j] >= 0 or not ok[j]:
                 continue
             if cost[j] <= left:
